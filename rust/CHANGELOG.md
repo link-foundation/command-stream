@@ -192,6 +192,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [1.14.0] - 2026-12-03
+
+### Fixed
+
+- Replace the unmaintained Chrono dependency (RUSTSEC-2026-0543) with Jiff,
+  preserving UTC timestamp formats and capture precision.
+
+### Security
+
+- Update Jiff to 1.1 and refresh the Cargo lockfiles to replace the yanked
+  `pin-project-lite` 0.2.18.
+
 ## [1.13.0] - 2026-10-25
 
 ### Added
