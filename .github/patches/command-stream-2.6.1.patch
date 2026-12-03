@@ -1,0 +1,44 @@
+--- a/js/CHANGELOG.md
++++ b/js/CHANGELOG.md
+@@ -1,0 +2,7 @@
++
++## 2.6.1
++
++### Patch Changes
++
++- Require `cross-spawn` 7.1.2 or newer in the 7.x series to address
++  GHSA-ghv9-86vm-4v8m and preserve Windows batch-file path resolution.
+--- a/js/package.json
++++ b/js/package.json
+@@ -3 +3 @@
+-  "version": "2.6.0",
++  "version": "2.6.1",
+@@ -228 +228 @@
+-    "cross-spawn": "7.0.6",
++    "cross-spawn": "^7.1.2",
+--- a/js/package-lock.json
++++ b/js/package-lock.json
+@@ -3 +3 @@
+-  "version": "2.6.0",
++  "version": "2.6.1",
+@@ -9 +9 @@
+-      "version": "2.6.0",
++      "version": "2.6.1",
+@@ -15 +15 @@
+-        "cross-spawn": "7.0.6",
++        "cross-spawn": "^7.1.2",
+@@ -1916,3 +1916,3 @@
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+--- a/js/bun.lock
++++ b/js/bun.lock
+@@ -11 +11 @@
+-        "cross-spawn": "7.0.6",
++        "cross-spawn": "^7.1.2",
+@@ -287 +287 @@
+-    "cross-spawn": ["cross-spawn@7.0.6", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, ""],
++    "cross-spawn": ["cross-spawn@7.1.2", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg=="],
