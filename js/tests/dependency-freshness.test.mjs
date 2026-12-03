@@ -145,6 +145,30 @@ describe('dependency freshness', () => {
     }
   });
 
+  test('requires the newest stable and non-yanked crate in the public API major', async () => {
+    const dep = collectDependencies().find(
+      ({ ecosystem, name }) => ecosystem === 'cargo' && name === 'meta-language'
+    );
+    const fetchJson = async () => ({
+      crate: { max_stable_version: '2.1.1' },
+      versions: [
+        { num: '2.1.1', yanked: false },
+        { num: '1.9.9', yanked: false },
+        { num: '1.11.0-rc.1', yanked: false },
+        { num: '1.10.0', yanked: false },
+        { num: '1.10.1', yanked: true },
+      ],
+    });
+    const current = await checkDependencies([{ ...dep, version: '1.10.0' }], {
+      fetchJson,
+    });
+    expect(current.failures).toEqual([]);
+    const stale = await checkDependencies([{ ...dep, version: '1.9.9' }], {
+      fetchJson,
+    });
+    expect(stale.failures[0]).toContain('latest 1.10.0');
+  });
+
   test('uses npm latest, including scoped packages and development dependencies', async () => {
     const urls = [];
     const report = await checkDependencies(
@@ -346,6 +370,31 @@ describe('installed npm dependencies', () => {
     const outdated = { execa: row('10.1.1', '10.1.1', '10.2.0') };
     expect(outdatedFailures(outdated)).toHaveLength(1);
     expect(outdatedFailures(outdated, blockers)).toEqual([]);
+  });
+
+  test('requires the current cross-spawn version in the maintained 7.x line', async () => {
+    const dep = collectDependencies().find(
+      ({ name }) => name === 'cross-spawn'
+    );
+    expect(dep.distTag).toBe('7x');
+    const fetchJson = async (url) => {
+      expect(url).toBe('https://registry.npmjs.org/cross-spawn/7x');
+      return { version: '7.1.3' };
+    };
+    const stale = await checkDependencies([{ ...dep, version: '^7.1.2' }], {
+      fetchJson,
+    });
+    expect(stale.failures).toHaveLength(1);
+    const current = await checkDependencies([{ ...dep, version: '^7.1.3' }], {
+      fetchJson,
+    });
+    expect(current.failures).toEqual([]);
+    expect(
+      outdatedFailures({ 'cross-spawn': row('7.1.3', '7.1.3', '8.0.0') })
+    ).toEqual([]);
+    expect(
+      outdatedFailures({ 'cross-spawn': row('7.1.2', '7.1.3', '8.0.0') })
+    ).toHaveLength(1);
   });
 
   test('fails closed when npm reports an error instead of packages', () => {

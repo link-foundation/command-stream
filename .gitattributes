@@ -5,3 +5,5 @@ fixtures/fy/* text eol=lf
 js/tests/zx/fixtures/*.http -text
 js/tests/zx/fixtures/*.md -text
 js/tests/zx/fixtures/no-extension text eol=lf
+# Backport patches apply to the LF source produced by git archive.
+.github/patches/*.patch text eol=lf

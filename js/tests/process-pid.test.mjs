@@ -13,7 +13,8 @@
 // the same way on every execution path.
 import { test, expect, describe } from 'bun:test';
 import './test-helper.mjs'; // installs beforeEach/afterEach resetGlobalState
-import { $ } from '../src/$.mjs';
+import { $, disableVirtualCommands, enableVirtualCommands } from '../src/$.mjs';
+import { isVirtualCommandsEnabled } from '../src/$.state.mjs';
 import { ProcessRunner } from '../src/process-runner.mjs';
 import { execSync } from 'node:child_process';
 
@@ -95,11 +96,19 @@ describe('issue #18 - process id access', () => {
   test('stays undefined for built-in commands, which spawn no process', async () => {
     // `echo` is a built-in: it runs inside this process, so there is no
     // operating system process to identify.
-    const runner = $(quiet)`echo hello`;
-    const result = await runner;
+    const wasEnabled = isVirtualCommandsEnabled();
+    enableVirtualCommands();
+    try {
+      const runner = $(quiet)`echo hello`;
+      const result = await runner;
 
-    expect(result.stdout?.toString()).toBe('hello\n');
-    expect(runner.pid).toBeUndefined();
+      expect(result.stdout?.toString()).toBe('hello\n');
+      expect(runner.pid).toBeUndefined();
+    } finally {
+      if (!wasEnabled) {
+        disableVirtualCommands();
+      }
+    }
   });
 
   test('names the shell when the command inside it does not exist', async () => {

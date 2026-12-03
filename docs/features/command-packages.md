@@ -298,7 +298,7 @@ inherited middleware: "hello world!"
 invalid names rejected: 6
 streamed composition: [7,"ONE\nTWO\n","stop"]
 atomic package reload: [true,true,"2",true]
-registry discovery: [{"description":"Git helpers","name":"tools","version":"1"}]
+registry discovery: [{"name":"tools","version":"1","description":"Git helpers"}]
 ```
 
 ## The same thing in other libraries

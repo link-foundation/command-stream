@@ -9,6 +9,10 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const issuePattern =
   /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)/;
 const sections = ['dependencies', 'dev-dependencies', 'build-dependencies'];
+// The 7.x line retains the callable CommonJS API and support for Node 22.0.
+const npmCompatibilityTags = new Map([['cross-spawn', '7x']]);
+// The fy API accepts and returns meta-language 1.x types.
+const cargoCompatibilityMajors = new Map([['meta-language', 1]]);
 
 function cargoDependencies(text, file) {
   const manifest = Bun.TOML.parse(text);
@@ -29,10 +33,12 @@ function cargoDependencies(text, file) {
             row.split('=')[0].trim().replace(/^"|"$/g, '') === alias
         );
         usedLines.add(line);
+        const name = value.package ?? alias;
         result.push({
           ecosystem: 'cargo',
-          name: value.package ?? alias,
+          name,
           version,
+          compatibilityMajor: cargoCompatibilityMajors.get(name),
           file,
           line: line + 1,
           blocker: lines[line]?.split('#')[1]?.match(issuePattern)?.[0],
@@ -77,6 +83,7 @@ export function collectDependencies(root = repoRoot) {
         ecosystem: 'npm',
         name,
         version,
+        distTag: npmCompatibilityTags.get(name),
         file: npmFile,
         line:
           npmText.split('\n').findIndex((row) => row.includes(`"${name}"`)) + 1,
@@ -171,18 +178,35 @@ async function fetchJson(url) {
   return response.json();
 }
 
+function latestCargoVersion(data, compatibilityMajor) {
+  if (compatibilityMajor === undefined) {
+    return data.crate?.max_stable_version;
+  }
+  return data.versions
+    ?.filter(
+      ({ num, yanked }) =>
+        !yanked &&
+        /^\d+\.\d+\.\d+(?:\+.+)?$/.test(num) &&
+        Number(num.split('.')[0]) === compatibilityMajor
+    )
+    .map(({ num }) => num)
+    .sort(Bun.semver.order)
+    .at(-1);
+}
+
 async function checkOne(dep, getJson, report) {
   const location = `${dep.file}:${dep.line} (${dep.name})`;
+  const distTag = dep.distTag ?? 'latest';
   try {
     const url =
       dep.ecosystem === 'npm'
-        ? `https://registry.npmjs.org/${encodeURIComponent(dep.name)}/latest`
+        ? `https://registry.npmjs.org/${encodeURIComponent(dep.name)}/${distTag}`
         : `https://crates.io/api/v1/crates/${dep.name}`;
     const data = await getJson(url);
     const latest =
       dep.ecosystem === 'npm'
-        ? (data.version ?? data['dist-tags']?.latest)
-        : data.crate?.max_stable_version;
+        ? (data.version ?? data['dist-tags']?.[distTag])
+        : latestCargoVersion(data, dep.compatibilityMajor);
     if (!latest || typeof dep.version !== 'string') {
       throw new Error(
         'Missing registry version or unsupported dependency declaration'
@@ -238,9 +262,8 @@ export async function checkDependencies(deps, options = {}) {
 
 /**
  * Failures in `npm outdated --json` output. The lockfile must always match the
- * declaration; a newer release is tolerated only for a package with a blocker,
- * whose issue the declaration check has already verified as open. Errors
- * reported by npm, and rows without a latest version, fail as well.
+ * declaration. The declaration check validates any maintained dist-tag or
+ * open blocker issue. Errors and rows without a latest version fail as well.
  */
 export function outdatedFailures(outdated, blockers = {}) {
   if (outdated.error) {
@@ -253,7 +276,9 @@ export function outdatedFailures(outdated, blockers = {}) {
         (row) =>
           typeof row.latest !== 'string' ||
           row.current !== row.wanted ||
-          (row.wanted !== row.latest && !blockers[name])
+          (row.wanted !== row.latest &&
+            !blockers[name] &&
+            !npmCompatibilityTags.has(name))
       )
       .map(
         (row) =>
