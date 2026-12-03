@@ -816,9 +816,9 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "meta-language"
-version = "2.1.1"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "462c69f84d3c2d4b2b07215157dee07d27b71bbe7c9c4f68d05b6a96f29ccb26"
+checksum = "cbdec06e1b7a170198fb4f8179e552c2a13cc2a0321263de7c8e50c82c30974e"
 dependencies = [
  "clap",
  "indexmap",
