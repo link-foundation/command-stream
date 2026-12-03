@@ -443,7 +443,7 @@ fn check_files_and_buffers() {
                 "files": {"a.txt": "x", "missing.txt": "x"},
                 "exists": ["nope"],
                 "absent": ["."],
-                "types": {"t": "dir", "d": "file"},
+                "types": {"d": "file", "t": "dir"},
                 "buffers": {"b1": "ho\n", "b2": "x"},
             }),
             &r

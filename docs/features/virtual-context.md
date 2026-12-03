@@ -89,7 +89,7 @@ async fn virtual_context() -> ExampleResult {
 
 ```
 # virtual-context — Rust
-handler context: {"args":["one","two"],"env_value":"value","has_cwd":true,"stdin":"piped\n"}
+handler context: {"args":["one","two"],"stdin":"piped\n","has_cwd":true,"env_value":"value"}
 ```
 
 ## The same thing in other libraries
