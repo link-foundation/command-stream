@@ -348,6 +348,31 @@ describe('installed npm dependencies', () => {
     expect(outdatedFailures(outdated, blockers)).toEqual([]);
   });
 
+  test('requires the current cross-spawn version in the maintained 7.x line', async () => {
+    const dep = collectDependencies().find(
+      ({ name }) => name === 'cross-spawn'
+    );
+    expect(dep.distTag).toBe('7x');
+    const fetchJson = async (url) => {
+      expect(url).toBe('https://registry.npmjs.org/cross-spawn/7x');
+      return { version: '7.1.3' };
+    };
+    const stale = await checkDependencies([{ ...dep, version: '^7.1.2' }], {
+      fetchJson,
+    });
+    expect(stale.failures).toHaveLength(1);
+    const current = await checkDependencies([{ ...dep, version: '^7.1.3' }], {
+      fetchJson,
+    });
+    expect(current.failures).toEqual([]);
+    expect(
+      outdatedFailures({ 'cross-spawn': row('7.1.3', '7.1.3', '8.0.0') })
+    ).toEqual([]);
+    expect(
+      outdatedFailures({ 'cross-spawn': row('7.1.2', '7.1.3', '8.0.0') })
+    ).toHaveLength(1);
+  });
+
   test('fails closed when npm reports an error instead of packages', () => {
     const error = { error: { code: 'ENOTFOUND', summary: 'getaddrinfo' } };
     expect(outdatedFailures(error, blockers)).toEqual([
