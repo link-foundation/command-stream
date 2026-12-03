@@ -105,7 +105,9 @@ describe('issue #18 - process id access', () => {
       expect(result.stdout?.toString()).toBe('hello\n');
       expect(runner.pid).toBeUndefined();
     } finally {
-      if (!wasEnabled) disableVirtualCommands();
+      if (!wasEnabled) {
+        disableVirtualCommands();
+      }
     }
   });
 
