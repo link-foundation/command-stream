@@ -7,7 +7,7 @@ default-run = "command-stream-benchmarks"
 
 [dependencies]
 async-process = "=2.5.0"
-jiff = { version = "=1.0.1", default-features = false, features = ["std"] }
+jiff = { version = "=1.1.0", default-features = false, features = ["std"] }
 command-stream = { path = ".." }
 duct = "=1.1.2"
 futures = "=0.3.34"

@@ -31,7 +31,7 @@ nix = { version = "0.32.0", features = ["signal", "process", "fs"] }
 libc = "0.2.191"
 which = "8.0.6"
 glob = "0.3.4"
-jiff = { version = "1.0.1", default-features = false, features = ["std"] }
+jiff = { version = "1.1.0", default-features = false, features = ["std"] }
 portable-pty = "0.9.0"
 vt100 = "0.18.1"
 # recording.gif: frames are rasterised with 8x8 bitmap glyphs and encoded
@@ -39,9 +39,9 @@ vt100 = "0.18.1"
 gif = { version = "0.14.2", default-features = false, features = ["std"] }
 font8x8 = "0.3.1"
 
-meta-language = { version = "1.0.0", default-features = false }
+meta-language = { version = "2.1.1", default-features = false }
 
-tree-sitter = "0.27.0" # meta-language 1.0.0 exact pin: https://github.com/link-foundation/meta-language/issues/197
+tree-sitter = "0.27.0" # meta-language 2.1.1 exact pin: https://github.com/link-foundation/meta-language/issues/197
 tree-sitter-javascript = "0.25.0"
 
 [dev-dependencies]

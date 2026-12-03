@@ -3,7 +3,7 @@
 //! release-named branches. Missing Git refs or malformed manifests fail closed.
 //! ```cargo
 //! [dependencies]
-//! toml = "1.2.1"
+//! toml = "1.2.3"
 //! ```
 use std::env;
 use std::path::Path;

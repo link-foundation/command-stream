@@ -250,6 +250,6 @@ jobs:
       - name: Run secretlint over the working tree
         run: |
           npx --yes \
-            -p secretlint@14.0.1 \
+            -p secretlint@14.1.0 \
             -p @secretlint/secretlint-rule-preset-recommend@13.1.0 \
             secretlint "**/*"
