@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1
+
+### Patch Changes
+
+- 99d7352: Require `cross-spawn` 7.1.2 or newer in the 7.x series to address
+  GHSA-ghv9-86vm-4v8m and preserve Windows batch-file path resolution.
+
 ## 3.0.0
 
 ### Major Changes
