@@ -193,6 +193,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [1.14.1] - 2026-12-07
+
+### Changed
+
+- Refresh Rust crate, benchmark, and release-script dependencies for the repository's freshness check.
+
 ## [1.14.0] - 2026-12-03
 
 ### Fixed
