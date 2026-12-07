@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { constants, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
@@ -237,6 +237,64 @@ test('invalid PTY dimensions are rejected before starting a child', async () => 
     );
   }
 });
+
+for (const [trigger, options] of [
+  ['deadline', { timeoutMilliseconds: 1_000 }],
+  ['stop marker', { stopMarker: /ready for shutdown/ }],
+]) {
+  test(
+    `escalates shutdown of a SIGTERM-handling child after the ${trigger}`,
+    { timeout: 15_000, skip: process.platform === 'win32' },
+    async () => {
+      const directory = await mkdtemp(join(tmpdir(), 'command-stream-tui-'));
+      const trace = [];
+      try {
+        const result = captureTerminal({
+          file: process.execPath,
+          args: [
+            '-e',
+            `process.on('SIGTERM', () => console.log('shutdown requested'));
+            console.log('ready for shutdown');
+            setTimeout(() => process.exit(99), 10_000);`,
+          ],
+          ...options,
+          artifactDirectory: directory,
+          artifacts: ['transcript'],
+          onTrace: (event) => trace.push(event),
+        });
+
+        let capture;
+        if (trigger === 'deadline') {
+          await assert.rejects(result, (error) => {
+            assert.equal(
+              error.message,
+              'Terminal command timed out after 1000 ms'
+            );
+            capture = error.capture;
+            return true;
+          });
+          assert.equal(
+            trace.filter(({ type }) => type === 'timeout').length,
+            1
+          );
+        } else {
+          capture = await result;
+        }
+
+        // The child's own watchdog exits with code 99 if escalation never happens.
+        assert.equal(capture.signal, constants.signals.SIGKILL);
+        assert.match(capture.transcript, /ready for shutdown/);
+        assert.match(capture.transcript, /shutdown requested/);
+        assert.equal(
+          await readFile(join(directory, 'transcript.txt'), 'utf8'),
+          `${capture.transcript}\n`
+        );
+      } finally {
+        await rm(directory, { recursive: true, force: true });
+      }
+    }
+  );
+}
 
 test(
   'a virtual PTY uses its own TERM unless explicitly configured',

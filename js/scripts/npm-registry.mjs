@@ -74,16 +74,15 @@ function traceResponse(response, packageName, version) {
 }
 
 /**
- * Check whether a package version exists in npm registry metadata.
- * HTTP 404 means the package has not been published yet and is not an error.
+ * Read the exact version's manifest. Return null if npm cannot see it yet.
  * @param {string} packageName
  * @param {string} version
  * @param {object} options
  * @param {Function} [options.fetchFn]
  * @param {string} [options.registryUrl]
- * @returns {Promise<boolean>}
+ * @returns {Promise<object|null>}
  */
-export async function isPackageVersionPublished(
+export async function getPublishedPackageMetadata(
   packageName,
   version,
   {
@@ -113,7 +112,7 @@ export async function isPackageVersionPublished(
   traceResponse(response, packageName, version);
 
   if (response.status === 404) {
-    return false;
+    return null;
   }
 
   if (!response.ok) {
@@ -123,5 +122,13 @@ export async function isPackageVersionPublished(
   }
 
   const metadata = await response.json();
-  return metadata?.name === packageName && metadata?.version === version;
+  return metadata?.name === packageName && metadata?.version === version
+    ? metadata
+    : null;
+}
+
+export async function isPackageVersionPublished(packageName, version, options) {
+  return (
+    (await getPublishedPackageMetadata(packageName, version, options)) !== null
+  );
 }

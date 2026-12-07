@@ -20,7 +20,7 @@
 //! ```cargo
 //! [dependencies]
 //! regex = "1.13.2"
-//! ureq = "3.5.2"
+//! ureq = "3.6.0"
 //! ```
 
 use std::env;

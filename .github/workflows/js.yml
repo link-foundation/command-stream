@@ -497,7 +497,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, windows-2025]
+        # These process-tree checks only need macOS APIs. Run them on Intel
+        # runners so they do not compete with the ARM64 JavaScript suite.
+        os: [macos-15-intel, windows-2025]
         node-version: ['22.x', '24.x', '26.x']
     steps:
       - uses: actions/checkout@v7.0.1
@@ -668,8 +670,24 @@ jobs:
             npm pack "$backport/js" --pack-destination "$backport" --ignore-scripts
             npm publish "$backport/command-stream-2.6.1.tgz" --tag legacy-2 --ignore-scripts
           fi
-          bun js/scripts/wait-for-npm.mjs --package-name command-stream --release-version 2.6.1
-          test "$(npm view command-stream@2.6.1 dependencies.cross-spawn)" = '^7.1.2'
+          bun --eval '
+            import { getPublishedPackageMetadata } from "./js/scripts/npm-registry.mjs";
+            import { waitForNpmVersion } from "./js/scripts/wait-for-npm.mjs";
+            let manifest;
+            const available = await waitForNpmVersion({
+              packageName: "command-stream",
+              version: "2.6.1",
+              async checkAvailability(name, version) {
+                manifest = await getPublishedPackageMetadata(name, version);
+                return manifest !== null;
+              },
+            });
+            if (!available) throw new Error("command-stream@2.6.1 did not become available on npm");
+            const range = manifest.dependencies?.["cross-spawn"];
+            if (range !== "^7.1.2") {
+              throw new Error("Expected cross-spawn ^7.1.2 in command-stream@2.6.1, got " + range);
+            }
+          '
 
   instant-release:
     name: Instant JavaScript release

@@ -903,8 +903,12 @@ asserts on its captured output.
 #### Interactive sessions
 
 `captureTerminal()` is a batch call: every interaction is known up front and the
-child is killed after `timeoutMilliseconds` (30 s by default). When the input
-arrives later and from elsewhere — an authorization code a human pastes back
+shutdown starts after `timeoutMilliseconds` (30 s by default) or when a matched
+`stopMarker` finishes its `stopMarkerGraceMilliseconds` wait (250 ms by default).
+On Unix, shutdown sends `SIGTERM` and escalates to `SIGKILL` after 5 s if the
+child is still running. Once the child exits, the capture writes any configured
+artifacts. A deadline rejects with the partial result attached as `error.capture`.
+When input arrives later and from elsewhere — an authorization code a human pastes back
 minutes later, a chat-ops bridge, a test that interleaves assertions with input
 — use `openTerminal()`, which keeps the same PTY open until you close it:
 

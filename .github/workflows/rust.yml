@@ -231,6 +231,12 @@ jobs:
         with:
           toolchain: stable
 
+      # The offline package integration test runs real npm on every OS.
+      - name: Setup Node.js for npm integration tests
+        uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.x'
+
       - name: Cache cargo registry
         uses: actions/cache@v6.1.0
         with:

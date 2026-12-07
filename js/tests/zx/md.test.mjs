@@ -68,7 +68,7 @@ await $\`
 echo foo
 \`
 // 
-// `)
+// `);
     });
 
     test('[zx:test/md.test.ts:85:5:registration] accepts fences indented up to 3 spaces (CommonMark) and converts them', () => {

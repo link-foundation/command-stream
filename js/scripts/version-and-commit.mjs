@@ -125,15 +125,7 @@ function countChangesets() {
   }
 }
 
-/**
- * Get package version
- * @param {string} source - 'local' or 'remote'
- */
-async function getVersion(source = 'local') {
-  if (source === 'remote') {
-    const result = await runChecked($`git show origin/main:js/package.json`);
-    return JSON.parse(result.stdout).version;
-  }
+function getVersion() {
   return JSON.parse(readFileSync('./package.json', 'utf8')).version;
 }
 
@@ -159,33 +151,21 @@ async function main() {
       console.log(
         `Remote main has advanced (local: ${localHead}, remote: ${remoteHead})`
       );
-      console.log('This may indicate a previous attempt partially succeeded.');
-
-      // Check if the remote version is already the expected bump
-      const remoteVersion = await getVersion('remote');
-      console.log(`Remote version: ${remoteVersion}`);
-
-      // Check if there are changesets to process
-      const changesetCount = countChangesets();
-
-      if (mode === 'changeset' && changesetCount === 0) {
-        console.log('No changesets to process and remote has advanced.');
-        console.log(
-          'Assuming version bump was already completed in a previous attempt.'
-        );
-        setOutput('version_committed', 'false');
-        setOutput('already_released', 'true');
-        setOutput('new_version', remoteVersion);
-        return;
-      } else {
-        console.log('Rebasing on remote main to incorporate changes...');
-        await runChecked($`git rebase origin/main`);
-      }
+      await runChecked($`git rebase origin/main`);
     }
 
-    // Get current version before bump
-    const oldVersion = await getVersion();
+    const oldVersion = getVersion();
     console.log(`Current version: ${oldVersion}`);
+
+    // A previous attempt can consume the changesets before publishing finishes.
+    // Resume publication of the version now on main in that case.
+    if (mode === 'changeset' && countChangesets() === 0) {
+      console.log(`No changesets remain. Resuming release of ${oldVersion}.`);
+      setOutput('version_committed', 'false');
+      setOutput('already_released', 'true');
+      setOutput('new_version', oldVersion);
+      return;
+    }
 
     if (mode === 'instant') {
       console.log('Running instant version bump...');
@@ -209,7 +189,7 @@ async function main() {
     }
 
     // Get new version after bump
-    const newVersion = await getVersion();
+    const newVersion = getVersion();
     console.log(`New version: ${newVersion}`);
     setOutput('new_version', newVersion);
 

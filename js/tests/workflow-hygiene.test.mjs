@@ -363,13 +363,13 @@ describe('benchmark baselines stay reproducible across package releases', () => 
       (step) => step.name === 'Benchmark the pull request base'
     );
     const refresh =
-      'cargo update --offline --manifest-path benchmarks/Cargo.toml -p command-stream';
+      'cargo update --manifest-path benchmarks/Cargo.toml -p command-stream';
     const runLocked =
       'cargo run --release --locked --manifest-path benchmarks/Cargo.toml';
 
-    // The base branch can legitimately contain the previous package version in
-    // this nested lockfile. Refreshing just the local path dependency keeps all
-    // third-party versions pinned, after which --locked protects the benchmark.
+    // The base lockfile may name the previous local package version and pin
+    // third-party versions absent from the PR cache. Update the local package
+    // with registry access, then run with the resulting lockfile.
     expect(baseline.run).toContain(refresh);
     expect(baseline.run.indexOf(refresh)).toBeLessThan(
       baseline.run.indexOf(runLocked)
@@ -514,6 +514,18 @@ describe('the shipped quality gates are actually invoked', () => {
     ['check-crate-size.rs'],
   ])('rust.yml runs %s', (script) => {
     expect(rustRuns).toContain(`rust-script rust/scripts/${script}`);
+  });
+
+  test('Rust provisions npm before running the cross-platform integration tests', () => {
+    const { steps } = rust.doc.jobs.test;
+    const setup = steps.findIndex((step) =>
+      step.uses?.startsWith('actions/setup-node@')
+    );
+    const testStep = steps.findIndex((step) => step.name === 'Run tests');
+    expect(setup).toBeGreaterThan(-1);
+    expect(setup).toBeLessThan(testStep);
+    expect(steps[setup].if).toBeUndefined();
+    expect(steps[setup].with['node-version']).toBeTruthy();
   });
 
   test('every rust/scripts entry is invoked or a documented exception', () => {
