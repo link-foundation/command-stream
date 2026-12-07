@@ -18,9 +18,9 @@
 //! [dependencies]
 //! regex = "1.13.2"
 //! jiff = { version = "1.1.0", default-features = false, features = ["std"] }
-//! ureq = "3.5.2"
+//! ureq = "3.6.0"
 //! serde = { version = "1.0.229", features = ["derive"] }
-//! serde_json = "1.0.154"
+//! serde_json = "1.0.157"
 //! ```
 
 // `rust-script --test` builds this file as a test harness, where `main` is not

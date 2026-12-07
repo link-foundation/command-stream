@@ -10,7 +10,7 @@
 //! [dependencies]
 //! regex = "1.13.2"
 //! serde = { version = "1.0.229", features = ["derive"] }
-//! serde_json = "1.0.154"
+//! serde_json = "1.0.157"
 //! ```
 
 use regex::Regex;
