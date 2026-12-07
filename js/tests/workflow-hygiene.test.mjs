@@ -516,6 +516,18 @@ describe('the shipped quality gates are actually invoked', () => {
     expect(rustRuns).toContain(`rust-script rust/scripts/${script}`);
   });
 
+  test('Rust provisions npm before running the cross-platform integration tests', () => {
+    const { steps } = rust.doc.jobs.test;
+    const setup = steps.findIndex((step) =>
+      step.uses?.startsWith('actions/setup-node@')
+    );
+    const testStep = steps.findIndex((step) => step.name === 'Run tests');
+    expect(setup).toBeGreaterThan(-1);
+    expect(setup).toBeLessThan(testStep);
+    expect(steps[setup].if).toBeUndefined();
+    expect(steps[setup].with['node-version']).toBeTruthy();
+  });
+
   test('every rust/scripts entry is invoked or a documented exception', () => {
     // Standalone entry points that this repository deliberately does not wire
     // up. They come from the Rust pipeline template, where separate workflow
