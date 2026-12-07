@@ -685,7 +685,7 @@ jobs:
             if (!available) throw new Error("command-stream@2.6.1 did not become available on npm");
             const range = manifest.dependencies?.["cross-spawn"];
             if (range !== "^7.1.2") {
-              throw new Error(`Expected cross-spawn ^7.1.2 in command-stream@2.6.1, got ${range}`);
+              throw new Error("Expected cross-spawn ^7.1.2 in command-stream@2.6.1, got " + range);
             }
           '
 
