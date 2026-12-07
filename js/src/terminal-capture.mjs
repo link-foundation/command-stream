@@ -534,14 +534,35 @@ const watchTerminal = ({
 }) => {
   let stopTimer, timeoutTimer;
   let stopMarkerSeen = false;
-  return new Promise((resolve) => {
+  let automaticStopRequested = false;
+
+  const stop = ({ signal = 'SIGTERM', timeoutMilliseconds = 5_000 } = {}) => {
+    if (!state.exitStatus) {
+      child.kill(signal);
+      const killTimer = setTimeout(
+        () => child.kill('SIGKILL'),
+        timeoutMilliseconds
+      );
+      completion.then(() => clearTimeout(killTimer));
+    }
+    return completion;
+  };
+
+  const stopAutomatically = () => {
+    if (!automaticStopRequested) {
+      automaticStopRequested = true;
+      stop();
+    }
+  };
+
+  const completion = new Promise((resolve) => {
     if (hasTimeout(timeoutMilliseconds)) {
       timeoutTimer = setTimeout(() => {
         state.error = new Error(
           `Terminal command timed out after ${timeoutMilliseconds} ms`
         );
         trace('timeout', { timeoutMilliseconds });
-        child.kill('SIGTERM');
+        stopAutomatically();
       }, timeoutMilliseconds);
     }
 
@@ -558,13 +579,14 @@ const watchTerminal = ({
       interactionCoordinator.advance();
       waiters.check();
 
-      if (stopMarker && state.output.includes(stopMarker) && !stopMarkerSeen) {
+      if (
+        stopMarker &&
+        !stopMarkerSeen &&
+        matchesOutput(stopMarker, state.output)
+      ) {
         stopMarkerSeen = true;
         outputWriter.after(appendFrame);
-        stopTimer = setTimeout(
-          () => child.kill('SIGTERM'),
-          stopMarkerGraceMilliseconds
-        );
+        stopTimer = setTimeout(stopAutomatically, stopMarkerGraceMilliseconds);
       }
     });
     child.onExit(({ exitCode, signal, error }) => {
@@ -584,26 +606,8 @@ const watchTerminal = ({
       resolve(state.exitStatus);
     });
   });
+  return { completion, stop };
 };
-
-const stopTerminalSession =
-  ({ child, state, completion, finalize }) =>
-  async ({ signal = 'SIGTERM', timeoutMilliseconds = 5_000 } = {}) => {
-    if (!state.exitStatus) {
-      child.kill(signal);
-      let timer;
-      const stopped = await Promise.race([
-        completion.then(() => true),
-        new Promise((resolve) => {
-          timer = setTimeout(() => resolve(false), timeoutMilliseconds);
-        }),
-      ]).finally(() => clearTimeout(timer));
-      if (!stopped) {
-        child.kill('SIGKILL');
-      }
-    }
-    return finalize();
-  };
 
 const createTerminalSessionApi = ({
   child,
@@ -621,6 +625,7 @@ const createTerminalSessionApi = ({
   markDisposed,
   isDisposed,
   completion,
+  stop,
   artifactDirectory,
   artifactOptions,
   artifacts,
@@ -719,7 +724,10 @@ const createTerminalSessionApi = ({
     return currentTranscript();
   };
 
-  const stop = stopTerminalSession({ child, state, completion, finalize });
+  const close = async (options) => {
+    await stop(options);
+    return finalize();
+  };
 
   return {
     ...terminalSubscriptions(events, () =>
@@ -749,10 +757,10 @@ const createTerminalSessionApi = ({
     waitFor,
     send,
     finished,
-    close: stop,
+    close,
     dispose: async (options) => {
       try {
-        return await stop(options);
+        return await close(options);
       } catch {
         return undefined;
       }
@@ -870,7 +878,7 @@ export const openTerminal = async ({
     record,
   });
 
-  const completion = watchTerminal({
+  const { completion, stop } = watchTerminal({
     child,
     state,
     outputWriter,
@@ -903,6 +911,7 @@ export const openTerminal = async ({
     },
     isDisposed: () => disposed,
     completion,
+    stop,
     artifactDirectory,
     artifactOptions,
     artifacts,
