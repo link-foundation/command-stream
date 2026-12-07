@@ -112,7 +112,7 @@ describe('core', () => {
     assert.equal(typeof core.which.sync, 'function', 'core.which.sync')
     assert.equal(typeof core.within, 'function', 'core.within')
   })
-})
+});
 
 // prettier-ignore
 describe('cli', () => {
@@ -139,7 +139,7 @@ describe('cli', () => {
     assert.equal(typeof cli.printUsage, 'function', 'cli.printUsage')
     assert.equal(typeof cli.transformMarkdown, 'function', 'cli.transformMarkdown')
   })
-})
+});
 
 // prettier-ignore
 describe('index', () => {
@@ -495,4 +495,4 @@ describe('index', () => {
     assert.equal(typeof index.which.sync, 'function', 'index.which.sync')
     assert.equal(typeof index.within, 'function', 'index.within')
   })
-})
+});
