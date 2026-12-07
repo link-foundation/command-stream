@@ -89,6 +89,85 @@ test('release staging is safe to repeat after consuming a fragment', () => {
   }
 });
 
+test('a release retry resumes publication when main has consumed its changeset', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'release-retry-'));
+  const checkout = join(directory, 'checkout');
+  const remote = join(directory, 'remote.git');
+  const output = join(directory, 'github-output');
+  const preload = join(directory, 'preload.mjs');
+  const cwd = join(checkout, 'js');
+  const git = (...args) =>
+    execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  try {
+    mkdirSync(join(cwd, '.changeset'), { recursive: true });
+    mkdirSync(join(cwd, 'scripts'));
+    git('init', '-q', '-b', 'main', checkout);
+    git('init', '-q', '--bare', remote);
+    git('config', 'user.name', 'Test');
+    git('config', 'user.email', 'test@example.com');
+    git('remote', 'add', 'origin', remote);
+
+    const fragment = join(cwd, '.changeset', 'pending.md');
+    const manifest = join(cwd, 'package.json');
+    writeFileSync(fragment, "---\n'command-stream': patch\n---\n\nDemo fix.\n");
+    const writeVersion = (version) =>
+      writeFileSync(
+        manifest,
+        JSON.stringify({
+          version,
+          scripts: { 'changeset:version': 'bun scripts/version.mjs' },
+        })
+      );
+    writeVersion('3.0.0');
+    writeFileSync(join(cwd, 'scripts', 'merge-changesets.mjs'), '');
+    writeFileSync(
+      join(cwd, 'scripts', 'version.mjs'),
+      'throw new Error("No unreleased changesets found.");\n'
+    );
+    git('add', '.');
+    git('commit', '-qm', 'pending release');
+    const original = git('rev-parse', 'HEAD');
+
+    rmSync(fragment);
+    writeVersion('3.0.1');
+    git('commit', '-qam', '3.0.1');
+    const released = git('rev-parse', 'HEAD');
+    git('push', '-q', 'origin', 'main');
+    git('reset', '--hard', original);
+
+    // Keep the release retry independent of the CDN while using the real shell.
+    writeFileSync(
+      preload,
+      `import { mock } from 'bun:test';
+import { $ } from ${JSON.stringify(import.meta.resolve('../src/$.mjs'))};
+mock.module(${JSON.stringify(import.meta.resolve('../scripts/use-m-loader.mjs'))}, () => ({
+  loadUseM: async () => async (name) =>
+    name === 'command-stream' ? { $ } : { makeConfig: () => ({ mode: 'changeset' }) },
+}));\n`
+    );
+    execFileSync(
+      process.execPath,
+      [
+        '--preload',
+        preload,
+        join(import.meta.dir, '../scripts/version-and-commit.mjs'),
+        '--mode',
+        'changeset',
+      ],
+      { cwd, env: { ...process.env, GITHUB_OUTPUT: output }, timeout: 10_000 }
+    );
+
+    expect(git('rev-parse', 'HEAD')).toBe(released);
+    expect(readFileSync(output, 'utf8').trim().split('\n')).toEqual([
+      'version_committed=false',
+      'already_released=true',
+      'new_version=3.0.1',
+    ]);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}, 15_000);
+
 test('only a lost push race is rebased and retried', async () => {
   let pushes = 0;
   let rebases = 0;

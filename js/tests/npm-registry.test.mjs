@@ -9,6 +9,7 @@ import { test, expect } from 'bun:test';
 import {
   buildPackageMetadataUrl,
   encodePackageName,
+  getPublishedPackageMetadata,
   isPackageVersionPublished,
   normalizeRegistryUrl,
 } from '../scripts/npm-registry.mjs';
@@ -122,6 +123,25 @@ test('issue #209: bypasses stale package metadata when the exact version is live
   expect(request.url.searchParams.has('cache-bust')).toBe(true);
   expect(request.options.headers['cache-control']).toBe('no-cache');
   expect(request.options.signal).toBeInstanceOf(AbortSignal);
+});
+
+test('returns dependency data from the same exact-version response', async () => {
+  const manifest = {
+    name: 'command-stream',
+    version: '2.6.1',
+    dependencies: { 'cross-spawn': '^7.1.2' },
+  };
+  const metadata = await getPublishedPackageMetadata(
+    'command-stream',
+    '2.6.1',
+    {
+      fetchFn: async (url) =>
+        new URL(url).pathname === '/command-stream/2.6.1'
+          ? jsonResponse(200, manifest)
+          : jsonResponse(404, {}, 'Not Found'),
+    }
+  );
+  expect(metadata).toEqual(manifest);
 });
 
 test('issue #209: does not accept another package with the requested version', async () => {
