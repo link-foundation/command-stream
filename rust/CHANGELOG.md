@@ -194,6 +194,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [2.0.0] - 2026-12-08
+
+### Changed
+
+- Migrate the Rust translation API and its exposed link and rule types to Meta Language 2.x.
+- Enable translation by default through the new `translation` feature. Process-only consumers can disable default features to omit Meta Language and the grammar dependencies.
+
 ## [1.14.1] - 2026-12-07
 
 ### Changed
