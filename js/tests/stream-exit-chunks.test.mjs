@@ -1,6 +1,8 @@
 import { test, expect } from 'bun:test';
+import { PassThrough } from 'node:stream';
 import './test-helper.mjs'; // Automatically sets up beforeEach/afterEach cleanup
 import { $ } from '../src/$.mjs';
+import { pumpReadable } from '../src/$.quote.mjs';
 
 // Regression tests for issue #155:
 //   1. stream() must yield a { type: 'exit', code } chunk when the process exits
@@ -8,6 +10,19 @@ import { $ } from '../src/$.mjs';
 //      grandchild keeps the stdio pipes open
 
 const isWindows = process.platform === 'win32';
+
+test('the pipe reader captures output when a child exits immediately', async () => {
+  const stdout = new PassThrough();
+  const chunks = [];
+  const pumping = pumpReadable(stdout, (chunk) => chunks.push(chunk));
+
+  stdout.end('output');
+  // The runtime resumes the pipe when the child exits.
+  stdout.resume();
+
+  await pumping;
+  expect(Buffer.concat(chunks).toString()).toBe('output');
+});
 
 test('stream() yields an exit chunk with the exit code (success)', async () => {
   const cmd = $({ mirror: false })`echo hello`;

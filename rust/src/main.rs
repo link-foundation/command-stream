@@ -4,6 +4,7 @@
 
 use command_stream::run;
 use std::env;
+#[cfg(feature = "translation")]
 use std::io::{IsTerminal, Read};
 
 #[tokio::main]
@@ -26,20 +27,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     if args[0] == "fy" {
-        let parsed = command_stream::fy::cli::parse_arguments(&args[1..]);
-        let mut ctx = command_stream::commands::CommandContext::new(args[1..].to_vec());
-        if parsed.as_ref().is_ok_and(|parsed| {
-            !parsed.help && parsed.positional.first().is_none_or(|path| path == "-")
-        }) && !std::io::stdin().is_terminal()
+        #[cfg(not(feature = "translation"))]
         {
-            let mut source = String::new();
-            std::io::stdin().read_to_string(&mut source)?;
-            ctx.stdin = Some(source);
+            eprintln!("command-stream fy requires the Cargo feature `translation`");
+            std::process::exit(1);
         }
-        let result = command_stream::commands::fy(ctx).await;
-        print!("{}", result.stdout);
-        eprint!("{}", result.stderr);
-        std::process::exit(result.code);
+        #[cfg(feature = "translation")]
+        {
+            let parsed = command_stream::fy::cli::parse_arguments(&args[1..]);
+            let mut ctx = command_stream::commands::CommandContext::new(args[1..].to_vec());
+            if parsed.as_ref().is_ok_and(|parsed| {
+                !parsed.help && parsed.positional.first().is_none_or(|path| path == "-")
+            }) && !std::io::stdin().is_terminal()
+            {
+                let mut source = String::new();
+                std::io::stdin().read_to_string(&mut source)?;
+                ctx.stdin = Some(source);
+            }
+            let result = command_stream::commands::fy(ctx).await;
+            print!("{}", result.stdout);
+            eprint!("{}", result.stderr);
+            std::process::exit(result.code);
+        }
     }
 
     let command = args.join(" ");

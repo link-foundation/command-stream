@@ -84,10 +84,8 @@ export async function drainPumpsAfterExit(runner, pumps, pumpAbort) {
  */
 export function createExitPromise(child, runner) {
   // Bun's spawn exposes an `exited` promise. Note that even under Bun we may
-  // have spawned via Node's child_process (e.g. when an explicit stdin pipe is
-  // needed), in which case `child.exited` is undefined and we must fall back to
-  // the event-based path below — otherwise `await undefined` resolves
-  // immediately with the wrong (undefined) exit code.
+  // have spawned via Node's child_process for piped stdio. Its children emit
+  // exit events and do not provide an `exited` promise.
   //
   // Even on the Bun path we still race against cancellation: killRunner aborts
   // the runner's internal controller, and we must resolve promptly so the

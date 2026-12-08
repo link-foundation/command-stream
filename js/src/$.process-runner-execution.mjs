@@ -37,6 +37,8 @@ import {
   drainPumpsAfterExit,
 } from './$.process-runner-exit.mjs';
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
+import { validateInterruption } from './$.process-runner-base.mjs';
+import { setSigintForwarding } from './$.state.mjs';
 import {
   executeSyncProcess,
   processSyncResult,
@@ -86,58 +88,7 @@ function isInteractiveMode(stdin, options) {
 }
 
 /**
- * Spawn process using Bun
- * @param {Array} argv - Command arguments
- * @param {object} config - Spawn configuration
- * @returns {object} Child process
- */
-function spawnWithBun(argv, config) {
-  const { cwd, env, isInteractive } = config;
-
-  trace(
-    'ProcessRunner',
-    () =>
-      `spawnBun: Creating process | ${JSON.stringify({
-        command: argv[0],
-        args: argv.slice(1),
-        isInteractive,
-        cwd,
-        platform: process.platform,
-      })}`
-  );
-
-  if (isInteractive) {
-    trace(
-      'ProcessRunner',
-      () => `spawnBun: Using interactive mode with inherited stdio`
-    );
-    return Bun.spawn(argv, {
-      cwd,
-      env,
-      stdin: 'inherit',
-      stdout: 'inherit',
-      stderr: 'inherit',
-    });
-  }
-
-  trace(
-    'ProcessRunner',
-    () =>
-      `spawnBun: Using non-interactive mode with pipes and detached=${process.platform !== 'win32'}`
-  );
-
-  return Bun.spawn(argv, {
-    cwd,
-    env,
-    stdin: 'pipe',
-    stdout: config.stdout ?? 'pipe',
-    stderr: config.stderr ?? 'pipe',
-    detached: process.platform !== 'win32',
-  });
-}
-
-/**
- * Spawn process using Node
+ * Spawn process using Node's child process API
  * @param {Array} argv - Command arguments
  * @param {object} config - Spawn configuration
  * @returns {object} Child process
@@ -167,12 +118,17 @@ function spawnWithNode(argv, config) {
     });
   }
 
+  // On Windows a detached cmd.exe loses its descendants' piped output.
+  // Other piped children start outside the job that ends with the parent.
+  const detached =
+    process.platform !== 'win32' ||
+    (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0]));
   const child = cp.spawn(argv[0], argv.slice(1), {
     cwd,
     env,
     shell,
     stdio: ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe'],
-    detached: process.platform !== 'win32',
+    detached,
   });
 
   trace(
@@ -197,31 +153,23 @@ function spawnWithNode(argv, config) {
  * @returns {object} Child process
  */
 function spawnChild(argv, config) {
-  const { stdin, shell } = config;
   // Make sure we never try to spawn from a deleted/inaccessible working
   // directory, which would make the OS-level spawn fail (issue #44).
   config = { ...config, cwd: resolveSpawnCwd(config.cwd) };
-  const needsExplicitPipe = stdin !== 'inherit' && stdin !== 'ignore';
-  const preferNodeForInput = isBun && needsExplicitPipe;
-  const preferNodeForShellArgv = isBun && shell;
-
-  trace(
-    'ProcessRunner',
-    () =>
-      `About to spawn process | ${JSON.stringify({
-        needsExplicitPipe,
-        preferNodeForInput,
-        preferNodeForShellArgv,
-        runtime: isBun ? 'Bun' : 'Node',
-        command: argv[0],
-        args: argv.slice(1),
-      })}`
-  );
-
-  if (preferNodeForInput || preferNodeForShellArgv) {
-    return spawnWithNode(argv, config);
+  if (isBun && config.isInteractive && !config.shell) {
+    trace('ProcessRunner', () => 'spawnBun: Using inherited terminal stdio');
+    return Bun.spawn(argv, {
+      cwd: config.cwd,
+      env: config.env,
+      stdin: 'inherit',
+      stdout: 'inherit',
+      stderr: 'inherit',
+    });
   }
-  return isBun ? spawnWithBun(argv, config) : spawnWithNode(argv, config);
+
+  // Bun.spawn transfers pipe ownership to Web streams when its stdio getters
+  // are read. The Node-compatible pipes can also be unref'ed after that point.
+  return spawnWithNode(argv, config);
 }
 
 /**
@@ -368,10 +316,7 @@ function handleInheritStdin(runner, isInteractive) {
 
   if (isPipedIn) {
     trace('ProcessRunner', () => `stdin: Pumping piped input to child process`);
-    return runner._pumpStdinTo(
-      runner._child,
-      runner.options.capture ? runner.inChunks : null
-    );
+    return runner._pumpStdinTo();
   }
 
   trace(
@@ -507,9 +452,6 @@ function throwErrexitIfNeeded(runner, globalShellSettings) {
 function stopForAbort(runner) {
   runner.kill();
   trace('ProcessRunner', () => 'Process kill initiated due to abort');
-  if (runner._abortController && !runner._abortController.signal.aborted) {
-    runner._abortController.abort();
-  }
 }
 
 /**
@@ -563,10 +505,7 @@ function setupExternalAbortSignal(runner) {
       () =>
         `External signal already aborted, killing process and aborting internal controller`
     );
-    runner.kill();
-    if (runner._abortController && !runner._abortController.signal.aborted) {
-      runner._abortController.abort();
-    }
+    stopForAbort(runner);
   }
 }
 
@@ -902,6 +841,13 @@ export function attachExecutionMethods(ProcessRunner, deps) {
           })}`
       );
 
+      if ('interruption' in options) {
+        validateInterruption(options.interruption);
+        setSigintForwarding(
+          this,
+          !this.finished && options.interruption !== 'caller'
+        );
+      }
       this.options = { ...this.options, ...options };
       setupExternalAbortSignal(this);
 
@@ -1131,7 +1077,11 @@ export function attachExecutionMethods(ProcessRunner, deps) {
 
   ProcessRunner.prototype._forwardTTYStdin = function () {
     trace('ProcessRunner', () => `_forwardTTYStdin ENTER`);
-    if (!process.stdin.isTTY || !this._child.stdin) {
+    if (
+      this.options.interruption === 'caller' ||
+      !process.stdin.isTTY ||
+      !this._child.stdin
+    ) {
       return;
     }
 
@@ -1152,6 +1102,10 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       };
 
       const cleanup = () => {
+        if (this._stopInheritedStdin !== cleanup) {
+          return;
+        }
+        this._stopInheritedStdin = null;
         process.stdin.removeListener('data', onData);
         if (process.stdin.setRawMode) {
           process.stdin.setRawMode(false);
@@ -1159,14 +1113,15 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         process.stdin.pause();
       };
 
+      this._stopInheritedStdin = cleanup;
       process.stdin.on('data', onData);
 
-      const childExit = isBun
-        ? this._child.exited
-        : new Promise((resolve) => {
-            this._child.once('close', resolve);
-            this._child.once('exit', resolve);
-          });
+      const childExit =
+        this._child.exited ??
+        new Promise((resolve) => {
+          this._child.once('close', resolve);
+          this._child.once('exit', resolve);
+        });
 
       childExit.then(cleanup).catch(cleanup);
 

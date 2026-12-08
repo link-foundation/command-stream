@@ -74,6 +74,7 @@ pub use development::{
 mod detach;
 pub mod events;
 pub mod execa;
+#[cfg(feature = "translation")]
 pub mod fy;
 pub mod local_bin;
 #[doc(hidden)]
@@ -740,6 +741,7 @@ impl ProcessRunner {
             "seq" => Some(commands::seq(ctx).await),
             "tee" => Some(commands::tee(ctx).await),
             "test" => Some(commands::test(ctx).await),
+            #[cfg(feature = "translation")]
             "$fy" => Some(commands::fy(ctx).await),
             "head" => Some(commands::head(ctx).await),
             "tail" => Some(commands::tail(ctx).await),

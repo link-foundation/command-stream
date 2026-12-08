@@ -5,9 +5,8 @@ import { trace } from './$.trace.mjs';
 import {
   activeProcessRunners,
   virtualCommands,
-  installSignalHandlers,
   monitorParentStreams,
-  uninstallSignalHandlers,
+  setSigintForwarding,
 } from './$.state.mjs';
 import { StreamEmitter } from './$.stream-emitter.mjs';
 import { processOutput } from './$.ansi.mjs';
@@ -18,6 +17,12 @@ import {
 } from './$.process-runner-timeout.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
+
+function validateInterruption(interruption = 'managed') {
+  if (interruption !== 'managed' && interruption !== 'caller') {
+    throw new TypeError('interruption must be one of managed, caller');
+  }
+}
 
 /**
  * Wait for child stream to become available
@@ -330,6 +335,7 @@ class ProcessRunner extends StreamEmitter {
     };
     // Reject a malformed `timeout` up front instead of ignoring it (#227).
     normalizeTimeout(this.options.timeout);
+    validateInterruption(this.options.interruption);
 
     this.outChunks = this.options.capture ? [] : null;
     this.errChunks = this.options.capture ? [] : null;
@@ -380,7 +386,7 @@ class ProcessRunner extends StreamEmitter {
           2
         )}`
     );
-    installSignalHandlers();
+    setSigintForwarding(this, this.options.interruption !== 'caller');
 
     this.finished = false;
   }
@@ -656,6 +662,10 @@ class ProcessRunner extends StreamEmitter {
   }
 
   _handleParentStreamClosure() {
+    if (this._detachedChild || this.options.interruption === 'caller') {
+      return;
+    }
+
     if (this.finished || this._cancelled) {
       trace(
         'ProcessRunner',
@@ -752,11 +762,8 @@ class ProcessRunner extends StreamEmitter {
     );
 
     activeProcessRunners.delete(this);
+    setSigintForwarding(this, false);
     cleanupPipeline(this);
-
-    if (activeProcessRunners.size === 0) {
-      uninstallSignalHandlers();
-    }
 
     if (this.listeners) {
       this.listeners.clear();
@@ -770,4 +777,4 @@ class ProcessRunner extends StreamEmitter {
   }
 }
 
-export { ProcessRunner, isBun };
+export { ProcessRunner, isBun, validateInterruption };

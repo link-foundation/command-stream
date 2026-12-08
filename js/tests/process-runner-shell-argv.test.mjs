@@ -57,19 +57,45 @@ describe('ProcessRunner shell file/args mode', () => {
     ).toBe('echo a b');
   });
 
-  test('runs argv through the platform shell asynchronously', async () => {
-    const runner = new ProcessRunner(shellArgvSpec(), {
-      mirror: false,
-      stdin: 'ignore',
+  for (const interruption of ['managed', 'caller']) {
+    test(`runs argv through the platform shell with ${interruption} interruption`, async () => {
+      const runner = new ProcessRunner(shellArgvSpec(), {
+        interruption,
+        mirror: false,
+        stdin: 'ignore',
+      });
+
+      const exited = runner.start();
+      if (interruption === 'caller') {
+        expect(runner.detach()).toBe(true);
+      }
+      const result = await exited;
+
+      expect(result.code).toBe(0);
+      expect(result.stdout?.toString()).toBe(
+        'ARG[--install-extension]\nARG[publisher.extension]\n'
+      );
     });
+  }
 
-    const result = await runner;
+  test.skipIf(!isWindows)(
+    'captures external output from cmd.exe in exec mode',
+    async () => {
+      const runner = new ProcessRunner(
+        {
+          mode: 'exec',
+          file: process.env.ComSpec || 'cmd.exe',
+          args: ['/d', '/c', 'node', '--version'],
+        },
+        { mirror: false, stdin: 'ignore' }
+      );
 
-    expect(result.code).toBe(0);
-    expect(result.stdout?.toString()).toBe(
-      'ARG[--install-extension]\nARG[publisher.extension]\n'
-    );
-  });
+      const result = await runner;
+
+      expect(result.code).toBe(0);
+      expect(result.stdout?.toString()).toMatch(/^v\d+\.\d+\.\d+\r?\n$/);
+    }
+  );
 
   test('runs argv through the platform shell synchronously', () => {
     const runner = new ProcessRunner(shellArgvSpec(), {

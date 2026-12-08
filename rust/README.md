@@ -28,6 +28,14 @@ options in both implementations.
 `command-stream fy input.sh output.mjs` generates an interpreter-backed Node module
 using `sh` and refuses to overwrite existing output.
 
+Cargo enables the `translation` feature by default. It provides
+`command_stream::fy`, the `$fy` virtual command, and the `command-stream fy` CLI
+subcommand. Process-only consumers can set `default-features = false` on
+`command-stream` to omit Meta Language and the Tree-sitter grammars. To enable
+translation explicitly, add `features = ["translation"]` to that dependency.
+If you pass networks, queries, or rule sets directly to the Rust translation
+API, use Meta Language 2.x in your own manifest.
+
 ## ShellJS compatibility
 
 `command_stream::shelljs::ShellJs` provides asynchronous command calls with

@@ -72,6 +72,8 @@ export interface ProcessOptions {
   interactive?: boolean;
   /** Let the built-in parser handle `&&`, `||`, `;` and subshells. Default: `true`. */
   shellOperators?: boolean;
+  /** Give the caller ownership of interruption. Default: `'managed'`. */
+  interruption?: 'managed' | 'caller';
   /** Signal used by `kill()` without an argument and by `signal` aborts. Default: `'SIGTERM'`. */
   killSignal?: KillSignal;
   /** Milliseconds to wait before escalating to SIGKILL. Default: `100`. */
@@ -399,6 +401,11 @@ export declare class ProcessRunner
   sync(): StreamResult;
   /** Run asynchronously and resolve to the result. */
   async(): Promise<StreamResult>;
+  /**
+   * Unref an already spawned child and its pipes. Continue observing its
+   * output and exit while the caller runs. Returns false without a live child.
+   */
+  detach(): boolean;
   /**
    * Start the command detached from the caller (new session, stdio ignored,
    * `unref()`'d) and resolve with its pid once it has spawned.

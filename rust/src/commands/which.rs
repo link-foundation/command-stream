@@ -7,7 +7,7 @@ use crate::utils::{CommandResult, VirtualUtils};
 const VIRTUAL_COMMANDS: &[&str] = &[
     "echo", "pwd", "cd", "true", "false", "sleep", "cat", "ls", "mkdir", "rm", "touch", "cp", "mv",
     "basename", "dirname", "env", "exit", "which", "yes", "seq", "tee", "test", "head", "tail",
-    "sort", "uniq", "$fy",
+    "sort", "uniq",
 ];
 
 /// Execute the which command
@@ -28,7 +28,9 @@ pub async fn which(ctx: CommandContext) -> CommandResult {
         }
 
         // Check if it's a virtual/builtin command
-        if VIRTUAL_COMMANDS.contains(&cmd.as_str()) {
+        if VIRTUAL_COMMANDS.contains(&cmd.as_str())
+            || (cfg!(feature = "translation") && cmd == "$fy")
+        {
             output.push_str(&format!("{}: shell builtin\n", cmd));
         } else {
             // Try to find in PATH

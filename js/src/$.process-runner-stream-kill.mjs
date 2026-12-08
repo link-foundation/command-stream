@@ -151,16 +151,13 @@ function scheduleForcefulEscalation(pid, graceMilliseconds, runtime) {
  * @param {string} [signal] - Signal to send first (default 'SIGTERM')
  * @param {number} [graceMilliseconds] - Time the child is given to handle the
  *   signal before SIGKILL follows (default 100)
+ * @returns {boolean} Whether a forceful signal was sent
  */
-export function killChildProcess(
+function signalChildProcess(
   child,
   signal = 'SIGTERM',
   graceMilliseconds = DEFAULT_KILL_GRACE
 ) {
-  if (!child || !child.pid) {
-    return;
-  }
-
   const runtime = isBun ? 'Bun' : 'Node';
   const pid = child.pid;
   trace(
@@ -190,32 +187,31 @@ export function killChildProcess(
   // taskkill and the direct-child fallback are both forceful on Windows.
   // Retrying after a grace period could kill a different process that reused
   // the terminated child's PID.
-  if (process.platform === 'win32') {
-    child.removeAllListeners?.();
-    return;
-  }
-
-  if (forceful) {
-    if (isBun) {
-      try {
-        child.kill();
-        trace(
-          'ProcessRunner',
-          () => `Called child.kill() for Bun process ${pid}`
-        );
-      } catch (err) {
-        trace(
-          'ProcessRunner',
-          () => `Error calling child.kill(): ${err.message}`
-        );
-      }
-    }
-  } else {
-    // Otherwise escalate to SIGKILL once the grace period has passed, so
-    // termination is still guaranteed for a process that ignores the signal.
+  if (process.platform !== 'win32' && !forceful) {
     scheduleForcefulEscalation(pid, graceMilliseconds, runtime);
   }
+  return forceful;
+}
 
+export function killChildProcess(child, signal, graceMilliseconds) {
+  if (!child?.pid) {
+    return;
+  }
+  const forceful = signalChildProcess(child, signal, graceMilliseconds);
+  if (forceful && isBun && process.platform !== 'win32') {
+    try {
+      child.kill();
+      trace(
+        'ProcessRunner',
+        () => `Called child.kill() for Bun process ${child.pid}`
+      );
+    } catch (err) {
+      trace(
+        'ProcessRunner',
+        () => `Error calling child.kill(): ${err.message}`
+      );
+    }
+  }
   child.removeAllListeners?.();
 }
 
@@ -497,6 +493,16 @@ export function attachStreamKillMethods(ProcessRunner) {
       () => `kill | signal=${effectiveSignal} finished=${this.finished}`
     );
     if (this.finished) {
+      return;
+    }
+    const child = this._child;
+    if (
+      child?.pid &&
+      (this.options.interruption === 'caller' || this._detachedChild)
+    ) {
+      if (!Number.isInteger(child.exitCode) && !child.signalCode) {
+        signalChildProcess(child, effectiveSignal, this.options.killGrace);
+      }
       return;
     }
     killRunner(this, effectiveSignal);

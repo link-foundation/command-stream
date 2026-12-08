@@ -150,23 +150,23 @@ describe('dependency freshness', () => {
       ({ ecosystem, name }) => ecosystem === 'cargo' && name === 'meta-language'
     );
     const fetchJson = async () => ({
-      crate: { max_stable_version: '2.1.1' },
+      crate: { max_stable_version: '3.1.1' },
       versions: [
-        { num: '2.1.1', yanked: false },
-        { num: '1.9.9', yanked: false },
-        { num: '1.11.0-rc.1', yanked: false },
-        { num: '1.10.0', yanked: false },
-        { num: '1.10.1', yanked: true },
+        { num: '3.1.1', yanked: false },
+        { num: '2.3.2', yanked: false },
+        { num: '2.5.0-rc.1', yanked: false },
+        { num: '2.4.0', yanked: false },
+        { num: '2.4.1', yanked: true },
       ],
     });
-    const current = await checkDependencies([{ ...dep, version: '1.10.0' }], {
+    const current = await checkDependencies([dep], {
       fetchJson,
     });
     expect(current.failures).toEqual([]);
-    const stale = await checkDependencies([{ ...dep, version: '1.9.9' }], {
+    const stale = await checkDependencies([{ ...dep, version: '2.3.2' }], {
       fetchJson,
     });
-    expect(stale.failures[0]).toContain('latest 1.10.0');
+    expect(stale.failures[0]).toContain('latest 2.4.0');
   });
 
   test('uses npm latest, including scoped packages and development dependencies', async () => {

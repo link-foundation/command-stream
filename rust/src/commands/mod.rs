@@ -13,6 +13,7 @@ mod echo;
 mod env;
 mod exit;
 mod r#false;
+#[cfg(feature = "translation")]
 mod fy;
 mod ls;
 mod mkdir;
@@ -37,6 +38,7 @@ pub use dirname::dirname;
 pub use echo::echo;
 pub use env::env;
 pub use exit::exit;
+#[cfg(feature = "translation")]
 pub use fy::fy;
 pub use ls::ls;
 pub use mkdir::mkdir;

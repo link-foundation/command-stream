@@ -26,6 +26,7 @@ async fn hostile_arguments_stay_literal() {
 }
 
 #[test]
+#[cfg(feature = "translation")]
 fn fy_cli_creates_a_module_and_refuses_to_overwrite() {
     let directory = tempfile::tempdir().unwrap();
     let input = directory.path().join("script.sh");
@@ -51,6 +52,17 @@ fn fy_cli_creates_a_module_and_refuses_to_overwrite() {
         .status
         .success());
     assert_eq!(std::fs::read_to_string(output).unwrap(), module);
+}
+
+#[test]
+#[cfg(not(feature = "translation"))]
+fn fy_cli_reports_the_disabled_feature() {
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_command-stream"))
+        .args(["fy", "--help"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("Cargo feature `translation`"));
 }
 
 #[test]

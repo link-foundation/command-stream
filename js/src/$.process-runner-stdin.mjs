@@ -16,8 +16,10 @@ async function writeChunk(sink, bytes) {
 }
 
 /** Forward stdin until EOF or child exit, without destroying the shared source. */
-export async function pumpInheritedStdin(child, captureChunks) {
+export async function pumpInheritedStdin() {
   trace('ProcessRunner', () => '_pumpStdinTo ENTER');
+  const child = this._child;
+  const captureChunks = this.options.capture ? this.inChunks : null;
   if (!child.stdin) {
     return;
   }
@@ -27,6 +29,7 @@ export async function pumpInheritedStdin(child, captureChunks) {
   const wasFlowing = source.readableFlowing;
   let pending = Promise.resolve();
   let stopped = false;
+  let detached = false;
   let finish;
   const finished = new Promise((resolve) => {
     finish = resolve;
@@ -36,6 +39,7 @@ export async function pumpInheritedStdin(child, captureChunks) {
       return;
     }
     stopped = true;
+    this._stopInheritedStdin = null;
     source.off('data', data);
     source.off('end', stop);
     source.off('error', stop);
@@ -45,6 +49,10 @@ export async function pumpInheritedStdin(child, captureChunks) {
       source.pause();
     }
     finish();
+  };
+  this._stopInheritedStdin = () => {
+    detached = true;
+    stop();
   };
   const data = (chunk) => {
     source.pause();
@@ -81,6 +89,10 @@ export async function pumpInheritedStdin(child, captureChunks) {
   }
   await finished;
   await pending;
+  if (detached) {
+    writer?.releaseLock();
+    return;
+  }
   try {
     if (writer) {
       await writer.close();

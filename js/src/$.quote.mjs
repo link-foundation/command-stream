@@ -2,6 +2,7 @@
 // Handles safe interpolation of values into shell commands
 
 import { trace } from './$.trace.mjs';
+import { asBuffer } from './$.stream-utils.mjs';
 
 // ---------------------------------------------------------------------------
 // Pre-quoted passthrough (legacy, off by default)
@@ -557,7 +558,6 @@ export async function pumpReadable(readable, onChunk, signal) {
     return;
   }
   trace('Utils', () => 'pumpReadable: Starting to pump readable stream');
-  const { asBuffer } = await import('./$.stream-utils.mjs');
 
   // Web/Bun ReadableStream: use an explicit reader so a pending read() can be
   // cancelled when the signal aborts.
