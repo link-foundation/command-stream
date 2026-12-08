@@ -677,8 +677,9 @@ console.log(result.code); // 143
 
 During asynchronous startup, the early handle's `kill(signal)` cancels pending
 startup. Its `pid`, standard streams, status properties, and `native` reference
-follow the runtime child after spawn; later `process.child` reads return that
-native Node.js or Bun object. Built-ins have no native child, but the handle can
+follow the runtime child after spawn. Piped commands expose a Node-compatible
+child on both runtimes. Bun commands using an inherited interactive terminal
+expose a Bun subprocess. Built-ins have no native child, but the handle can
 still cancel them. After completion `process.child` is `null`; use `process.pid`
 when the process id must survive cleanup.
 
@@ -1740,6 +1741,7 @@ As with any shell-enabled process, pass only trusted `file` and `args` values; s
 - `sync()`: Shortcut for `start({ mode: 'sync' })` - execute synchronously (blocks until completion)
 - `stream()`: Returns an async iterator for real-time chunk processing
 - `pipe(destination)`: Programmatically pipe output to another command (returns new ProcessRunner)
+- `detach()`: Unref a running child while keeping its output and exit observable
 - `then()`, `catch()`, `finally()`: Promise interface for await support (auto-starts in async mode)
 
 #### Properties
@@ -1775,6 +1777,7 @@ As with any shell-enabled process, pass only trusted `file` and `args` values; s
 - `capture: boolean` - Whether to capture output in result object
 - `stdin: 'inherit' | 'ignore' | string | Buffer` - How to handle stdin
 - `interactive: boolean` - Enable TTY forwarding for interactive commands (requires `stdin: 'inherit'` and TTY environment)
+- `interruption: 'managed' | 'caller'` - Choose who handles interruption. See [Caller-owned interruption](#caller-owned-interruption)
 - `cwd: string` - Working directory for command
 - `env: object` - The child's complete environment. It **replaces** the inherited environment rather than adding to it, so spread `process.env` to keep it: `{ ...process.env, MY_VAR: 'value' }`. To remove an inherited variable, leave it out or set it to `undefined`: `{ ...process.env, ANTHROPIC_API_KEY: undefined }` (the same applies to `captureTerminal()`/`openTerminal()` `env`, and to the built-in `env` command)
 - `exitPumpGrace: number` - Milliseconds to wait for buffered output to drain after the process exits before aborting stdio reads held open by a grandchild (default `100`; see [Async Iteration](#async-iteration-real-time-streaming))
@@ -2114,6 +2117,38 @@ await $({ timeout: 60_000, signal: ac.signal, killSignal: 'SIGINT' })`./build`;
 // Sync mode is bounded too.
 $({ timeout: 1000 })`sleep 10`.sync().timedOut; // true
 ```
+
+#### Caller-owned interruption
+
+Use `interruption: 'caller'` when the parent handles SIGINT and decides when to
+stop a child. Command Stream skips its global SIGINT forwarding and automatic
+shutdown on parent output closure for that runner. For an interactive child
+using an inherited terminal, the operating system still delivers terminal
+signals to the foreground process group.
+
+```javascript
+import { ProcessRunner } from 'command-stream/process-runner';
+
+const runner = new ProcessRunner(
+  { mode: 'exec', file: './browser', args: [] },
+  { interruption: 'caller', mirror: false, stdin: 'pipe' }
+);
+const ready = new Promise((resolve) => runner.once('stdout', resolve));
+const exited = runner.start();
+await Promise.race([ready, exited]);
+
+// Keep the runner and streams so the owner can observe or stop the child.
+runner.kill('SIGTERM');
+const result = await exited; // Child's actual exit code and signal
+```
+
+Call `runner.detach()` after the child has spawned to unref the process and its
+pipes and stop automatic interruption. It returns `true` for a live child,
+including on repeated calls. It returns `false` before a native child exists,
+for in-process commands, and after the child exits. Output and exit
+observation continue while the parent is running. An unreferenced child and a
+pending promise alone do not keep the parent alive. The pipes close if the
+parent exits, so a child intended to survive should tolerate closed stdio.
 
 #### Detached commands
 

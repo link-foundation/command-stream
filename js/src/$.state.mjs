@@ -23,6 +23,7 @@ let parentStreamListeners = [];
 
 // Set of active ProcessRunner instances
 export const activeProcessRunners = new Set();
+const sigintRunners = new Set();
 
 // Track if SIGINT handler has been installed
 let sigintHandlerInstalled = false;
@@ -105,7 +106,7 @@ export function disableVirtualCommands() {
  */
 function findActiveRunners() {
   const activeChildren = [];
-  for (const runner of activeProcessRunners) {
+  for (const runner of sigintRunners) {
     if (!runner.finished) {
       if (runner._child && runner._child.pid) {
         activeChildren.push(runner);
@@ -194,7 +195,7 @@ function isOurHandlerInstalled() {
 /**
  * Install SIGINT handler for graceful shutdown
  */
-export function installSignalHandlers() {
+function installSignalHandlers() {
   const hasOurHandler = isOurHandlerInstalled();
 
   if (sigintHandlerInstalled && hasOurHandler) {
@@ -227,7 +228,7 @@ export function installSignalHandlers() {
 /**
  * Uninstall SIGINT handler
  */
-export function uninstallSignalHandlers() {
+function uninstallSignalHandlers() {
   if (!sigintHandlerInstalled || !sigintHandler) {
     trace(
       'SignalHandler',
@@ -239,11 +240,20 @@ export function uninstallSignalHandlers() {
   trace(
     'SignalHandler',
     () =>
-      `Removing SIGINT handler | ${JSON.stringify({ activeRunners: activeProcessRunners.size })}`
+      `Removing SIGINT handler | ${JSON.stringify({ activeRunners: sigintRunners.size })}`
   );
   process.removeListener('SIGINT', sigintHandler);
   sigintHandlerInstalled = false;
   sigintHandler = null;
+}
+
+export function setSigintForwarding(runner, enabled) {
+  if (enabled) {
+    sigintRunners.add(runner);
+    installSignalHandlers();
+  } else if (sigintRunners.delete(runner) && sigintRunners.size === 0) {
+    uninstallSignalHandlers();
+  }
 }
 
 /**
@@ -277,6 +287,7 @@ export function forceCleanupAll() {
   });
 
   activeProcessRunners.clear();
+  sigintRunners.clear();
   sigintHandlerInstalled = false;
   sigintHandler = null;
 

@@ -22,6 +22,7 @@ import {
 } from './$.shell.mjs';
 import { createResult } from './$.result.mjs';
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
+import { setSigintForwarding } from './$.state.mjs';
 
 function detachedSpawnArguments(runner) {
   if (runner.spec.mode === 'pipeline') {
@@ -111,6 +112,33 @@ export function startDetachedSync(runner) {
 }
 
 export function attachDetachMethods(ProcessRunner) {
+  /** Unref an already spawned child without closing its pipes or ending observation. */
+  ProcessRunner.prototype.detach = function () {
+    const child = this._child;
+    if (
+      this.finished ||
+      !child?.pid ||
+      Number.isInteger(child.exitCode) ||
+      child.signalCode
+    ) {
+      return false;
+    }
+    if (!this._detachedChild) {
+      this._detachedChild = true;
+      setSigintForwarding(this, false);
+      this._stopInheritedStdin?.();
+      child.unref();
+      child.stdin?.unref?.();
+      child.stdout?.unref?.();
+      child.stderr?.unref?.();
+      trace(
+        'ProcessRunner',
+        () => `Unreferenced observable child | pid=${child.pid}`
+      );
+    }
+    return true;
+  };
+
   /**
    * Start the command detached from the caller and resolve with `{ pid }`
    * without waiting for it to finish (issue #232).

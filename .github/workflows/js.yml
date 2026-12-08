@@ -350,6 +350,7 @@ jobs:
           node --test js/tests/node-windows-kill.mjs
           node --test js/tests/stdin-epipe.test.mjs
           node --test js/tests/process-runner-signal-exit.test.mjs
+          node --test js/tests/process-runner-interruption.test.mjs
           node --test js/tests/github-cli-body.test.mjs
           node --test js/tests/virtual-exit.test.mjs
 
