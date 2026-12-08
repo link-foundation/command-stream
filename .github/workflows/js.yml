@@ -260,13 +260,6 @@ jobs:
         working-directory: js
         run: bun install --frozen-lockfile
 
-      - name: Trace detached Windows shell output
-        if: matrix.os == 'windows-2025' && matrix.runtime == 'bun'
-        timeout-minutes: 2
-        run: |
-          node experiments/issue-247/windows-shell-stdio.mjs
-          bun experiments/issue-247/windows-shell-stdio.mjs
-
       - name: Test Windows spawning on the JavaScript 2.6.1 backport
         if: matrix.os == 'windows-2025' && matrix.runtime == 'bun'
         shell: bash

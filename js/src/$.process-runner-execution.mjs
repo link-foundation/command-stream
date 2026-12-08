@@ -118,14 +118,17 @@ function spawnWithNode(argv, config) {
     });
   }
 
+  // On Windows a detached cmd.exe loses its descendants' piped output.
+  // Other piped children start outside the job that ends with the parent.
+  const detached =
+    process.platform !== 'win32' ||
+    (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0]));
   const child = cp.spawn(argv[0], argv.slice(1), {
     cwd,
     env,
     shell,
     stdio: ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe'],
-    // Windows assigns ordinary children to a job that kills them when their
-    // parent exits. A detached child starts without a console on Windows.
-    detached: true,
+    detached,
   });
 
   trace(

@@ -2149,8 +2149,10 @@ for in-process commands, and after the child exits. Output and exit
 observation continue while the parent is running. An unreferenced child and a
 pending promise alone do not keep the parent alive. The pipes close if the
 parent exits, so a child intended to survive should tolerate closed stdio.
-On Windows, piped children start in a separate process group so that a later
-`detach()` can let them outlive the supervisor.
+For a Windows handoff that must outlive the supervisor, launch the executable
+directly. `cmd.exe` starts in its regular console mode so it can pass the pipes
+to commands it launches. `detach()` still unreferences the runner's handles
+while that shell remains tied to the supervisor by Windows.
 
 #### Detached commands
 
