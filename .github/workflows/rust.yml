@@ -255,6 +255,11 @@ jobs:
         working-directory: rust
         run: cargo test --all-features --verbose
 
+      - name: Verify the process-only build
+        if: runner.os == 'Linux'
+        working-directory: rust
+        run: cargo test --locked --no-default-features --test command_builder
+
       - name: Verify example process deadline isolation
         if: runner.os == 'Linux'
         env:

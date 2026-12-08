@@ -2,9 +2,9 @@
 //!
 //! Uses meta-language's query/capture/template model. The evaluator adds named
 //! rendering modes, conditional sections, variadic separators and indentation
-//! shared with the npm 0.46.0 implementation. Rust meta-language 1.0.0 now has
-//! recursive rendering too; the historical gaps and current status are recorded
-//! in `js/docs/meta-language-gaps.md`.
+//! shared with the npm 0.46.0 implementation. Meta Language 2.x also supports
+//! recursive rendering. See `js/docs/meta-language-gaps.md` for the translation
+//! behavior this evaluator adds.
 
 use std::collections::HashMap;
 

@@ -6,7 +6,9 @@ use std::path::Path;
 pub async fn cli(args: &[String]) -> io::Result<Option<i32>> {
     match args.first().map(String::as_str) {
         Some("--help" | "-h") => {
-            println!("Usage: command-stream <command> [args...]\n  repl [--crate PATH] [--disable-readline]    Rust REPL (requires Evcxr)\n  dev Cargo.toml [watch-glob ...] [--repl]    Restart Cargo on changes\n  fy input.sh output.mjs                     Translate a shell script");
+            println!("Usage: command-stream <command> [args...]\n  repl [--crate PATH] [--disable-readline]    Rust REPL (requires Evcxr)\n  dev Cargo.toml [watch-glob ...] [--repl]    Restart Cargo on changes");
+            #[cfg(feature = "translation")]
+            println!("  fy input.sh output.mjs                     Translate a shell script");
             Ok(Some(0))
         }
         Some("repl") => {

@@ -527,8 +527,9 @@ pub fn parse_shell_command(command: &str) -> Option<ParsedCommand> {
 pub fn needs_real_shell(command: &str) -> bool {
     // `$fy` is a registered literal command name; expansion in its arguments
     // still requires the real shell.
-    let trimmed = command.trim_start();
-    let command = trimmed
+    #[cfg(feature = "translation")]
+    let command = command
+        .trim_start()
         .strip_prefix("$fy")
         .filter(|rest| rest.is_empty() || rest.starts_with(char::is_whitespace))
         .unwrap_or(command);

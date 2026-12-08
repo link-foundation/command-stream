@@ -11,8 +11,8 @@ const issuePattern =
 const sections = ['dependencies', 'dev-dependencies', 'build-dependencies'];
 // The 7.x line retains the callable CommonJS API and support for Node 22.0.
 const npmCompatibilityTags = new Map([['cross-spawn', '7x']]);
-// The fy API accepts and returns meta-language 1.x types.
-const cargoCompatibilityMajors = new Map([['meta-language', 1]]);
+// The fy API accepts and returns meta-language 2.x types.
+const cargoCompatibilityMajors = new Map([['meta-language', 2]]);
 
 function cargoDependencies(text, file) {
   const manifest = Bun.TOML.parse(text);
