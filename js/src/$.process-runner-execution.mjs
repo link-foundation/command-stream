@@ -124,9 +124,8 @@ function spawnWithNode(argv, config) {
     shell,
     stdio: ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe'],
     // Windows assigns ordinary children to a job that kills them when their
-    // parent exits. A child must start in its own group for later detach().
+    // parent exits. A detached child starts without a console on Windows.
     detached: true,
-    windowsHide: true,
   });
 
   trace(
