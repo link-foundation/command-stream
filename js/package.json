@@ -215,7 +215,7 @@
     "dejavu-fonts-ttf": "^2.37.3",
     "esbuild": "0.28.2",
     "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
     "jscpd": "^5.4.3",
