@@ -526,8 +526,8 @@ jobs:
         working-directory: js
         run: npm ci --ignore-scripts
 
-      - name: Run descendant termination regressions
-        run: node --test js/tests/windows-tree-kill.test.mjs js/tests/node-windows-kill.mjs js/tests/stdin-epipe.test.mjs
+      - name: Run process lifetime regressions
+        run: node --test js/tests/windows-tree-kill.test.mjs js/tests/node-windows-kill.mjs js/tests/stdin-epipe.test.mjs js/tests/process-runner-interruption.test.mjs
 
   release:
     name: Release JavaScript package

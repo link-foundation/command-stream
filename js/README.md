@@ -2149,6 +2149,8 @@ for in-process commands, and after the child exits. Output and exit
 observation continue while the parent is running. An unreferenced child and a
 pending promise alone do not keep the parent alive. The pipes close if the
 parent exits, so a child intended to survive should tolerate closed stdio.
+On Windows, piped children start in a separate process group so that a later
+`detach()` can let them outlive the supervisor.
 
 #### Detached commands
 

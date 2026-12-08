@@ -123,7 +123,10 @@ function spawnWithNode(argv, config) {
     env,
     shell,
     stdio: ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe'],
-    detached: process.platform !== 'win32',
+    // Windows assigns ordinary children to a job that kills them when their
+    // parent exits. A child must start in its own group for later detach().
+    detached: true,
+    windowsHide: true,
   });
 
   trace(
