@@ -2142,6 +2142,26 @@ runner.kill('SIGTERM');
 const result = await exited; // Child's actual exit code and signal
 ```
 
+A managed `kill()` (the default `interruption: 'managed'`) finishes the runner
+at once with the cancellation result, for example code `143` for `SIGTERM`,
+while the child may still be handling the signal. Call `runner.waitForExit()`
+to wait until every process the runner started has exited. It resolves with
+the real `{ code, signal }` of the interrupted process, so a supervisor can
+release a browser profile, a port, or a lock file only once nothing uses it:
+
+```javascript
+runner.kill('SIGTERM');
+const result = await runner; // { code: 143, ... } - the cancellation result
+const exit = await runner.waitForExit(); // { code: 0, signal: null }
+```
+
+`waitForExit()` keeps waiting through the `SIGKILL` that follows `killGrace`
+and, on Linux and macOS, until the interrupted command's whole process group
+has exited, so a shell wrapper exiting first does not end the wait. Without a
+kill it resolves with the command's exit, and with `{ code, signal: null }`
+from the result when no process was started (a failed spawn or a virtual
+command). It starts the runner when it has not started yet.
+
 Call `runner.detach()` after the child has spawned to unref the process and its
 pipes and stop automatic interruption. It returns `true` for a live child,
 including on repeated calls. It returns `false` before a native child exists,

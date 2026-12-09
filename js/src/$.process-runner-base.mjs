@@ -15,6 +15,7 @@ import {
   clearCommandTimeout,
   normalizeTimeout,
 } from './$.process-runner-timeout.mjs';
+import { releaseChildListeners } from './$.process-runner-exit-wait.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
 
@@ -249,7 +250,7 @@ function cleanupChildProcess(runner) {
     () => `Cleaning up child process ${runner._child.pid}`
   );
   try {
-    runner._child.removeAllListeners?.();
+    releaseChildListeners(runner._child);
   } catch (e) {
     trace('ProcessRunner', () => `Error removing listeners: ${e.message}`);
   }

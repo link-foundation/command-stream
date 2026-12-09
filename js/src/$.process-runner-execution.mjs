@@ -39,6 +39,7 @@ import {
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
 import { validateInterruption } from './$.process-runner-base.mjs';
 import { setSigintForwarding } from './$.state.mjs';
+import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 import {
   executeSyncProcess,
   processSyncResult,
@@ -739,6 +740,9 @@ async function executeChildProcess(runner, argv, config) {
     stderr: runner.options.stderr,
   });
   runner._pid = runner._child?.pid; // recorded before _cleanup() drops `child`
+  if (runner._child) {
+    trackChildExit(runner, runner._child);
+  }
 
   if (runner._child) {
     trace(

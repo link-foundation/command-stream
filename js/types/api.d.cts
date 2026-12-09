@@ -241,6 +241,16 @@ export interface ExitChunk {
   signal: NodeJS.Signals | null;
 }
 
+/**
+ * Real exit of a process, resolved by `ProcessRunner#waitForExit()`. Both are
+ * null when no process was started (a failed spawn or an in-process command
+ * reports its result code instead).
+ */
+export interface ProcessExitStatus {
+  code: number | null;
+  signal: NodeJS.Signals | null;
+}
+
 /** Items yielded by `ProcessRunner#stream()` and `for await ... of runner`. */
 export type StreamChunk = OutputChunk | ExitChunk;
 
@@ -433,6 +443,13 @@ export declare class ProcessRunner
   [Symbol.asyncIterator](): AsyncGenerator<StreamChunk, void, unknown>;
   /** Kill the command (defaults to the `killSignal` option). */
   kill(signal?: KillSignal): void;
+  /**
+   * Resolve once every operating system process the runner started has
+   * exited. After a managed `kill()` the runner's result is the cancellation
+   * result; this reports the interrupted process's real exit instead. Starts
+   * the runner when it has not started yet.
+   */
+  waitForExit(): Promise<ProcessExitStatus>;
   /** Complete the command with `result`; used internally. */
   finish(result: CommandResult): CommandResult;
 }

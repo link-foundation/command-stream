@@ -5,6 +5,7 @@
 import { ProcessRunner as RootProcessRunner } from 'command-stream';
 import {
   ProcessRunner,
+  type ProcessExitStatus,
   type ProcessOptions,
   type StreamResult,
 } from 'command-stream/process-runner';
@@ -18,4 +19,7 @@ export async function subpath(): Promise<void> {
   const result = await runner;
   expectType<Equal<typeof result, StreamResult>>();
   expectType<Equal<typeof result.signal, NodeJS.Signals | null>>();
+  const exit = await runner.waitForExit();
+  expectType<Equal<typeof exit, ProcessExitStatus>>();
+  expectType<Equal<typeof exit.code, number | null>>();
 }
