@@ -2143,25 +2143,18 @@ runner.kill('SIGTERM');
 const result = await exited; // Child's actual exit code and signal
 ```
 
-A managed `kill()` (the default `interruption: 'managed'`) finishes the runner
-at once with the cancellation result, for example code `143` for `SIGTERM`,
-while the child may still be handling the signal. Call `runner.waitForExit()`
-to wait until every process the runner started has exited. It resolves with
-the real `{ code, signal }` of the interrupted process, so a supervisor can
-release a browser profile, a port, or a lock file only once nothing uses it:
+A managed `kill()` settles the runner at once with the cancellation result
+(code `143` for `SIGTERM`) while the child may still be exiting. Await
+`runner.waitForExit()` for the real `{ code, signal }` once every process the
+runner started has exited, for example before releasing a port or lock file.
+It waits through the `SIGKILL` after `killGrace` and, on Linux and macOS, until
+the process group is empty. Without a kill it resolves with the command's exit.
 
 ```javascript
 runner.kill('SIGTERM');
-const result = await runner; // { code: 143, ... } - the cancellation result
+await runner; // { code: 143, ... } - the cancellation result
 const exit = await runner.waitForExit(); // { code: 0, signal: null }
 ```
-
-`waitForExit()` keeps waiting through the `SIGKILL` that follows `killGrace`
-and, on Linux and macOS, until the interrupted command's whole process group
-has exited, so a shell wrapper exiting first does not end the wait. Without a
-kill it resolves with the command's exit, and with `{ code, signal: null }`
-from the result when no process was started (a failed spawn or a virtual
-command). It starts the runner when it has not started yet.
 
 Call `runner.detach()` after the child has spawned to unref the process and its
 pipes and stop automatic interruption. It returns `true` for a live child,
@@ -2171,8 +2164,8 @@ observation continue while the parent is running. An unreferenced child and a
 pending promise alone do not keep the parent alive. The pipes close if the
 parent exits, so a child intended to survive should tolerate closed stdio.
 For a Windows handoff that must outlive the supervisor, launch the executable
-directly (and keep the default `windowsDetached`). `cmd.exe` starts in its regular console mode so it can pass the pipes
-to commands it launches. `detach()` still unreferences the runner's handles
+directly with the default `windowsDetached`. `cmd.exe` starts in its regular
+console mode so it can pass the pipes to commands it launches. `detach()` still unreferences the runner's handles
 while that shell remains tied to the supervisor by Windows.
 
 #### Detached commands
