@@ -350,7 +350,7 @@ async fn main() {
 Both return `None` if the spawn fails, so `wait_for_pid()` never waits forever
 for a process that will not exist.
 
-When you need to know *why* the spawn failed, use `wait_for_spawn()` or
+When you need to know _why_ the spawn failed, use `wait_for_spawn()` or
 `try_collect()` instead. Both keep the startup error (a missing executable, a
 file that is not executable, a missing working directory) as the original
 `std::io::Error`, so its `kind()` and OS error code survive:
