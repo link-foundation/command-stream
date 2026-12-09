@@ -23,6 +23,7 @@ import {
 import { createResult } from './$.result.mjs';
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
 import { setSigintForwarding } from './$.state.mjs';
+import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 
 function detachedSpawnArguments(runner) {
   if (runner.spec.mode === 'pipeline') {
@@ -63,6 +64,7 @@ function spawnChild(runner) {
   );
   const child = cp.spawn(file, args, options);
   child.unref();
+  trackChildExit(runner, child);
   return child;
 }
 

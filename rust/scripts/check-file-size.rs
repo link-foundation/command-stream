@@ -6,7 +6,7 @@
 //!
 //! ```cargo
 //! [dependencies]
-//! walkdir = "3.0.0"
+//! walkdir = "3.1.0"
 //! ```
 
 use std::fs;

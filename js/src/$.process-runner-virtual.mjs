@@ -3,6 +3,7 @@ import { commandIterator, isCommandIterable } from './$.command-output.mjs';
 // Part of the modular ProcessRunner architecture
 
 import { trace } from './$.trace.mjs';
+import { trackRunnerExit } from './$.process-runner-exit-wait.mjs';
 import { safeWrite, stdinDataFromOptions } from './$.stream-utils.mjs';
 import {
   applyVirtualProcessContext,
@@ -268,6 +269,7 @@ export function attachVirtualCommandMethods(ProcessRunner, deps) {
           { mode: 'shell', command: originalCommand || cmd },
           modifiedOptions
         );
+        trackRunnerExit(this, realRunner);
         return await realRunner._doStartAsync();
       }
 

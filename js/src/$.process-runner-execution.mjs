@@ -37,8 +37,12 @@ import {
   drainPumpsAfterExit,
 } from './$.process-runner-exit.mjs';
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
-import { validateInterruption } from './$.process-runner-base.mjs';
+import {
+  validateInterruption,
+  validateWindowsDetached,
+} from './$.process-runner-base.mjs';
 import { setSigintForwarding } from './$.state.mjs';
+import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 import {
   executeSyncProcess,
   processSyncResult,
@@ -119,10 +123,13 @@ function spawnWithNode(argv, config) {
   }
 
   // On Windows a detached cmd.exe loses its descendants' piped output.
-  // Other piped children start outside the job that ends with the parent.
+  // Other piped children start outside the job that ends with the parent,
+  // unless the caller asks for an attached child with `windowsDetached: false`
+  // (a detached console program such as PowerShell can lose its stdout).
   const detached =
     process.platform !== 'win32' ||
-    (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0]));
+    (config.windowsDetached ??
+      (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0])));
   const child = cp.spawn(argv[0], argv.slice(1), {
     cwd,
     env,
@@ -739,6 +746,9 @@ async function executeChildProcess(runner, argv, config) {
     stderr: runner.options.stderr,
   });
   runner._pid = runner._child?.pid; // recorded before _cleanup() drops `child`
+  if (runner._child) {
+    trackChildExit(runner, runner._child);
+  }
 
   if (runner._child) {
     trace(
@@ -841,6 +851,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
           })}`
       );
 
+      if ('windowsDetached' in options) {
+        validateWindowsDetached(options.windowsDetached);
+      }
       if ('interruption' in options) {
         validateInterruption(options.interruption);
         setSigintForwarding(
@@ -1002,6 +1015,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         stdin,
         isInteractive,
         shell: shellArgv,
+        windowsDetached: this.options.windowsDetached,
       });
 
       this.finish(result);

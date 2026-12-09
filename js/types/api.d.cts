@@ -74,6 +74,14 @@ export interface ProcessOptions {
   shellOperators?: boolean;
   /** Give the caller ownership of interruption. Default: `'managed'`. */
   interruption?: 'managed' | 'caller';
+  /**
+   * Windows only: the native `detached` spawn flag for piped commands. By
+   * default an executable started directly is detached (so `detach()` can
+   * hand it off) and `cmd.exe` is attached. `false` starts the command
+   * attached, which keeps the piped stdout of console programs such as
+   * Windows PowerShell readable. Ignored on other platforms.
+   */
+  windowsDetached?: boolean;
   /** Signal used by `kill()` without an argument and by `signal` aborts. Default: `'SIGTERM'`. */
   killSignal?: KillSignal;
   /** Milliseconds to wait before escalating to SIGKILL. Default: `100`. */
@@ -238,6 +246,16 @@ export interface OutputChunk<T extends OutputStreamName = OutputStreamName> {
 export interface ExitChunk {
   type: 'exit';
   code: number;
+  signal: NodeJS.Signals | null;
+}
+
+/**
+ * Real exit of a process, resolved by `ProcessRunner#waitForExit()`. Both are
+ * null when no process was started (a failed spawn or an in-process command
+ * reports its result code instead).
+ */
+export interface ProcessExitStatus {
+  code: number | null;
   signal: NodeJS.Signals | null;
 }
 
@@ -433,6 +451,13 @@ export declare class ProcessRunner
   [Symbol.asyncIterator](): AsyncGenerator<StreamChunk, void, unknown>;
   /** Kill the command (defaults to the `killSignal` option). */
   kill(signal?: KillSignal): void;
+  /**
+   * Resolve once every operating system process the runner started has
+   * exited. After a managed `kill()` the runner's result is the cancellation
+   * result; this reports the interrupted process's real exit instead. Starts
+   * the runner when it has not started yet.
+   */
+  waitForExit(): Promise<ProcessExitStatus>;
   /** Complete the command with `result`; used internally. */
   finish(result: CommandResult): CommandResult;
 }

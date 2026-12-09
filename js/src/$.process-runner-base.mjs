@@ -15,12 +15,23 @@ import {
   clearCommandTimeout,
   normalizeTimeout,
 } from './$.process-runner-timeout.mjs';
+import { releaseChildListeners } from './$.process-runner-exit-wait.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
 
 function validateInterruption(interruption = 'managed') {
   if (interruption !== 'managed' && interruption !== 'caller') {
     throw new TypeError('interruption must be one of managed, caller');
+  }
+}
+
+/**
+ * Validate the Windows-only native `detached` spawn flag (issue #254).
+ * @param {boolean} [windowsDetached] - undefined keeps the default
+ */
+function validateWindowsDetached(windowsDetached) {
+  if (windowsDetached !== undefined && typeof windowsDetached !== 'boolean') {
+    throw new TypeError('windowsDetached must be a boolean');
   }
 }
 
@@ -249,7 +260,7 @@ function cleanupChildProcess(runner) {
     () => `Cleaning up child process ${runner._child.pid}`
   );
   try {
-    runner._child.removeAllListeners?.();
+    releaseChildListeners(runner._child);
   } catch (e) {
     trace('ProcessRunner', () => `Error removing listeners: ${e.message}`);
   }
@@ -336,6 +347,7 @@ class ProcessRunner extends StreamEmitter {
     // Reject a malformed `timeout` up front instead of ignoring it (#227).
     normalizeTimeout(this.options.timeout);
     validateInterruption(this.options.interruption);
+    validateWindowsDetached(this.options.windowsDetached);
 
     this.outChunks = this.options.capture ? [] : null;
     this.errChunks = this.options.capture ? [] : null;
@@ -777,4 +789,4 @@ class ProcessRunner extends StreamEmitter {
   }
 }
 
-export { ProcessRunner, isBun, validateInterruption };
+export { ProcessRunner, isBun, validateInterruption, validateWindowsDetached };

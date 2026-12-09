@@ -10,6 +10,11 @@ import cp from 'child_process';
 import { Readable, Writable } from 'node:stream';
 import { createExitPromise } from './$.process-runner-exit.mjs';
 import { killChildProcess } from './$.process-runner-stream-kill.mjs';
+import {
+  observeChildExit,
+  trackRunnerExit,
+  trackStatusExit,
+} from './$.process-runner-exit-wait.mjs';
 import { trace } from './$.trace.mjs';
 import {
   findAvailableShell,
@@ -314,6 +319,7 @@ function spawnShellCommand(commandStr, options, loginShell = false) {
     stderr: child.stderr,
     stdin: child.stdin ? Writable.toWeb(child.stdin) : null,
     exited,
+    status: observeChildExit(child),
     kill: (signal) => child.kill(signal),
   };
 }
@@ -402,6 +408,7 @@ function nativePipelineStage(runner, command, input, last, collector, pumps) {
     },
     runner.options.loginShell
   );
+  trackStatusExit(runner, proc.status ?? observeChildExit(proc), proc.pid);
   const stop = () =>
     killChildProcess(
       proc,
@@ -595,6 +602,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
 
     try {
       trace('ProcessRunner', () => 'Executing source command');
+      trackRunnerExit(this, source);
       const sourceResult = await source._startAsync();
 
       if (sourceResult.code !== 0) {
@@ -618,6 +626,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
         ...destination.options,
         stdin: sourceResult.stdout,
       });
+      trackRunnerExit(this, destWithStdin);
 
       const destResult = await destWithStdin._startAsync();
 
