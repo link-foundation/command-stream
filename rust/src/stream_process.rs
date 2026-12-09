@@ -3,6 +3,11 @@
 //! [`run_streaming_process`] spawns the child, pumps its stdio into the
 //! stream's channel, and stops it on request, on drop, or when the configured
 //! [`crate::StreamingRunner::timeout`] elapses (issue #227).
+//!
+//! The task owns the child's process group (its process tree on Windows)
+//! through an [`OwnedProcessGroup`] guard. When the Tokio runtime shuts down
+//! and drops the task before the child is reaped, the guard stops the whole
+//! group synchronously, so no descendant outlives its owner (issue #253).
 
 use std::collections::HashMap;
 use std::ffi::OsString;
@@ -166,6 +171,9 @@ pub(crate) async fn run_streaming_process(
     env.apply(cmd.as_std_mut());
 
     let mut child = cmd.spawn()?;
+    // Armed until the child is confirmed to have exited; dropping the task
+    // anywhere before that, as a runtime shutdown does, stops the group.
+    let mut owned_group = OwnedProcessGroup::new(child.id());
     // Publish the id before any awaiting, so a consumer asking for it as soon
     // as the first chunk arrives already sees it.
     let _ = pid_tx.send(child.id());
@@ -205,6 +213,9 @@ pub(crate) async fn run_streaming_process(
     tokio::select! {
         status = child.wait() => {
             let status = status?;
+            // The leader exited on its own. Descendants it left in the
+            // background are not stopped, as before.
+            owned_group.disarm();
             #[cfg(unix)]
             {
                 use std::os::unix::process::ExitStatusExt;
@@ -221,6 +232,7 @@ pub(crate) async fn run_streaming_process(
             let signal = maybe_signal.unwrap_or_else(|| DEFAULT_KILL_SIGNAL.to_string());
             trace_lazy("StreamingRunner", || format!("Kill requested | signal={}", signal));
             code = stop_child(&mut child, &signal, grace.kill_ms, &exit_signal_tx).await;
+            owned_group.disarm();
         }
         () = &mut deadline => {
             trace_lazy("StreamingRunner", || {
@@ -228,6 +240,7 @@ pub(crate) async fn run_streaming_process(
             });
             let _ = timed_out_tx.send(true);
             code = stop_child(&mut child, &kill_signal, grace.kill_ms, &exit_signal_tx).await;
+            owned_group.disarm();
         }
     }
 
@@ -269,6 +282,46 @@ pub(crate) async fn run_streaming_process(
     trace_lazy("StreamingRunner", || format!("Exited with code: {}", code));
 
     Ok(())
+}
+
+/// Stops a streaming child's process group when dropped while still armed.
+///
+/// The normal stop path is asynchronous: it delivers the kill signal, waits
+/// for the grace period and reaps the child on the runtime. A runtime that
+/// shuts down drops the task instead, and Tokio's `kill_on_drop` then reaches
+/// only the direct child. This guard lives in the task, so its synchronous
+/// `Drop` runs in exactly that case and sends `SIGKILL` to the whole group
+/// on Unix (the kernel delivers it; nothing is spawned), or stops the process
+/// tree with `taskkill /T /F` on Windows.
+///
+/// It is disarmed once the child is confirmed to have exited. Until then the
+/// leader is unreaped, so its pid, and therefore the group id, cannot have
+/// been reused. On Unix the child always leads its own group
+/// (`process_group(0)`), so the group id equals its pid.
+pub(crate) struct OwnedProcessGroup {
+    pid: Option<u32>,
+}
+
+impl OwnedProcessGroup {
+    pub(crate) fn new(pid: Option<u32>) -> Self {
+        OwnedProcessGroup { pid }
+    }
+
+    /// The child has been reaped; there is nothing left to own.
+    pub(crate) fn disarm(&mut self) {
+        self.pid = None;
+    }
+}
+
+impl Drop for OwnedProcessGroup {
+    fn drop(&mut self) {
+        if let Some(pid) = self.pid.take() {
+            trace_lazy("StreamingRunner", || {
+                format!("Task dropped before the child exited; stopping process group {pid}")
+            });
+            send_signal_to_process(pid, "SIGKILL", Delivery::ProcessAndGroup);
+        }
+    }
 }
 
 /// Forward everything one pipe produces to the stream as `wrap(bytes)` chunks.
