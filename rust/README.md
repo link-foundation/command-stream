@@ -350,6 +350,34 @@ async fn main() {
 Both return `None` if the spawn fails, so `wait_for_pid()` never waits forever
 for a process that will not exist.
 
+When you need to know *why* the spawn failed, use `wait_for_spawn()` or
+`try_collect()` instead. Both keep the startup error (a missing executable, a
+file that is not executable, a missing working directory) as the original
+`std::io::Error`, so its `kind()` and OS error code survive:
+
+```rust,no_run
+use command_stream::StreamingRunner;
+
+#[tokio::main]
+async fn main() {
+    let mut stream = StreamingRunner::new("/does/not/exist").stream();
+
+    match stream.wait_for_spawn().await {
+        Ok(pid) => println!("running as {pid}"),
+        Err(error) => eprintln!("could not start: {error} (exit code {:?})", error.code()),
+    }
+
+    // Or collect everything and get the error instead of output:
+    let result = StreamingRunner::new("/does/not/exist").stream().try_collect().await;
+    assert!(result.is_err());
+}
+```
+
+`collect()` never returns an error, so a failed startup is reported there as a
+failure exit code (127 when the executable is missing, 126 when it is not
+executable, 1 otherwise) with the error message in `stderr`, rather than as an
+empty, successful run.
+
 ### What the id names
 
 A command string is handed to a shell, so the id names **the process that shell
@@ -545,6 +573,13 @@ async fn main() {
     }
 }
 ```
+
+The process group is also stopped when the Tokio runtime that drives the stream
+shuts down before the child has exited — for example when `#[tokio::main]`
+returns, or a test runtime is dropped while a command is still running. Without
+this, Tokio's `kill_on_drop` would kill only the direct child (usually `sh`) and
+leave its descendants running. A command that has already exited is left alone:
+if its shell started a background job and returned, that job keeps running.
 
 ### Tuning the grace period
 

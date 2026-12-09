@@ -17,6 +17,11 @@
 //!   4. The stop signal is configurable via
 //!      [`StreamingRunner::kill_signal`] (default `SIGTERM`), just like the
 //!      JavaScript `killSignal` option.
+//!   5. A command that cannot be started reports why: see
+//!      [`OutputStream::wait_for_spawn`] and [`OutputStream::try_collect`]
+//!      (issue #252).
+//!   6. The process group is stopped even when the Tokio runtime shuts down
+//!      before the stream is dropped (issue #253).
 //!
 //! ## Usage
 //!
@@ -62,6 +67,9 @@ use tokio::sync::{mpsc, watch};
 use tokio::task::JoinHandle;
 
 use crate::signal::{DEFAULT_KILL_GRACE_MS, DEFAULT_KILL_SIGNAL};
+use crate::stream_outcome::{
+    ended_without_exit, failure_exit_code, task_failure, FailureReceiver, TaskFailure,
+};
 use crate::stream_process::{
     run_streaming_process, ChildEnv, GraceWindows, ProcessSetup, StreamChannels, StreamingCommand,
 };
@@ -343,6 +351,9 @@ impl StreamingRunner {
         // succeeds; `OutputStream::pid` reads the latest value (issue #18).
         let (pid_tx, pid_rx) = watch::channel(None);
         let (exit_signal_tx, exit_signal_rx) = watch::channel(None);
+        // Why the task failed, published before its senders close so the
+        // stream can report a startup error (issue #252).
+        let (failure_tx, failure_rx) = watch::channel(None);
 
         // Spawn the process handling task
         let command = self.command.clone();
@@ -380,6 +391,7 @@ impl StreamingRunner {
             let result = run_streaming_process(setup, grace, channels).await;
             if let Err(error) = &result {
                 trace_lazy("StreamingRunner", || format!("Error: {error}"));
+                let _ = failure_tx.send(Some(TaskFailure::new(error)));
             }
             result
         });
@@ -393,6 +405,8 @@ impl StreamingRunner {
                 pid_rx,
                 exit_signal_rx,
                 timed_out_rx,
+                failure_rx,
+                exit_code: None,
                 stdin_tx,
             },
             task,
@@ -461,13 +475,20 @@ pub struct OutputStream {
     pid_rx: watch::Receiver<Option<u32>>,
     exit_signal_rx: watch::Receiver<Option<String>>,
     timed_out_rx: watch::Receiver<bool>,
+    failure_rx: FailureReceiver,
+    /// The status carried by an `Exit` chunk already handed out by `next`.
+    exit_code: Option<i32>,
     stdin_tx: Option<StdinSender>,
 }
 
 impl OutputStream {
     /// Receive the next chunk
     pub async fn next(&mut self) -> Option<OutputChunk> {
-        self.rx.recv().await
+        let chunk = self.rx.recv().await;
+        if let Some(OutputChunk::Exit(code)) = chunk {
+            self.exit_code = Some(code);
+        }
+        chunk
     }
 
     /// Signal reported by the native child, available once it exits.
@@ -518,25 +539,55 @@ impl OutputStream {
     /// short window between [`StreamingRunner::stream`] returning and the spawn
     /// completing, and stays `None` if the spawn failed. From the first
     /// delivered chunk onwards it is set, and it remains readable after the
-    /// process has exited. Use [`wait_for_pid`](Self::wait_for_pid) to avoid
-    /// the startup window.
+    /// process has exited. Use [`wait_for_spawn`](Self::wait_for_spawn) to
+    /// avoid the startup window and learn why a spawn failed.
     pub fn pid(&self) -> Option<u32> {
         *self.pid_rx.borrow()
+    }
+
+    /// Wait for the spawn to complete and return the child's process id, or
+    /// the error that prevented the command from starting (issue #252).
+    ///
+    /// The error is the one [`StreamingRunner::collect`] returns for the same
+    /// command, such as [`std::io::ErrorKind::NotFound`] for a missing
+    /// executable or working directory, or
+    /// [`std::io::ErrorKind::PermissionDenied`] for a file that cannot be
+    /// executed. Resolves as soon as the child exists, and can be called
+    /// again later; it keeps returning the same outcome.
+    ///
+    /// ```no_run
+    /// use command_stream::StreamingRunner;
+    ///
+    /// # async fn example() {
+    /// let mut stream = StreamingRunner::from_argv("missing-tool", ["--version"]).stream();
+    /// match stream.wait_for_spawn().await {
+    ///     Ok(pid) => println!("running as pid {pid}"),
+    ///     Err(error) => eprintln!("could not start: {error}"),
+    /// }
+    /// # }
+    /// ```
+    pub async fn wait_for_spawn(&mut self) -> Result<u32> {
+        // `wait_for` checks the current value first, so an already-published id
+        // returns without waiting. An error means the sending task is gone,
+        // which only happens when the task ended without spawning.
+        if let Ok(pid) = self.pid_rx.wait_for(|pid| pid.is_some()).await {
+            if let Some(pid) = *pid {
+                return Ok(pid);
+            }
+        }
+        Err(task_failure(&mut self.failure_rx)
+            .await
+            .unwrap_or_else(|| ended_without_exit("the process was spawned")))
     }
 
     /// Process id of the streamed command, waiting for the spawn to complete.
     ///
     /// Resolves as soon as the child exists, and returns `None` if the process
     /// could never be spawned. This is the streaming counterpart of awaiting a
-    /// stream before reading `runner.pid` in JavaScript.
+    /// stream before reading `runner.pid` in JavaScript. Use
+    /// [`wait_for_spawn`](Self::wait_for_spawn) to learn why a spawn failed.
     pub async fn wait_for_pid(&mut self) -> Option<u32> {
-        // `wait_for` checks the current value first, so an already-published id
-        // returns without waiting. An error means the sending task is gone,
-        // which only happens when the spawn failed.
-        match self.pid_rx.wait_for(|pid| pid.is_some()).await {
-            Ok(pid) => *pid,
-            Err(_) => None,
-        }
+        self.wait_for_spawn().await.ok()
     }
 
     /// Stop the process using the configured kill signal (default `SIGTERM`).
@@ -562,21 +613,77 @@ impl OutputStream {
         let _ = self.kill_tx.send(signal.to_string());
     }
 
-    /// Collect all remaining output into vectors
-    pub async fn collect(mut self) -> (Vec<u8>, Vec<u8>, i32) {
+    /// Collect all remaining output into vectors, with the exit status.
+    ///
+    /// A command that could not be started, or whose task failed, never
+    /// reports `0`: the status follows the shell conventions the JavaScript
+    /// implementation uses (127 for a missing executable, 126 for a
+    /// permission failure, 1 otherwise), and the error message becomes the
+    /// stderr when the command wrote none. Use
+    /// [`try_collect`](Self::try_collect) to receive the error itself.
+    pub async fn collect(self) -> (Vec<u8>, Vec<u8>, i32) {
+        let (stdout, mut stderr, outcome) = self.collect_outcome().await;
+        let code = match outcome {
+            Ok(code) => code,
+            Err(error) => {
+                if stderr.is_empty() {
+                    stderr = match &error {
+                        crate::Error::Io(error) => error.to_string(),
+                        other => other.to_string(),
+                    }
+                    .into_bytes();
+                }
+                failure_exit_code(&error)
+            }
+        };
+        (stdout, stderr, code)
+    }
+
+    /// Collect all remaining output into vectors with the exit status, or
+    /// return the error that ended the run (issue #252).
+    ///
+    /// Unlike [`collect`](Self::collect), a command that could not be started
+    /// is an `Err`, the same one [`StreamingRunner::collect`] returns, so it
+    /// cannot be mistaken for a successful exit. An `Exit` chunk already
+    /// consumed with [`next`](Self::next) still supplies the status.
+    ///
+    /// ```no_run
+    /// use command_stream::StreamingRunner;
+    ///
+    /// # async fn example() -> command_stream::Result<()> {
+    /// let (stdout, _stderr, code) = StreamingRunner::from_argv("git", ["status"])
+    ///     .stream()
+    ///     .try_collect()
+    ///     .await?;
+    /// println!("exit {code}: {}", String::from_utf8_lossy(&stdout));
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub async fn try_collect(self) -> Result<(Vec<u8>, Vec<u8>, i32)> {
+        let (stdout, stderr, outcome) = self.collect_outcome().await;
+        Ok((stdout, stderr, outcome?))
+    }
+
+    /// Drain the stream, then report the exit status or the task's error.
+    async fn collect_outcome(mut self) -> (Vec<u8>, Vec<u8>, Result<i32>) {
         let mut stdout = Vec::new();
         let mut stderr = Vec::new();
-        let mut exit_code = 0;
 
-        while let Some(chunk) = self.rx.recv().await {
+        while let Some(chunk) = self.next().await {
             match chunk {
                 OutputChunk::Stdout(data) => stdout.extend(data),
                 OutputChunk::Stderr(data) => stderr.extend(data),
-                OutputChunk::Exit(code) => exit_code = code,
+                OutputChunk::Exit(_) => {}
             }
         }
 
-        (stdout, stderr, exit_code)
+        let outcome = match self.exit_code {
+            Some(code) => Ok(code),
+            None => Err(task_failure(&mut self.failure_rx)
+                .await
+                .unwrap_or_else(|| ended_without_exit("the process exited"))),
+        };
+        (stdout, stderr, outcome)
     }
 
     /// Collect stdout only, discarding stderr
@@ -618,7 +725,7 @@ impl AsyncIterator for OutputStream {
     type Item = OutputChunk;
 
     async fn next(&mut self) -> Option<Self::Item> {
-        self.rx.recv().await
+        OutputStream::next(self).await
     }
 }
 

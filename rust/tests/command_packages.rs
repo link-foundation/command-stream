@@ -329,3 +329,34 @@ async fn invalid_reload_preserves_old_version_and_removed_commands_are_uninstall
     environment.uninstall("atomic");
     assert!(environment.list().is_empty());
 }
+
+#[tokio::test]
+async fn manifest_command_with_a_missing_executable_fails() {
+    // Issue #252: the streamed spawn error used to be dropped, so a missing
+    // executable reported success with no output.
+    let directory = tempfile::tempdir().unwrap();
+    let file = directory.path().join("package.json");
+    let missing = directory.path().join("missing-executable");
+    tokio::fs::write(
+        &file,
+        serde_json::json!({"name":"fixture", "version":"1", "commands":{
+            "missing": {"file": missing.to_string_lossy()}
+        }})
+        .to_string(),
+    )
+    .await
+    .unwrap();
+    let mut environment = CommandEnvironment::new();
+    environment
+        .install(CommandPackage::load(&file).await.unwrap())
+        .unwrap();
+    let result = environment
+        .run("missing", CommandContext::new(vec![]))
+        .await;
+    assert_eq!(result.code, 127);
+    assert!(result.stdout.is_empty());
+    assert!(
+        !result.stderr.is_empty(),
+        "the spawn error must be reported"
+    );
+}
