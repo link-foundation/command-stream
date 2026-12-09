@@ -74,6 +74,14 @@ export interface ProcessOptions {
   shellOperators?: boolean;
   /** Give the caller ownership of interruption. Default: `'managed'`. */
   interruption?: 'managed' | 'caller';
+  /**
+   * Windows only: the native `detached` spawn flag for piped commands. By
+   * default an executable started directly is detached (so `detach()` can
+   * hand it off) and `cmd.exe` is attached. `false` starts the command
+   * attached, which keeps the piped stdout of console programs such as
+   * Windows PowerShell readable. Ignored on other platforms.
+   */
+  windowsDetached?: boolean;
   /** Signal used by `kill()` without an argument and by `signal` aborts. Default: `'SIGTERM'`. */
   killSignal?: KillSignal;
   /** Milliseconds to wait before escalating to SIGKILL. Default: `100`. */

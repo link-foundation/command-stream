@@ -352,6 +352,7 @@ jobs:
           node --test js/tests/process-runner-signal-exit.test.mjs
           node --test js/tests/process-runner-interruption.test.mjs
           node --test js/tests/process-runner-wait-for-exit.test.mjs
+          node --test js/tests/process-runner-windows-detached.test.mjs
           node --test js/tests/github-cli-body.test.mjs
           node --test js/tests/virtual-exit.test.mjs
 
@@ -528,7 +529,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Run process lifetime regressions
-        run: node --test js/tests/windows-tree-kill.test.mjs js/tests/node-windows-kill.mjs js/tests/stdin-epipe.test.mjs js/tests/process-runner-interruption.test.mjs js/tests/process-runner-wait-for-exit.test.mjs
+        run: node --test js/tests/windows-tree-kill.test.mjs js/tests/node-windows-kill.mjs js/tests/stdin-epipe.test.mjs js/tests/process-runner-interruption.test.mjs js/tests/process-runner-wait-for-exit.test.mjs js/tests/process-runner-windows-detached.test.mjs
 
   release:
     name: Release JavaScript package

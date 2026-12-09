@@ -13,7 +13,11 @@ import { expectType, type Equal } from './helpers.cjs';
 
 export async function subpath(): Promise<void> {
   expectType<Equal<typeof ProcessRunner, typeof RootProcessRunner>>();
-  const options: ProcessOptions = { mirror: false, interruption: 'caller' };
+  const options: ProcessOptions = {
+    mirror: false,
+    interruption: 'caller',
+    windowsDetached: false,
+  };
   const runner = new ProcessRunner({ mode: 'shell', command: 'true' }, options);
   expectType<Equal<ReturnType<typeof runner.detach>, boolean>>();
   const result = await runner;

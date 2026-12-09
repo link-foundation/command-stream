@@ -26,6 +26,16 @@ function validateInterruption(interruption = 'managed') {
 }
 
 /**
+ * Validate the Windows-only native `detached` spawn flag (issue #254).
+ * @param {boolean} [windowsDetached] - undefined keeps the default
+ */
+function validateWindowsDetached(windowsDetached) {
+  if (windowsDetached !== undefined && typeof windowsDetached !== 'boolean') {
+    throw new TypeError('windowsDetached must be a boolean');
+  }
+}
+
+/**
  * Wait for child stream to become available
  * @param {object} self - ProcessRunner instance
  * @param {string} streamName - Name of stream (stdin, stdout, stderr)
@@ -337,6 +347,7 @@ class ProcessRunner extends StreamEmitter {
     // Reject a malformed `timeout` up front instead of ignoring it (#227).
     normalizeTimeout(this.options.timeout);
     validateInterruption(this.options.interruption);
+    validateWindowsDetached(this.options.windowsDetached);
 
     this.outChunks = this.options.capture ? [] : null;
     this.errChunks = this.options.capture ? [] : null;
@@ -778,4 +789,4 @@ class ProcessRunner extends StreamEmitter {
   }
 }
 
-export { ProcessRunner, isBun, validateInterruption };
+export { ProcessRunner, isBun, validateInterruption, validateWindowsDetached };
