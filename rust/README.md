@@ -787,6 +787,11 @@ artifact directory receives `transcript.txt`, `frames.json`, `session.cast`,
 drawn with 8x8 bitmap glyphs; timeout errors retain the partial capture and
 those diagnostic files. Use `capture_terminal_async` from an async application.
 
+On Unix, `TerminalCapture::signal_number` and `TerminalTraceEvent::Exit`
+carry the native signal number for signal termination. For example, a caller
+can compute `128 + signal_number` (143 for SIGTERM) and use `exit_code` for
+normal exits. The capture still carries the signal description separately.
+
 `artifacts` selects which of those files are written (`None` writes all of
 `TerminalArtifact::ALL`), and the renderers of unselected files are skipped
 (issue #231). `aspect_ratio` derives `rows` from `cols` as
@@ -912,6 +917,12 @@ Built-in commands receive their stdin as one completed buffer, because a
 pipeline reads each upstream stage to the end before handing the result on. So
 `tee` is a pipeline stage, not a live terminal filter; for an interactive `tee`,
 use the PTY sessions described under [Interactive sessions](#interactive-sessions).
+
+On Unix, set `RunOptions::inherit_process_group` or call
+`StreamingRunner::inherit_process_group()` to run a foreground child in the
+caller's process group while piping or redirecting stdio. The OS delivers
+foreground signals to the group. Library-initiated cancellation and timeouts
+signal only the child.
 
 ## Features
 

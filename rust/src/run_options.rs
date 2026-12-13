@@ -84,6 +84,9 @@ pub struct RunOptions {
     pub prefer_local: PreferLocal,
     /// Interactive mode (TTY forwarding)
     pub interactive: bool,
+    /// On Unix, inherit the caller's process group regardless of stdio. Stops
+    /// signal only the direct child. Defaults to `false` (automatic grouping).
+    pub inherit_process_group: bool,
     /// Enable shell operator parsing
     pub shell_operators: bool,
     /// Enable tracing for this command
@@ -129,6 +132,7 @@ impl Default for RunOptions {
             env: None,
             prefer_local: PreferLocal::Off,
             interactive: false,
+            inherit_process_group: false,
             shell_operators: true,
             trace: true,
             kill_signal: signal::DEFAULT_KILL_SIGNAL.to_string(),

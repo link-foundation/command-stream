@@ -35,6 +35,7 @@ import {
   applyVirtualProcessContext,
   effectiveCwd,
   effectiveEnv,
+  inheritsProcessGroup,
 } from './$.process-context.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
@@ -284,7 +285,7 @@ export function pipeStreamToProcess(stream, proc) {
  * @param {boolean} [loginShell] - Run the shell as a login shell
  * @returns {object} Process
  */
-function spawnShellCommand(commandStr, options, loginShell = false) {
+function spawnShellCommand(commandStr, options, detached, loginShell = false) {
   const shell = findAvailableShell();
   const argv = [
     shell.cmd,
@@ -296,14 +297,14 @@ function spawnShellCommand(commandStr, options, loginShell = false) {
       ...options,
       stdout: 'pipe',
       stderr: 'pipe',
-      detached: process.platform !== 'win32',
+      detached,
     });
   }
   const child = cp.spawn(argv[0], argv.slice(1), {
     cwd: options.cwd,
     env: options.env,
     stdio: [options.stdin, 'pipe', 'pipe'],
-    detached: process.platform !== 'win32',
+    detached,
   });
   const exited = new Promise((resolve, reject) => {
     child.once('error', reject);
@@ -313,6 +314,12 @@ function spawnShellCommand(commandStr, options, loginShell = false) {
   exited.catch(() => {});
   return {
     pid: child.pid,
+    get exitCode() {
+      return child.exitCode;
+    },
+    get signalCode() {
+      return child.signalCode;
+    },
     stdout: Readable.toWeb(child.stdout, {
       strategy: { highWaterMark: 65536, size: (chunk) => chunk.byteLength },
     }),
@@ -399,6 +406,8 @@ async function virtualPipelineStage(
 }
 
 function nativePipelineStage(runner, command, input, last, collector, pumps) {
+  const detached =
+    process.platform !== 'win32' && !inheritsProcessGroup(runner.options);
   const proc = spawnShellCommand(
     buildCommandParts(command).join(' '),
     {
@@ -406,14 +415,20 @@ function nativePipelineStage(runner, command, input, last, collector, pumps) {
       env: effectiveEnv(runner),
       stdin: input ? 'pipe' : 'ignore',
     },
+    detached,
     runner.options.loginShell
   );
-  trackStatusExit(runner, proc.status ?? observeChildExit(proc), proc.pid);
+  trackStatusExit(
+    runner,
+    proc.status ?? observeChildExit(proc),
+    detached ? proc.pid : undefined
+  );
   const stop = () =>
     killChildProcess(
       proc,
       runner._cancellationSignal ?? 'SIGTERM',
-      runner.options.killGrace
+      runner.options.killGrace,
+      detached
     );
   runner._abortController.signal.addEventListener('abort', stop, {
     once: true,
@@ -603,7 +618,10 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     try {
       trace('ProcessRunner', () => 'Executing source command');
       trackRunnerExit(this, source);
-      const sourceResult = await source._startAsync();
+      const { processGroup } = this.options;
+      const sourceResult = await (processGroup === undefined
+        ? source._startAsync()
+        : source.start({ processGroup }));
 
       if (this._cancelled || sourceResult.code !== 0) {
         trace(
@@ -624,6 +642,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       const ProcessRunnerRef = this.constructor;
       const destWithStdin = new ProcessRunnerRef(destination.spec, {
         ...destination.options,
+        processGroup: destination.options.processGroup ?? processGroup,
         stdin: sourceResult.stdout,
       });
       this._activeNestedRunner = destWithStdin;

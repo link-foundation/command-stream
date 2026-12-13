@@ -1,6 +1,7 @@
 // ProcessRunner stream and kill methods - streaming and process termination
 // Part of the modular ProcessRunner architecture
 
+import { inheritsProcessGroup } from './$.process-context.mjs';
 import { spawnSync } from 'node:child_process';
 import { trace } from './$.trace.mjs';
 import { createResult, getSignalExitCode } from './$.result.mjs';
@@ -23,9 +24,10 @@ const DEFAULT_KILL_GRACE = 100;
  * @param {number} pid - Process ID
  * @param {string} sig - Signal name (e.g., 'SIGTERM', 'SIGKILL')
  * @param {string} runtime - Runtime identifier for logging
+ * @param {boolean} signalGroup - Whether the child leads a group we own
  * @returns {string[]} List of successful operations
  */
-function sendSignalToProcess(pid, sig, runtime) {
+function sendSignalToProcess(pid, sig, runtime, signalGroup) {
   const operations = [];
   const prefix = runtime === 'Bun' ? 'Bun ' : '';
 
@@ -64,7 +66,7 @@ function sendSignalToProcess(pid, sig, runtime) {
     );
   }
 
-  if (process.platform === 'win32') {
+  if (process.platform === 'win32' || !signalGroup) {
     return operations;
   }
 
@@ -101,22 +103,6 @@ function processIsAlive(pid) {
 }
 
 /**
- * Is anything from the original command still running?
- *
- * The check must cover the same target the signal was delivered to: the direct
- * child *and* its process group. A shell wrapper frequently dies on the first
- * signal while the grandchild doing the real work survives and is reparented to
- * init; looking only at the direct child would report "already gone" and skip
- * the escalation, leaving that grandchild running forever.
- *
- * @param {number} pid - Process ID of the direct child / group leader
- * @returns {boolean} True when the process or any group member is still alive
- */
-function processTreeIsAlive(pid) {
-  return processIsAlive(pid) || processIsAlive(-pid);
-}
-
-/**
  * Schedule the forceful SIGKILL escalation that guarantees termination.
  *
  * The escalation is deliberately deferred: sending SIGKILL in the same tick as
@@ -127,10 +113,23 @@ function processTreeIsAlive(pid) {
  * @param {number} pid - Process ID
  * @param {number} graceMilliseconds - Time to wait before SIGKILL
  * @param {string} runtime - Runtime identifier for logging
+ * @param {boolean} signalGroup - Whether the child leads a group we own
+ * @param {object} child - Child process whose exit status rules out PID reuse
  */
-function scheduleForcefulEscalation(pid, graceMilliseconds, runtime) {
+function scheduleForcefulEscalation(
+  pid,
+  graceMilliseconds,
+  runtime,
+  signalGroup,
+  child
+) {
   const timer = setTimeout(() => {
-    if (!processTreeIsAlive(pid)) {
+    const alive = signalGroup
+      ? processIsAlive(pid) || processIsAlive(-pid)
+      : !Number.isInteger(child.exitCode) &&
+        !child.signalCode &&
+        processIsAlive(pid);
+    if (!alive) {
       trace(
         'ProcessRunner',
         () => `Process ${pid} exited within the grace period; no SIGKILL needed`
@@ -141,7 +140,7 @@ function scheduleForcefulEscalation(pid, graceMilliseconds, runtime) {
       'ProcessRunner',
       () => `Grace period elapsed, escalating to SIGKILL for process ${pid}`
     );
-    sendSignalToProcess(pid, 'SIGKILL', runtime);
+    sendSignalToProcess(pid, 'SIGKILL', runtime, signalGroup);
   }, graceMilliseconds);
 
   // The escalation must never be the reason the process stays alive: an
@@ -160,10 +159,14 @@ function scheduleForcefulEscalation(pid, graceMilliseconds, runtime) {
 function signalChildProcess(
   child,
   signal = 'SIGTERM',
-  graceMilliseconds = DEFAULT_KILL_GRACE
+  graceMilliseconds = DEFAULT_KILL_GRACE,
+  signalGroup = true
 ) {
   const runtime = isBun ? 'Bun' : 'Node';
   const pid = child.pid;
+  if (!signalGroup && (Number.isInteger(child.exitCode) || child.signalCode)) {
+    return false;
+  }
   trace(
     'ProcessRunner',
     () =>
@@ -180,7 +183,8 @@ function signalChildProcess(
   const killOperations = sendSignalToProcess(
     pid,
     forceful ? 'SIGKILL' : signal,
-    runtime
+    runtime,
+    signalGroup
   );
 
   trace(
@@ -192,16 +196,32 @@ function signalChildProcess(
   // Retrying after a grace period could kill a different process that reused
   // the terminated child's PID.
   if (process.platform !== 'win32' && !forceful) {
-    scheduleForcefulEscalation(pid, graceMilliseconds, runtime);
+    scheduleForcefulEscalation(
+      pid,
+      graceMilliseconds,
+      runtime,
+      signalGroup,
+      child
+    );
   }
   return forceful;
 }
 
-export function killChildProcess(child, signal, graceMilliseconds) {
+export function killChildProcess(
+  child,
+  signal,
+  graceMilliseconds,
+  signalGroup = true
+) {
   if (!child?.pid) {
     return;
   }
-  const forceful = signalChildProcess(child, signal, graceMilliseconds);
+  const forceful = signalChildProcess(
+    child,
+    signal,
+    graceMilliseconds,
+    signalGroup
+  );
   if (forceful && isBun && process.platform !== 'win32') {
     try {
       child.kill();
@@ -339,7 +359,12 @@ function killRunner(runner, signal) {
   if (runner._child && !runner.finished) {
     trace('ProcessRunner', () => `Killing child process ${runner._child.pid}`);
     try {
-      killChildProcess(runner._child, signal, runner.options?.killGrace);
+      killChildProcess(
+        runner._child,
+        signal,
+        runner.options.killGrace,
+        !inheritsProcessGroup(runner.options)
+      );
       runner._child = null;
     } catch (err) {
       trace('ProcessRunner', () => `Error killing process: ${err.message}`);
@@ -509,7 +534,12 @@ export function attachStreamKillMethods(ProcessRunner) {
       (this.options.interruption === 'caller' || this._detachedChild)
     ) {
       if (!Number.isInteger(child.exitCode) && !child.signalCode) {
-        signalChildProcess(child, effectiveSignal, this.options.killGrace);
+        signalChildProcess(
+          child,
+          effectiveSignal,
+          this.options.killGrace,
+          !inheritsProcessGroup(this.options)
+        );
       }
       return;
     }

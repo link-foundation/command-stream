@@ -30,3 +30,7 @@ export function applyVirtualProcessContext(runner, result) {
 export function withVirtualProcessContext(result, context) {
   return { ...result, [PROCESS_CONTEXT_KEY]: context };
 }
+
+export function inheritsProcessGroup(options) {
+  return process.platform !== 'win32' && options.processGroup === 'inherit';
+}

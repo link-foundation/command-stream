@@ -17,7 +17,15 @@ import {
 } from './$.process-runner-timeout.mjs';
 import { releaseChildListeners } from './$.process-runner-exit-wait.mjs';
 
+import { inheritsProcessGroup } from './$.process-context.mjs';
+
 const isBun = typeof globalThis.Bun !== 'undefined';
+
+function validateProcessGroup(processGroup = 'auto') {
+  if (processGroup !== 'auto' && processGroup !== 'inherit') {
+    throw new TypeError('processGroup must be one of auto, inherit');
+  }
+}
 
 function validateInterruption(interruption = 'managed') {
   if (interruption !== 'managed' && interruption !== 'caller') {
@@ -348,6 +356,7 @@ class ProcessRunner extends StreamEmitter {
     normalizeTimeout(this.options.timeout);
     validateInterruption(this.options.interruption);
     validateWindowsDetached(this.options.windowsDetached);
+    validateProcessGroup(this.options.processGroup);
 
     this.outChunks = this.options.capture ? [] : null;
     this.errChunks = this.options.capture ? [] : null;
@@ -398,7 +407,7 @@ class ProcessRunner extends StreamEmitter {
           2
         )}`
     );
-    setSigintForwarding(this, this.options.interruption !== 'caller');
+    this._updateSigintForwarding();
 
     this.finished = false;
   }
@@ -673,6 +682,15 @@ class ProcessRunner extends StreamEmitter {
     this.emit('data', { type, data: processedBuf });
   }
 
+  _updateSigintForwarding() {
+    setSigintForwarding(
+      this,
+      !this.finished &&
+        this.options.interruption !== 'caller' &&
+        !inheritsProcessGroup(this.options)
+    );
+  }
+
   _handleParentStreamClosure() {
     if (this._detachedChild || this.options.interruption === 'caller') {
       return;
@@ -789,4 +807,10 @@ class ProcessRunner extends StreamEmitter {
   }
 }
 
-export { ProcessRunner, isBun, validateInterruption, validateWindowsDetached };
+export {
+  ProcessRunner,
+  isBun,
+  validateInterruption,
+  validateProcessGroup,
+  validateWindowsDetached,
+};

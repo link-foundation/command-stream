@@ -36,12 +36,16 @@ import {
   createExitPromise,
   drainPumpsAfterExit,
 } from './$.process-runner-exit.mjs';
-import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
+import {
+  effectiveCwd,
+  effectiveEnv,
+  inheritsProcessGroup,
+} from './$.process-context.mjs';
 import {
   validateInterruption,
+  validateProcessGroup,
   validateWindowsDetached,
 } from './$.process-runner-base.mjs';
-import { setSigintForwarding } from './$.state.mjs';
 import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 import {
   executeSyncProcess,
@@ -127,9 +131,10 @@ function spawnWithNode(argv, config) {
   // unless the caller asks for an attached child with `windowsDetached: false`
   // (a detached console program such as PowerShell can lose its stdout).
   const detached =
-    process.platform !== 'win32' ||
-    (config.windowsDetached ??
-      (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0])));
+    process.platform === 'win32'
+      ? (config.windowsDetached ??
+        (!shell && !/(?:^|[\\/])cmd(?:\.exe)?$/i.test(argv[0])))
+      : !inheritsProcessGroup(config);
   const child = cp.spawn(argv[0], argv.slice(1), {
     cwd,
     env,
@@ -747,7 +752,7 @@ async function executeChildProcess(runner, argv, config) {
   });
   runner._pid = runner._child?.pid; // recorded before _cleanup() drops `child`
   if (runner._child) {
-    trackChildExit(runner, runner._child);
+    trackChildExit(runner, runner._child, !inheritsProcessGroup(config));
   }
 
   if (runner._child) {
@@ -856,12 +861,14 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       }
       if ('interruption' in options) {
         validateInterruption(options.interruption);
-        setSigintForwarding(
-          this,
-          !this.finished && options.interruption !== 'caller'
-        );
+      }
+      if ('processGroup' in options) {
+        validateProcessGroup(options.processGroup);
       }
       this.options = { ...this.options, ...options };
+      if ('processGroup' in options || 'interruption' in options) {
+        this._updateSigintForwarding();
+      }
       setupExternalAbortSignal(this);
 
       if ('capture' in options) {
@@ -1018,6 +1025,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         isInteractive,
         shell: shellArgv,
         windowsDetached: this.options.windowsDetached,
+        processGroup: this.options.processGroup,
       });
 
       this.finish(result);
@@ -1152,7 +1160,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       return;
     }
     try {
-      if (isBun) {
+      if (isBun || inheritsProcessGroup(this.options)) {
         this._child.kill('SIGINT');
       } else {
         try {
