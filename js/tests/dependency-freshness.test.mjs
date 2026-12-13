@@ -159,7 +159,7 @@ describe('dependency freshness', () => {
         { num: '2.4.1', yanked: true },
       ],
     });
-    const current = await checkDependencies([dep], {
+    const current = await checkDependencies([{ ...dep, version: '2.4.0' }], {
       fetchJson,
     });
     expect(current.failures).toEqual([]);
