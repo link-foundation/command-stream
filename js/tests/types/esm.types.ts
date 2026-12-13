@@ -388,7 +388,11 @@ export async function terminal(): Promise<void> {
   const transcript: string = capture.transcript;
   const firstLine: string | undefined = capture.frames[0]?.lines[0];
 
-  const session = await openTerminal({ file: 'bash', rows: 24 });
+  const session = await openTerminal({
+    file: 'bash',
+    rows: 24,
+    autoReply: false,
+  });
   expectType<Equal<typeof session, TerminalSession>>();
   session.onChange((change) => {
     const rows: number = change.rows;

@@ -961,6 +961,15 @@ The session exposes:
 The runnable [`tui-session.mjs`](examples/tui-session.mjs) example walks through
 a deferred-input login.
 
+For a foreground relay, pass `autoReply: false` when the physical terminal
+answers terminal queries such as cursor position requests. The headless terminal
+continues to render the PTY output. Pass the physical terminal's current
+`cols` and `rows` to `openTerminal()` and forward subsequent resize events with
+`session.send({ resize: { cols, rows } })`. See
+[foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays)
+for the input and output paths. Standalone sessions answer queries automatically
+by default.
+
 The artifact directory contains an unrolled `transcript.txt`, machine-readable
 `frames.json`, an asciicast v2 `session.cast`, a final `snapshot.svg`, a
 self-contained animated `recording.svg`, and `recording.gif`. Frames retain

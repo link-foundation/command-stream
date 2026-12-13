@@ -313,6 +313,66 @@ describe('PTY terminal capture', () => {
 });
 
 describe('PTY terminal sessions', () => {
+  for (const [mode, options, reply, recordedInput] of [
+    ['standalone', {}, '1;6R', ['x', '\x1b[1;6R', '\n']],
+    ['relay', { autoReply: false }, '9;9R', ['x', '\n']],
+  ]) {
+    test.skipIf(isWindows)(
+      `delivers and records cursor position replies in a ${mode} session`,
+      async () => {
+        const query = '\x1b[6n';
+        const program = String.raw`
+        process.stdin.setRawMode(true);
+        let input = '';
+        process.stdin.on('data', (data) => {
+          if (input === '' && data[0] === 120) {
+            process.stdout.write('\x1b[6n');
+          }
+          input += data.toString();
+          if (input.endsWith('\n')) {
+            const replies = [...input.matchAll(/\x1b\[(\d+;\d+R)/g)];
+            process.stdout.write('replies:' + replies.map((match) => match[1]).join(','));
+            process.stdin.pause();
+          }
+        });
+        process.stdout.write('ready');
+      `;
+        const session = await openTerminal({
+          file: process.execPath,
+          args: ['-e', program],
+          cols: 116,
+          rows: 34,
+          timeoutMilliseconds: 5000,
+          ...options,
+        });
+
+        try {
+          await session.waitFor('ready');
+          await session.send({ text: 'x' });
+          await session.waitFor(query);
+          if (mode === 'relay') {
+            session.process.write('\x1b[9;9R');
+          }
+          // The delimiter follows any automatic reply and the simulated physical reply.
+          await session.send({ text: '\n' });
+          const capture = await session.finished();
+
+          expect(capture.exitCode).toBe(0);
+          expect(capture.output).toBe(`ready${query}replies:${reply}`);
+          expect(capture.transcript).toContain(`replies:${reply}`);
+          expect(
+            capture.asciicast.events
+              .filter(({ code }) => code === 'i')
+              .map(({ data }) => data)
+          ).toEqual(recordedInput);
+        } finally {
+          await session.dispose();
+        }
+      },
+      10000
+    );
+  }
+
   test('keeps the child alive for input that arrives much later', async () => {
     const artifactDirectory = await mkdtemp(
       join(tmpdir(), 'command-stream-tui-session-')

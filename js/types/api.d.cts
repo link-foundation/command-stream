@@ -839,6 +839,8 @@ export interface TerminalOptions {
   frameMode?: 'settled' | 'writes';
   /** Disable history: keep one frame, no cast events, and the last 1M output characters. */
   recording?: boolean;
+  /** Forward and record headless terminal replies. Set to `false` for a physical terminal relay. Default: `true`. */
+  autoReply?: boolean;
   interactions?: TerminalInteraction[];
   stopMarker?: string | RegExp;
   /** Default: `250`. */
