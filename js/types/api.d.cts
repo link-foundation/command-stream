@@ -250,9 +250,8 @@ export interface ExitChunk {
 }
 
 /**
- * Real exit of a process, resolved by `ProcessRunner#waitForExit()`. Both are
- * null when no process was started (a failed spawn or an in-process command
- * reports its result code instead).
+ * Exit status returned by `ProcessRunner#waitForExit()`. A failed spawn or
+ * in-process command reports its result code when one is available.
  */
 export interface ProcessExitStatus {
   code: number | null;
