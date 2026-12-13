@@ -1,0 +1,9 @@
+ci-optional-1.0.0.tgz
+ci-parent-1.0.0.tgz
+npm 11.21.3
+
+added 1 package in 1s
+
+added 2 packages in 736ms
+Local install omitted ci-optional
+Global install included ci-optional despite --omit=optional

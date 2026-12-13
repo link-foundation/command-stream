@@ -1,0 +1,24 @@
+Unable to find image 'node:26-bookworm-slim' locally
+26-bookworm-slim: Pulling from library/node
+b1dd3d113aab: Pulling fs layer
+fe05ece79d63: Pulling fs layer
+61ca04568e0f: Pulling fs layer
+88dac99988f0: Pulling fs layer
+88dac99988f0: Waiting
+fe05ece79d63: Verifying Checksum
+fe05ece79d63: Download complete
+88dac99988f0: Verifying Checksum
+88dac99988f0: Download complete
+b1dd3d113aab: Verifying Checksum
+b1dd3d113aab: Download complete
+61ca04568e0f: Verifying Checksum
+61ca04568e0f: Download complete
+b1dd3d113aab: Pull complete
+fe05ece79d63: Pull complete
+61ca04568e0f: Pull complete
+88dac99988f0: Pull complete
+Digest: sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
+Status: Downloaded newer image for node:26-bookworm-slim
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: unable to apply cgroup configuration: cannot enter cgroupv2 "/sys/fs/cgroup/docker" with domain controllers -- it is in an invalid state
+
+Run 'docker run --help' for more information

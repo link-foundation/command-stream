@@ -1,0 +1,725 @@
+bun test v1.4.5 (a7733435c)
+
+js/tests/yes-command-cleanup.test.mjs:
+(pass) Yes Command Cleanup Tests > should stop yes command when breaking from async iteration [14.47ms]
+(pass) Yes Command Cleanup Tests > should stop yes command when killed explicitly [6.53ms]
+(pass) Yes Command Cleanup Tests > should stop yes command on timeout [110.12ms]
+(pass) Yes Command Cleanup Tests > should stop yes when error occurs in handler [4.18ms]
+(pass) Yes Command Cleanup Tests > should handle multiple yes commands without interference [4.49ms]
+COUNT:3
+FINISHED:true
+(pass) Yes Command Cleanup Tests > should cleanup yes command in subprocess [476.20ms]
+
+js/tests/virtual.test.mjs:
+Hello, Alice!
+(pass) Virtual Commands System > Registration API > should register and execute custom virtual command [8.31ms]
+/bin/sh: 1: temp: not found
+(pass) Virtual Commands System > Registration API > should unregister commands [12.71ms]
+(pass) Virtual Commands System > Registration API > should list registered commands [3.01ms]
+/tmp
+(pass) Virtual Commands System > Built-in Commands > should execute virtual cd command [9.47ms]
+/tmp/gh-issue-solver-1797199181091
+(pass) Virtual Commands System > Built-in Commands > should execute virtual pwd command [4.03ms]
+Hello World
+(pass) Virtual Commands System > Built-in Commands > should execute virtual echo command [3.81ms]
+Hello(pass) Virtual Commands System > Built-in Commands > should execute echo with -n flag [3.90ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual sleep command [107.47ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual true command [5.31ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual false command [3.96ms]
+echo: shell builtin
+(pass) Virtual Commands System > Built-in Commands > should execute virtual which command [4.39ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual exit command [4.40ms]
+NODE_ENV=test
+CAML_LD_LIBRARY_PATH=/home/box/.opam/default/lib/stublibs:/home/box/.opam/default/lib/ocaml/stublibs:/home/box/.opam/default/lib/ocaml
+CODEX_MANAGED_PACKAGE_ROOT=/home/box/.bun/install/global/node_modules/@openai/codex
+OCAML_TOPLEVEL_PATH=/home/box/.opam/default/lib/toplevel
+COLORTERM=
+HIVE_MIND_COPILOT_CLI_VERSION=1.0.122
+PYENV_SHELL=bash
+CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES=0
+NVM_INC=/home/box/.nvm/versions/node/v26.14.0/include/node
+CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1
+HOSTNAME=46f447cb2d4f
+CLAUDE_CODE_DISABLE_FAST_MODE=1
+HIVE_MIND_GEMINI_CLI_VERSION=0.72.1
+CODEX_VERSION=0.174.0
+START_SESSION_NAME=c2f2e832-3b49-43b0-af0a-8d3c2bca330a
+JAVA_HOME=/home/box/.sdkman/candidates/java/current
+CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
+CODEX_MANAGED_BY_BUN=1
+SDKMAN_CANDIDATES_DIR=/home/box/.sdkman/candidates
+RBENV_SHELL=bash
+CLAUDE_CODE_ENABLE_TASKS=1
+PERLBREW_HOME=/home/box/.perlbrew
+GH_PAGER=cat
+SDKMAN_BROKER_API=https://broker.sdkman.io
+OCAMLTOP_INCLUDE_PATH=/home/box/.opam/default/lib/toplevel
+PERLBREW_SHELLRC_VERSION=1.02
+PWD=/tmp/gh-issue-solver-1797199181091
+ENABLE_CLAUDEAI_MCP_SERVERS=false
+HIVE_MIND_DOCKER_ISOLATION_IMAGE_TAG=2.52.0
+CLAUDE_CODE_DISABLE_MOUSE=1
+MANPATH=
+CLAUDE_CODE_DISABLE_ORG_MEMORY=1
+OPAM_SWITCH_PREFIX=/home/box/.opam/default
+DIND_STORAGE_DRIVER=fuse-overlayfs
+HOME=/home/box
+CODEX_SESSION_ID=01a2716b-f9a0-7d81-b73f-a934ca33f447
+LANG=C.UTF-8
+CLAUDE_CODE_DISABLE_CLAUDE_MDS=1
+CARGO_HOME=/home/box/.cargo
+CLAUDE_CODE_RESUME_INTERRUPTED_TURN=1
+CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+DENO_INSTALL=/home/box/.deno
+CLAUDE_CODE_DISABLE_CRON=1
+HIVE_MIND_AGENT_CLI_VERSION=0.29.0
+DISABLE_FEEDBACK_COMMAND=1
+CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h
+CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
+CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=0
+GOROOT=/home/box/.go
+DOTNET_BUNDLE_EXTRACT_BASE_DIR=/home/box/.cache/dotnet_bundle_extract
+CODEX_HOME=/home/box/.hive-mind/codex-tasks/link-foundation/command-stream/run-n6gDdV
+HIVE_MIND_CLAUDE_CODE_VERSION=2.1.337
+CLAUDE_CODE_ENABLE_REMOTE_RECAP=0
+NVM_DIR=/home/box/.nvm
+HIVE_MIND_IMAGE_VARIANT=dind
+START_EXECUTION_ID=9cd5f552-2eba-4e1b-9d77-a65929d088f5
+CLAUDE_CODE_PROMPT_CACHE_TTL=1h
+CLAUDE_CODE_ENABLE_NARRATION=0
+TERM=dumb
+CODEX_THREAD_ID=01a2716b-f9a0-7d81-b73f-a934ca33f447
+GIT_PAGER=cat
+KOTLIN_HOME=/home/box/.sdkman/candidates/kotlin/current
+GIT_CONFIG_VALUE_0=Authorization: Basic eC1hY2Nlc3MtdG9rZW46Z2hvX1ptczFnV3JyTFFVVTltN0JoYkVPRDJ0bUNrSHAyOTFYeWFDdw==
+BOX_DIND_BASE_IMAGE=ghcr.io/link-foundation/box:2.10.7-amd64
+HIVE_MIND_GIT_AUTH_TRANSPORT=github.com
+SDKMAN_DIR=/home/box/.sdkman
+HIVE_MIND_IMAGE_NATIVE_BIN=/home/box/.hive-native/bin
+CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS=1
+CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0
+HIVE_MIND_QWEN_CODE_VERSION=0.29.6
+SHLVL=1
+NVM_CD_FLAGS=
+PAGER=cat
+HIVE_MIND_OPENCODE_VERSION=1.19.6
+GIT_CONFIG_COUNT=1
+SDKMAN_CANDIDATES_API=https://api.sdkman.io/2
+HIVE_MIND_TASK_IMAGE=konard/hive-mind-dind:2.52.0
+FORMAL_AI_ATTACHMENT_OCR_LANGUAGES=eng+rus
+START_ATTEMPT=1
+NO_COLOR=1
+CLAUDE_CODE_CLASSIFIER_SUMMARY=0
+CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=4
+CODEX_CI=1
+DISABLE_AUTOUPDATER=1
+HIVE_MIND_PARENT_SESSION_ID=c2f2e832-3b49-43b0-af0a-8d3c2bca330a
+LC_CTYPE=C.UTF-8
+FORMAL_AI_INSTALL_GRANT=workspace
+PYENV_ROOT=/home/box/.pyenv
+BUN_INSTALL=/home/box/.bun
+CODEX_TOOL_CALL_ID=exec-a91f6352-f8a0-46f1-b36c-e731a7dc8ef7
+LC_ALL=C.UTF-8
+HIVE_MIND_TASK_IMAGE_DIGEST=sha256:7d5787fe96a6af4533f2fc5034925ae16e7dd6153ec7b4fb6fbc21446c66d053
+PATH=/home/box/.bun/install/global/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/shims:/home/box/.pyenv/bin:/home/box/.deno/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.deno/bin:/home/box/.hive-mind/codex-tasks/link-foundation/command-stream/run-n6gDdV/tmp/arg0-linux/codex-arg0bhlavh:/home/box/.bun/install/global/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/box/.local/bin:/home/box/.local/bin:/home/box/.perl5/bin:/home/box/.opam/default/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.sdkman/candidates/kotlin/current/bin:/home/box/.sdkman/candidates/java/current/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.nvm/versions/node/v26.14.0/bin:/home/box/.deno/bin:/home/box/.node-bin:/home/linuxbrew/.linuxbrew/opt/php@8.3/bin:/home/linuxbrew/.linuxbrew/opt/php@8.3/sbin:/home/linuxbrew/.linuxbrew/bin:/home/box/.pyenv/bin:/home/box/.rbenv/bin:/home/box/.rbenv/shims:/home/box/.swift/usr/bin:/home/box/.elan/bin:/home/box/.local/bin:/home/box/.cargo/bin:/home/box/.deno/bin:/home/box/.bun/bin:/home/box/.go/bin:/home/box/.go/path/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/box/.dotnet/tools
+PERLBREW_ROOT=/home/box/.perl5
+SDKMAN_PLATFORM=linuxx64
+RUST_LOG=debug
+NVM_BIN=/home/box/.nvm/versions/node/v26.14.0/bin
+HIVE_MIND_CODEX_CLI_VERSION=0.174.0
+DEBIAN_FRONTEND=noninteractive
+GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+RBENV_ROOT=/home/box/.rbenv
+HIVE_MIND_PARENT_CODEX_HOME=/home/box/.codex
+GOPATH=/home/box/.go/path
+OPAM_LAST_ENV=/home/box/.opam/.last-env/env-c0387f92ccf63cfe0b44dd86fdc92b5c-0
+_=/home/box/.bun/bin/bun
+TZ=UTC
+(pass) Virtual Commands System > Built-in Commands > should execute virtual env command [4.21ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual test command [4.07ms]
+virtual ls output
+LICENSE
+README.md
+claude-profile-list.sh
+claude-profile-restore.sh
+claude-profile-save.sh
+claude-profiles.mjs
+conformance
+dev
+docs
+eslint.config.js
+experiments
+extensions
+fixtures
+gitpod-backup-auth.sh
+gitpod-restore-auth.sh
+js
+lychee.toml
+rust
+scripts
+(pass) Virtual Commands System > Virtual vs System Commands > should prioritize virtual commands over system commands [12.63ms]
+Sun Dec 13 22:35:23 UTC 2026
+(pass) Virtual Commands System > Virtual vs System Commands > should fall back to system commands when virtual not found [17.05ms]
+1
+2
+3
+(pass) Virtual Commands System > Streaming Virtual Commands > should support async generator virtual commands [47.23ms]
+chunk1
+chunk2
+(pass) Virtual Commands System > Streaming Virtual Commands > should handle events with streaming virtual commands [5.80ms]
+Virtual command failed(pass) Virtual Commands System > Error Handling > should handle virtual command errors [3.70ms]
+FailedFailedFailed(pass) Virtual Commands System > Error Handling > should respect errexit setting with virtual commands [4.25ms]
+Args: [one, two three, four]
+(pass) Virtual Commands System > Command Arguments and Stdin > should pass arguments correctly to virtual commands [3.84ms]
+Received: test input
+
+(pass) Virtual Commands System > Command Arguments and Stdin > should pass stdin to virtual commands [7.86ms]
+output(pass) Virtual Commands System > Shell Settings Integration > should respect verbose setting for virtual commands [4.32ms]
+output(pass) Virtual Commands System > Shell Settings Integration > should respect xtrace setting for virtual commands [5.27ms]
+
+js/tests/publish-preflight.test.mjs:
+(pass) OIDC environment variables alone cannot pass the publisher check [1.20ms]
+(pass) npm validates the package-specific token exchange [0.48ms]
+(pass) npm package names cannot alter the exchange URL path or query [0.22ms]
+(pass) crates rejects credentials denied by the publish endpoint [0.53ms]
+(pass) crates verifies publish scope using a body that cannot publish an archive [0.53ms]
+(pass) crates rejects unrelated client errors and unexpected success [0.34ms]
+(pass) crates trusted publishing never silently uses a legacy token [0.18ms]
+(pass) crates validates whichever credential the workflow explicitly selected [0.27ms]
+
+js/tests/release-git.test.mjs:
+(pass) release revision guard rejects untested inputs and allows a metadata-only release retry [1445.77ms]
+[master (root-commit) 0842648] 1.4.1 "quoted" \ literal $(echo unintended)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 package.json
+(pass) release commits preserve their message literally without shell parsing [65.83ms]
+(pass) release staging refuses unrelated tracked and untracked files [222.77ms]
+(pass) release staging is safe to repeat after consuming a fragment [153.79ms]
+From /tmp/release-retry-liQ0AV/remote
+ * branch            main       -> FETCH_HEAD
+                                                                                Successfully rebased and updated refs/heads/main.
+(pass) a release retry resumes publication when main has consumed its changeset [553.91ms]
+(pass) only a lost push race is rebased and retried [0.80ms]
+(pass) push failure stops immediately: GH013: repository rule violations [rejected] (fetch first) [1.11ms]
+(pass) push failure stops immediately: authentication failed [0.08ms]
+(pass) push failure stops immediately: network unavailable [0.02ms]
+
+js/tests/spawn-compatibility.test.mjs:
+(pass) shares the callable spawn adapter across ESM and CommonJS [11.11ms]
+(pass) spawn exports the same ChildProcess API from named and default entries [47.41ms]
+(pass) spawn accepts cwd, env, and piped stdin without losing streaming output [48.14ms]
+(pass) spawn preserves native failure and synchronous result semantics [28.78ms]
+(skip) resolves a Windows .cmd shim through PATH for async and sync spawning
+
+js/tests/bun-shell-subprocess-race.test.mjs:
+(pass) stdin backpressure removes both listeners after each drain [2.75ms]
+(pass) subprocess observes exit and close emitted before the spawn await resumes [0.70ms]
+(pass) subprocess captures output emitted before the spawn await resumes [0.49ms]
+
+js/tests/workflow-hygiene.test.mjs:
+(pass) workflow files > at least the four known workflows are present [0.05ms]
+(pass) workflow files > benchmarks.yml declares a least-privilege top-level permissions block [0.07ms]
+(pass) workflow files > bun-shell.yml declares a least-privilege top-level permissions block
+(pass) workflow files > dependencies.yml declares a least-privilege top-level permissions block
+(pass) workflow files > docs.yml declares a least-privilege top-level permissions block
+(pass) workflow files > js.yml declares a least-privilege top-level permissions block
+(pass) workflow files > links.yml declares a least-privilege top-level permissions block
+(pass) workflow files > parity.yml declares a least-privilege top-level permissions block
+(pass) workflow files > quality.yml declares a least-privilege top-level permissions block
+(pass) workflow files > rust.yml declares a least-privilege top-level permissions block
+(pass) workflow files > security.yml declares a least-privilege top-level permissions block
+(pass) workflow files > workflows.yml declares a least-privilege top-level permissions block
+(pass) workflow files > benchmarks.yml keeps secrets out of the workflow-level env block [0.08ms]
+(pass) workflow files > bun-shell.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > dependencies.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > docs.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > js.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > links.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > parity.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > quality.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > rust.yml keeps secrets out of the workflow-level env block [0.04ms]
+(pass) workflow files > security.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > workflows.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > benchmarks.yml uses !cancelled() rather than always() [0.08ms]
+(pass) workflow files > bun-shell.yml uses !cancelled() rather than always()
+(pass) workflow files > dependencies.yml uses !cancelled() rather than always()
+(pass) workflow files > docs.yml uses !cancelled() rather than always()
+(pass) workflow files > js.yml uses !cancelled() rather than always() [0.01ms]
+(pass) workflow files > links.yml uses !cancelled() rather than always()
+(pass) workflow files > parity.yml uses !cancelled() rather than always()
+(pass) workflow files > quality.yml uses !cancelled() rather than always()
+(pass) workflow files > rust.yml uses !cancelled() rather than always()
+(pass) workflow files > security.yml uses !cancelled() rather than always() [0.21ms]
+(pass) workflow files > workflows.yml uses !cancelled() rather than always() [0.01ms]
+(pass) workflow files > benchmarks.yml has no expression interpolation inside run: blocks [0.14ms]
+(pass) workflow files > bun-shell.yml has no expression interpolation inside run: blocks
+(pass) workflow files > dependencies.yml has no expression interpolation inside run: blocks
+(pass) workflow files > docs.yml has no expression interpolation inside run: blocks
+(pass) workflow files > js.yml has no expression interpolation inside run: blocks [0.05ms]
+(pass) workflow files > links.yml has no expression interpolation inside run: blocks
+(pass) workflow files > parity.yml has no expression interpolation inside run: blocks
+(pass) workflow files > quality.yml has no expression interpolation inside run: blocks
+(pass) workflow files > rust.yml has no expression interpolation inside run: blocks [0.03ms]
+(pass) workflow files > security.yml has no expression interpolation inside run: blocks [0.01ms]
+(pass) workflow files > workflows.yml has no expression interpolation inside run: blocks
+(pass) workflow files > benchmarks.yml pins every third-party action to a full commit hash [0.22ms]
+(pass) workflow files > bun-shell.yml pins every third-party action to a full commit hash [0.01ms]
+(pass) workflow files > dependencies.yml pins every third-party action to a full commit hash
+(pass) workflow files > docs.yml pins every third-party action to a full commit hash [0.01ms]
+(pass) workflow files > js.yml pins every third-party action to a full commit hash [0.05ms]
+(pass) workflow files > links.yml pins every third-party action to a full commit hash
+(pass) workflow files > parity.yml pins every third-party action to a full commit hash [0.02ms]
+(pass) workflow files > quality.yml pins every third-party action to a full commit hash [0.01ms]
+(pass) workflow files > rust.yml pins every third-party action to a full commit hash [0.04ms]
+(pass) workflow files > security.yml pins every third-party action to a full commit hash [0.02ms]
+(pass) workflow files > workflows.yml pins every third-party action to a full commit hash
+(pass) workflow files > benchmarks.yml scopes concurrency per job instead of per workflow when it can write [0.07ms]
+(pass) workflow files > bun-shell.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > dependencies.yml scopes concurrency per job instead of per workflow when it can write [0.01ms]
+(pass) workflow files > docs.yml scopes concurrency per job instead of per workflow when it can write [0.03ms]
+(pass) workflow files > js.yml scopes concurrency per job instead of per workflow when it can write [0.07ms]
+(pass) workflow files > links.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > parity.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > quality.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > rust.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > security.yml scopes concurrency per job instead of per workflow when it can write [0.01ms]
+(pass) workflow files > workflows.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > benchmarks.yml gives every job a concurrency group [0.09ms]
+(pass) workflow files > bun-shell.yml gives every job a concurrency group
+(pass) workflow files > dependencies.yml gives every job a concurrency group
+(pass) workflow files > docs.yml gives every job a concurrency group
+(pass) workflow files > js.yml gives every job a concurrency group [0.01ms]
+(pass) workflow files > links.yml gives every job a concurrency group
+(pass) workflow files > parity.yml gives every job a concurrency group
+(pass) workflow files > quality.yml gives every job a concurrency group
+(pass) workflow files > rust.yml gives every job a concurrency group
+(pass) workflow files > security.yml gives every job a concurrency group [0.03ms]
+(pass) workflow files > workflows.yml gives every job a concurrency group [0.01ms]
+(pass) workflow files > benchmarks.yml puts writer jobs in the shared non-cancellable group [0.09ms]
+(pass) workflow files > bun-shell.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > dependencies.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > docs.yml puts writer jobs in the shared non-cancellable group [0.01ms]
+(pass) workflow files > js.yml puts writer jobs in the shared non-cancellable group [0.03ms]
+(pass) workflow files > links.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > parity.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > quality.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > rust.yml puts writer jobs in the shared non-cancellable group [0.01ms]
+(pass) workflow files > security.yml puts writer jobs in the shared non-cancellable group [0.03ms]
+(pass) workflow files > workflows.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > benchmarks.yml preserves each push and ready check and cancels superseded PR commits [0.14ms]
+(pass) workflow files > bun-shell.yml preserves each push and ready check and cancels superseded PR commits [0.02ms]
+(pass) workflow files > dependencies.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > docs.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > js.yml preserves each push and ready check and cancels superseded PR commits [0.05ms]
+(pass) workflow files > links.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > parity.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > quality.yml preserves each push and ready check and cancels superseded PR commits [0.01ms]
+(pass) workflow files > rust.yml preserves each push and ready check and cancels superseded PR commits [0.02ms]
+(pass) workflow files > security.yml preserves each push and ready check and cancels superseded PR commits [0.07ms]
+(pass) workflow files > workflows.yml preserves each push and ready check and cancels superseded PR commits [0.01ms]
+(pass) workflow files > benchmarks.yml rechecks the merge result when the pull request becomes ready [0.06ms]
+(pass) workflow files > bun-shell.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > dependencies.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > js.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > parity.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > quality.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > rust.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > security.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > workflows.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > js.yml isolates publishing credentials from pull request validation [0.10ms]
+(pass) workflow files > rust.yml isolates publishing credentials from pull request validation [0.01ms]
+(pass) workflow files > benchmarks.yml gives every matrix job a name that distinguishes its entries [0.13ms]
+(pass) workflow files > bun-shell.yml gives every matrix job a name that distinguishes its entries [0.05ms]
+(pass) workflow files > dependencies.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > docs.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > js.yml gives every matrix job a name that distinguishes its entries [0.22ms]
+(pass) workflow files > links.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > parity.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > quality.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > rust.yml gives every matrix job a name that distinguishes its entries [0.01ms]
+(pass) workflow files > security.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > workflows.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow linting is itself wired into CI > actionlint runs from the Docker image that bundles shellcheck [0.17ms]
+(pass) workflow linting is itself wired into CI > zizmor runs with the repository policy at low confidence [0.38ms]
+(pass) workflow linting is itself wired into CI > every checkout in benchmarks.yml drops the token or says why it keeps it [0.47ms]
+(pass) workflow linting is itself wired into CI > every checkout in bun-shell.yml drops the token or says why it keeps it [0.06ms]
+(pass) workflow linting is itself wired into CI > every checkout in dependencies.yml drops the token or says why it keeps it [0.02ms]
+(pass) workflow linting is itself wired into CI > every checkout in docs.yml drops the token or says why it keeps it [0.02ms]
+(pass) workflow linting is itself wired into CI > every checkout in js.yml drops the token or says why it keeps it [0.26ms]
+(pass) workflow linting is itself wired into CI > every checkout in links.yml drops the token or says why it keeps it [0.02ms]
+(pass) workflow linting is itself wired into CI > every checkout in parity.yml drops the token or says why it keeps it [0.02ms]
+(pass) workflow linting is itself wired into CI > every checkout in quality.yml drops the token or says why it keeps it [0.04ms]
+(pass) workflow linting is itself wired into CI > every checkout in rust.yml drops the token or says why it keeps it [0.22ms]
+(pass) workflow linting is itself wired into CI > every checkout in security.yml drops the token or says why it keeps it [0.11ms]
+(pass) workflow linting is itself wired into CI > every checkout in workflows.yml drops the token or says why it keeps it [0.03ms]
+(pass) workflow linting is itself wired into CI > only the release jobs suppress artipacked [0.94ms]
+(pass) workflow linting is itself wired into CI > the zizmor policy requires hash pins by default [0.27ms]
+(pass) workflow linting is itself wired into CI > the lint workflow triggers on changes to .github [0.09ms]
+(pass) workflow linting is itself wired into CI > every workflow file is covered by these checks [0.07ms]
+(pass) benchmark baselines stay reproducible across package releases > the Rust baseline refreshes only its local package before running locked [0.08ms]
+(pass) every shipped ecosystem is audited > both JavaScript lockfiles are audited, not just one [0.08ms]
+(pass) every shipped ecosystem is audited > the Rust lockfile is audited [0.02ms]
+(pass) every shipped ecosystem is audited > dependency review uses only the documented unpatched advisory exceptions [0.24ms]
+(pass) every shipped ecosystem is audited > CodeQL covers both languages and the workflows [0.03ms]
+(pass) every shipped ecosystem is audited > CodeQL skips archived evidence but never shipped files [0.67ms]
+(pass) every shipped ecosystem is audited > the working tree is scanned for committed credentials [0.28ms]
+(pass) every shipped ecosystem is audited > the security workflow is not narrowed by a paths filter [0.03ms]
+(pass) every shipped ecosystem is audited > the audits also run on a schedule [0.02ms]
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-changelog-fragment.rs [0.02ms]
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-version-modification.rs
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-file-size.rs
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-crate-size.rs
+(pass) the shipped quality gates are actually invoked > Rust provisions npm before running the cross-platform integration tests [0.15ms]
+(pass) the shipped quality gates are actually invoked > every rust/scripts entry is invoked or a documented exception [1.98ms]
+(pass) the shipped quality gates are actually invoked > each Rust test job runs the doc tests once [0.08ms]
+(pass) the shipped quality gates are actually invoked > both languages enforce a maximum file length [0.17ms]
+(pass) checks validate the merge result, not a stale preview > the exemption list has no stale entries [0.29ms]
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml/javascript merges the base branch before it checks anything [0.14ms]
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml/rust merges the base branch before it checks anything [0.04ms]
+(pass) checks validate the merge result, not a stale preview > bun-shell.yml/conformance merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > dependencies.yml/freshness merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/changeset-check merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/publish-preflight merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/lint merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/test merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/production-install merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/deno-cdn merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/process-tree merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > parity.yml/parity merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/format merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/docs merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/hygiene merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/changelog merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/publish-preflight merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/lint merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/test merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/scripts merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/build merges the base branch before it checks anything [0.02ms]
+(pass) checks validate the merge result, not a stale preview > security.yml/codeql merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/dependency-review merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/npm-audit merges the base branch before it checks anything [0.01ms]
+(pass) checks validate the merge result, not a stale preview > security.yml/bun-audit merges the base branch before it checks anything [0.02ms]
+(pass) checks validate the merge result, not a stale preview > security.yml/cargo-audit merges the base branch before it checks anything [0.02ms]
+(pass) checks validate the merge result, not a stale preview > security.yml/secret-scan merges the base branch before it checks anything [0.02ms]
+(pass) checks validate the merge result, not a stale preview > workflows.yml/actionlint merges the base branch before it checks anything [0.03ms]
+(pass) checks validate the merge result, not a stale preview > workflows.yml/zizmor merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml only simulates a merge where it can work [0.17ms]
+(pass) checks validate the merge result, not a stale preview > bun-shell.yml only simulates a merge where it can work [0.02ms]
+(pass) checks validate the merge result, not a stale preview > dependencies.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > docs.yml only simulates a merge where it can work [0.02ms]
+(pass) checks validate the merge result, not a stale preview > js.yml only simulates a merge where it can work [0.11ms]
+(pass) checks validate the merge result, not a stale preview > links.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > parity.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > quality.yml only simulates a merge where it can work [0.01ms]
+(pass) checks validate the merge result, not a stale preview > rust.yml only simulates a merge where it can work [0.05ms]
+(pass) checks validate the merge result, not a stale preview > security.yml only simulates a merge where it can work [0.02ms]
+(pass) checks validate the merge result, not a stale preview > workflows.yml only simulates a merge where it can work [0.01ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the quality workflow exists and runs on every pull request [0.07ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the format job runs bun run format:check [0.08ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the docs job runs bun test js/tests/docs-validation.test.mjs
+(pass) repository-wide checks are not hidden behind a paths filter > the hygiene job runs bun test js/tests/workflow-hygiene.test.mjs
+(pass) repository-wide checks are not hidden behind a paths filter > benchmarks.yml filters push and pull_request identically [0.31ms]
+(pass) repository-wide checks are not hidden behind a paths filter > bun-shell.yml filters push and pull_request identically [0.01ms]
+(pass) repository-wide checks are not hidden behind a paths filter > dependencies.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > docs.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > js.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > links.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > parity.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > quality.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > rust.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > security.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > workflows.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > every file eslint lints outside js/ triggers the lint job [8.57ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the formatter is not confined to one language directory [0.68ms]
+(pass) external links are checked without gating pull requests > the link workflow exists and runs lychee [0.15ms]
+(pass) external links are checked without gating pull requests > it runs on a schedule and on demand, never on a pull request [0.08ms]
+(pass) external links are checked without gating pull requests > a broken link fails the scheduled run [0.12ms]
+(pass) external links are checked without gating pull requests > github.com is throttled by the configuration lychee loads [0.27ms]
+(pass) external links are checked without gating pull requests > archived copies of other repositories are excluded [0.04ms]
+(pass) external links are checked without gating pull requests > every .lycheeignore entry is a valid regex with a stated reason [0.28ms]
+                                                                                Successfully rebased and updated refs/heads/master.
+(pass) the release versioning step is exercised before a merge > release preparation can synchronize after a concurrent Rust release [163.12ms]
+(pass) the release versioning step is exercised before a merge > the lint job dry-runs the versioning script after the fresh merge [0.37ms]
+(pass) the release versioning step is exercised before a merge > the release job versions through the same script [0.44ms]
+
+js/tests/repository-layout.test.mjs:
+(pass) repository language layout > keeps JavaScript package files inside js/ [0.30ms]
+(pass) repository language layout > reviews npm dependency lifecycle scripts at their locked versions [2.43ms]
+(pass) repository language layout > lints and formats from the repository root, not from js/ [0.27ms]
+(pass) repository language layout > keeps shared tooling at root and language release scripts in their packages [0.22ms]
+(pass) repository language layout > keeps Rust package release files inside rust/ [0.14ms]
+(pass) repository language layout > uses separate JavaScript and Rust workflows and release tags [0.25ms]
+(pass) repository language layout > release jobs evaluate after PR-only gate jobs are skipped on push [5.03ms]
+(pass) repository language layout > keeps root README focused on shared project information [0.24ms]
+
+js/tests/docs-validation.test.mjs:
+(pass) documentation validation > the file list is not empty and skips archived copies [0.16ms]
+(pass) documentation validation > .github/DEPLOYMENT.md stays within the documentation line limit [0.28ms]
+(pass) documentation validation > README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > conformance/bun-shell/README.md stays within the documentation line limit [0.20ms]
+(pass) documentation validation > conformance/text-commands/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/CI-CD.md stays within the documentation line limit [0.12ms]
+(pass) documentation validation > docs/README.md stays within the documentation line limit [0.12ms]
+(pass) documentation validation > docs/VIRTUAL-COMMAND-COMPARISON.md stays within the documentation line limit [0.08ms]
+(pass) documentation validation > docs/case-studies/issue-141/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/case-studies/issue-158/README.md stays within the documentation line limit [0.08ms]
+(pass) documentation validation > docs/case-studies/issue-160/README.md stays within the documentation line limit [0.13ms]
+(pass) documentation validation > docs/case-studies/issue-162/README.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > docs/case-studies/issue-164/README.md stays within the documentation line limit [0.16ms]
+(pass) documentation validation > docs/case-studies/issue-166/README.md stays within the documentation line limit [0.16ms]
+(pass) documentation validation > docs/case-studies/issue-166/upstream-issue.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > docs/case-studies/issue-170/README.md stays within the documentation line limit [0.18ms]
+(pass) documentation validation > docs/features/ansi-utils.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/async-iteration.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/await-result.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/buffers-strings.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/builtin-catalog.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/builtin-environment.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/builtin-filesystem.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/builtin-text.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > docs/features/cancellation.md stays within the documentation line limit [0.16ms]
+(pass) documentation validation > docs/features/command-builder.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/command-packages.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > docs/features/detached.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/env-removal.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/events.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/execa-compat.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/exit-codes.md stays within the documentation line limit [0.87ms]
+(pass) documentation validation > docs/features/function-api.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/fy.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/interpolation.md stays within the documentation line limit [0.31ms]
+(pass) documentation validation > docs/features/mirror-capture.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/native-text.md stays within the documentation line limit [0.17ms]
+(pass) documentation validation > docs/features/options.md stays within the documentation line limit [0.08ms]
+(pass) documentation validation > docs/features/pipelines.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/redirection.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/result-text.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/sequences.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > docs/features/shell-settings.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/shelljs-compat.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/stdin-streaming.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > docs/features/stream-processing.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/sync-execution.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > docs/features/terminal-buffer.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > docs/features/timeouts.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > docs/features/virtual-commands.md stays within the documentation line limit [0.15ms]
+(pass) documentation validation > docs/features/virtual-context.md stays within the documentation line limit [0.16ms]
+(pass) documentation validation > docs/features/virtual-streaming.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > docs/features/zx-compat.md stays within the documentation line limit [0.09ms]
+(pass) documentation validation > docs/stream-processing-guide.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > experiments/issue-204/README.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > experiments/issue-208/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-213/README.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > experiments/issue-218/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-219/README.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > experiments/issue-221/README.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > experiments/issue-224/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-233/execa-types/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-233/execa-types/upstream-issue.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-235/CI-PLAN.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > experiments/issue-235/README.md stays within the documentation line limit [0.11ms]
+(pass) documentation validation > experiments/issue-24/PLAN.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > experiments/issue-24/RESULTS.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > experiments/issue-32/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-38-hook-scope/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > experiments/issue-9/README.md stays within the documentation line limit [0.09ms]
+(pass) documentation validation > experiments/jscpd-format/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > extensions/vscode-command-stream/README.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > fixtures/fy/README.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > js/.changeset/README.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/.changeset/native-cross-spawn-v8.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/.changeset/native-terminal-process-group.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > js/.changeset/verified-release-revision.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > js/BEST-PRACTICES.md stays within the documentation line limit [0.14ms]
+(pass) documentation validation > js/CHANGELOG.md stays within the documentation line limit [0.26ms]
+(pass) documentation validation > js/README.md stays within the documentation line limit [0.51ms]
+(pass) documentation validation > js/benchmarks/README.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/ADVANCED-WORKFLOWS.md stays within the documentation line limit [0.15ms]
+(pass) documentation validation > js/docs/BUNDLE_SIZE_COMPARISON.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/BUN_SHELL.md stays within the documentation line limit [0.15ms]
+(pass) documentation validation > js/docs/COMMAND-BUILDER.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/COMPARISON.md stays within the documentation line limit [0.13ms]
+(pass) documentation validation > js/docs/COMPETITOR_TEST_AUDIT.md stays within the documentation line limit [0.12ms]
+(pass) documentation validation > js/docs/CORE.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/CROSS_SPAWN_MIGRATION.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/EXECA_MIGRATION.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/FY.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/IMPLEMENTATION_NOTES.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/docs/INSTALLATION.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/docs/INTERACTIVE-DEVELOPMENT.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/RESULT_STREAMS.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > js/docs/SHELLJS_MIGRATION.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > js/docs/SHELL_OPERATORS_IMPLEMENTATION.md stays within the documentation line limit [0.11ms]
+(pass) documentation validation > js/docs/SIGNALS.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/SIGNAL_TERMINATION.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/docs/TYPESCRIPT.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/VIRTUAL-COMMAND-ECOSYSTEM.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > js/docs/VIRTUAL_TERMINAL.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > js/docs/ZX_MIGRATION.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/docs/case-studies/issue-144/README.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/docs/case-studies/issue-144/failures-summary.md stays within the documentation line limit [0.13ms]
+(pass) documentation validation > js/docs/case-studies/issue-146/README.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > js/docs/case-studies/issue-153/README.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > js/docs/case-studies/issue-156/README.md stays within the documentation line limit [0.08ms]
+(pass) documentation validation > js/docs/meta-language-gaps.md stays within the documentation line limit [0.15ms]
+(pass) documentation validation > js/docs/shell-operators-implementation.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > js/examples/CI-DEBUG-README.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > js/examples/README.md stays within the documentation line limit [0.08ms]
+(pass) documentation validation > js/examples/STREAMING_INTERFACES_SUMMARY.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > js/examples/packages/README.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/examples/test-interactive-top.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/src/shelljs/vendor/README.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/tests/zx/fixtures/markdown-crlf.md stays within the documentation line limit [0.03ms]
+(pass) documentation validation > js/tests/zx/fixtures/markdown.md stays within the documentation line limit [0.02ms]
+(pass) documentation validation > rust/BEST-PRACTICES.md stays within the documentation line limit [0.06ms]
+(pass) documentation validation > rust/CHANGELOG.md stays within the documentation line limit [0.15ms]
+(pass) documentation validation > rust/README.md stays within the documentation line limit [0.13ms]
+(pass) documentation validation > rust/benchmarks/README.md stays within the documentation line limit [0.04ms]
+(pass) documentation validation > rust/changelog.d/20261213_220000_ci-capture-file-size.md stays within the documentation line limit [0.07ms]
+(pass) documentation validation > rust/changelog.d/README.md stays within the documentation line limit [0.05ms]
+(pass) documentation validation > rust/docs/COMPARISON.md stays within the documentation line limit [0.11ms]
+(pass) documentation validation > rust/docs/COMPETITOR_TEST_AUDIT.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > rust/docs/VIRTUAL-COMMAND-ECOSYSTEM.md stays within the documentation line limit [0.10ms]
+(pass) documentation validation > .github/DEPLOYMENT.md has no broken relative links [0.72ms]
+(pass) documentation validation > README.md has no broken relative links [0.43ms]
+(pass) documentation validation > conformance/bun-shell/README.md has no broken relative links [0.07ms]
+(pass) documentation validation > conformance/text-commands/README.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/CI-CD.md has no broken relative links [0.08ms]
+(pass) documentation validation > docs/README.md has no broken relative links [1.06ms]
+(pass) documentation validation > docs/VIRTUAL-COMMAND-COMPARISON.md has no broken relative links [0.66ms]
+(pass) documentation validation > docs/case-studies/issue-141/README.md has no broken relative links [0.08ms]
+(pass) documentation validation > docs/case-studies/issue-158/README.md has no broken relative links [0.04ms]
+(pass) documentation validation > docs/case-studies/issue-160/README.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/case-studies/issue-162/README.md has no broken relative links [0.41ms]
+(pass) documentation validation > docs/case-studies/issue-164/README.md has no broken relative links [0.22ms]
+(pass) documentation validation > docs/case-studies/issue-166/README.md has no broken relative links [0.27ms]
+(pass) documentation validation > docs/case-studies/issue-166/upstream-issue.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/case-studies/issue-170/README.md has no broken relative links [0.62ms]
+(pass) documentation validation > docs/features/ansi-utils.md has no broken relative links [0.10ms]
+(pass) documentation validation > docs/features/async-iteration.md has no broken relative links [0.56ms]
+(pass) documentation validation > docs/features/await-result.md has no broken relative links [0.11ms]
+(pass) documentation validation > docs/features/buffers-strings.md has no broken relative links [0.10ms]
+(pass) documentation validation > docs/features/builtin-catalog.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/builtin-environment.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/builtin-filesystem.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/builtin-text.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/cancellation.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/command-builder.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/command-packages.md has no broken relative links [0.09ms]
+(pass) documentation validation > docs/features/detached.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/env-removal.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/events.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/execa-compat.md has no broken relative links [0.09ms]
+(pass) documentation validation > docs/features/exit-codes.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/function-api.md has no broken relative links [0.10ms]
+(pass) documentation validation > docs/features/fy.md has no broken relative links [0.04ms]
+(pass) documentation validation > docs/features/interpolation.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/mirror-capture.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/native-text.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/options.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/pipelines.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/redirection.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/result-text.md has no broken relative links [0.04ms]
+(pass) documentation validation > docs/features/sequences.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/shell-settings.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/shelljs-compat.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/stdin-streaming.md has no broken relative links [0.84ms]
+(pass) documentation validation > docs/features/stream-processing.md has no broken relative links [0.08ms]
+(pass) documentation validation > docs/features/sync-execution.md has no broken relative links [0.15ms]
+(pass) documentation validation > docs/features/terminal-buffer.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/features/timeouts.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/virtual-commands.md has no broken relative links [0.14ms]
+(pass) documentation validation > docs/features/virtual-context.md has no broken relative links [0.08ms]
+(pass) documentation validation > docs/features/virtual-streaming.md has no broken relative links [0.05ms]
+(pass) documentation validation > docs/features/zx-compat.md has no broken relative links [0.06ms]
+(pass) documentation validation > docs/stream-processing-guide.md has no broken relative links [0.15ms]
+(pass) documentation validation > experiments/issue-204/README.md has no broken relative links [0.04ms]
+(pass) documentation validation > experiments/issue-208/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-213/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-218/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-219/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-221/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-224/README.md has no broken relative links [0.11ms]
+(pass) documentation validation > experiments/issue-233/execa-types/README.md has no broken relative links [1.15ms]
+(pass) documentation validation > experiments/issue-233/execa-types/upstream-issue.md has no broken relative links [0.06ms]
+(pass) documentation validation > experiments/issue-235/CI-PLAN.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-235/README.md has no broken relative links [0.07ms]
+(pass) documentation validation > experiments/issue-24/PLAN.md has no broken relative links [0.04ms]
+(pass) documentation validation > experiments/issue-24/RESULTS.md has no broken relative links [0.03ms]
+(pass) documentation validation > experiments/issue-32/README.md has no broken relative links [0.18ms]
+(pass) documentation validation > experiments/issue-38-hook-scope/README.md has no broken relative links [0.02ms]
+(pass) documentation validation > experiments/issue-9/README.md has no broken relative links [0.07ms]
+(pass) documentation validation > experiments/jscpd-format/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > extensions/vscode-command-stream/README.md has no broken relative links [0.04ms]
+(pass) documentation validation > fixtures/fy/README.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/.changeset/README.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/.changeset/native-cross-spawn-v8.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/.changeset/native-terminal-process-group.md has no broken relative links [0.10ms]
+(pass) documentation validation > js/.changeset/verified-release-revision.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/BEST-PRACTICES.md has no broken relative links [0.19ms]
+(pass) documentation validation > js/CHANGELOG.md has no broken relative links [0.15ms]
+(pass) documentation validation > js/README.md has no broken relative links [0.72ms]
+(pass) documentation validation > js/benchmarks/README.md has no broken relative links [0.06ms]
+(pass) documentation validation > js/docs/ADVANCED-WORKFLOWS.md has no broken relative links [0.09ms]
+(pass) documentation validation > js/docs/BUNDLE_SIZE_COMPARISON.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/docs/BUN_SHELL.md has no broken relative links [0.10ms]
+(pass) documentation validation > js/docs/COMMAND-BUILDER.md has no broken relative links [0.08ms]
+(pass) documentation validation > js/docs/COMPARISON.md has no broken relative links [0.30ms]
+(pass) documentation validation > js/docs/COMPETITOR_TEST_AUDIT.md has no broken relative links [0.18ms]
+(pass) documentation validation > js/docs/CORE.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/CROSS_SPAWN_MIGRATION.md has no broken relative links [0.12ms]
+(pass) documentation validation > js/docs/EXECA_MIGRATION.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/FY.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/IMPLEMENTATION_NOTES.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/docs/INSTALLATION.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/docs/INTERACTIVE-DEVELOPMENT.md has no broken relative links [0.05ms]
+(pass) documentation validation > js/docs/RESULT_STREAMS.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/docs/SHELLJS_MIGRATION.md has no broken relative links [0.14ms]
+(pass) documentation validation > js/docs/SHELL_OPERATORS_IMPLEMENTATION.md has no broken relative links [0.05ms]
+(pass) documentation validation > js/docs/SIGNALS.md has no broken relative links [0.09ms]
+(pass) documentation validation > js/docs/SIGNAL_TERMINATION.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/TYPESCRIPT.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/docs/VIRTUAL-COMMAND-ECOSYSTEM.md has no broken relative links [0.31ms]
+(pass) documentation validation > js/docs/VIRTUAL_TERMINAL.md has no broken relative links [0.05ms]
+(pass) documentation validation > js/docs/ZX_MIGRATION.md has no broken relative links [0.05ms]
+(pass) documentation validation > js/docs/case-studies/issue-144/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/case-studies/issue-144/failures-summary.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/case-studies/issue-146/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/docs/case-studies/issue-153/README.md has no broken relative links [0.06ms]
+(pass) documentation validation > js/docs/case-studies/issue-156/README.md has no broken relative links [0.09ms]
+(pass) documentation validation > js/docs/meta-language-gaps.md has no broken relative links [0.05ms]
+(pass) documentation validation > js/docs/shell-operators-implementation.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/examples/CI-DEBUG-README.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/examples/README.md has no broken relative links [0.06ms]
+(pass) documentation validation > js/examples/STREAMING_INTERFACES_SUMMARY.md has no broken relative links [0.03ms]
+(pass) documentation validation > js/examples/packages/README.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/examples/test-interactive-top.md has no broken relative links [0.02ms]
+(pass) documentation validation > js/src/shelljs/vendor/README.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/tests/zx/fixtures/markdown-crlf.md has no broken relative links [0.04ms]
+(pass) documentation validation > js/tests/zx/fixtures/markdown.md has no broken relative links [0.07ms]
+(pass) documentation validation > rust/BEST-PRACTICES.md has no broken relative links [0.09ms]
+(pass) documentation validation > rust/CHANGELOG.md has no broken relative links [0.11ms]
+(pass) documentation validation > rust/README.md has no broken relative links [0.22ms]
+(pass) documentation validation > rust/benchmarks/README.md has no broken relative links [0.03ms]
+(pass) documentation validation > rust/changelog.d/20261213_220000_ci-capture-file-size.md has no broken relative links [0.02ms]
+(pass) documentation validation > rust/changelog.d/README.md has no broken relative links [0.02ms]
+(pass) documentation validation > rust/docs/COMPARISON.md has no broken relative links [0.16ms]
+(pass) documentation validation > rust/docs/COMPETITOR_TEST_AUDIT.md has no broken relative links [0.16ms]
+(pass) documentation validation > rust/docs/VIRTUAL-COMMAND-ECOSYSTEM.md has no broken relative links [0.23ms]
+(pass) documentation validation > evidence files under dev/log are stored non-executable [8.36ms]
+(pass) documentation validation > the generated website never reparses feature data as HTML [1.27ms]
+(pass) documentation validation > README.md keeps its required sections [0.20ms]
+(pass) documentation validation > docs/CI-CD.md keeps its required sections [0.29ms]
+(pass) documentation validation > js/README.md keeps its required sections [0.39ms]
+(pass) documentation validation > rust/README.md keeps its required sections [0.11ms]
+(pass) documentation validation > rust/changelog.d/README.md keeps its required sections [0.03ms]
+(pass) documentation validation > js/.changeset/README.md keeps its required sections [0.02ms]
+
+1 tests skipped:
+(skip) resolves a Windows .cmd shim through PATH for async and sync spawning
+
+ 546 pass
+ 1 skip
+ 0 fail
+ 993 expect() calls
+Ran 547 tests across 9 files. [4.00s]
