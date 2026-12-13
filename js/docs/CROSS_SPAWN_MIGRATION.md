@@ -1,14 +1,14 @@
 # Migrating from cross-spawn
 
-JavaScript's `$.spawn` and named `spawn` export use `cross-spawn` directly.
-They return its native `ChildProcess`, and `spawn.sync` returns its native
-`SpawnSyncReturns` result. Existing `cwd`, `env`, `stdio`, `shell`, `signal`,
-`timeout`, `input`, and `encoding` options keep their cross-spawn meanings.
-Importing the package through CommonJS exposes the same methods:
+JavaScript's `$.spawn` and named `spawn` export use cross-spawn 8. They return
+its native `ChildProcess`, and `spawn.sync` returns its native `SpawnSyncReturns`
+result. Existing `cwd`, `env`, `stdio`, `shell`, `signal`, `timeout`, `input`, and
+`encoding` options keep their cross-spawn meanings. Importing the package
+through CommonJS exposes the same methods.
 
 ```js
 // Before
-const spawn = require('cross-spawn');
+const { spawn } = require('cross-spawn');
 const child = spawn('git', ['status', '--short']);
 
 // After, CommonJS
@@ -19,6 +19,15 @@ const child = $.spawn('git', ['status', '--short']);
 import $, { spawn } from 'command-stream';
 const result = spawn.sync('git', ['status', '--short'], { encoding: 'utf8' });
 ```
+
+To migrate an import alone, use the `command-stream/cross-spawn` subpath. It
+supports the v8 named exports `spawn` and `spawnSync` as well as a callable
+default export with `.sync` for older scripts. CommonJS supports the same
+methods on the callable value returned by `require('command-stream/cross-spawn')`.
+
+Cross-spawn 8 requires Node.js 22.13.0 or later. On Windows, pass one program
+name and a separate argument array. Use `shell: true` for shell built-ins
+such as `dir`. A successful launch leaves the synchronous `error` field unset.
 
 ## Ten common use cases
 

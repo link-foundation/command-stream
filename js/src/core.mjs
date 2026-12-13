@@ -39,7 +39,7 @@ import {
   commandMetadata,
 } from './command-registry.mjs';
 import { toStreamResult } from './$.result-streams.mjs';
-import crossSpawn from 'cross-spawn';
+import crossSpawn from './cross-spawn.mjs';
 
 // Public APIs
 async function sh(commandString, options = {}) {

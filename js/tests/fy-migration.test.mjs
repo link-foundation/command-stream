@@ -93,7 +93,7 @@ describe('competitor source migration', () => {
   });
 
   const print = JSON.stringify('process.stdout.write("migrated")');
-  for (const [from, source] of [
+  for (const [from, source, api = from] of [
     [
       'zx',
       'import { $ } from "zx"; console.log((await $`printf migrated`).text());',
@@ -114,8 +114,13 @@ describe('competitor source migration', () => {
       'cross-spawn',
       `import spawn from "cross-spawn"; console.log(spawn.sync(process.execPath, ["-e", ${print}], {encoding:"utf8"}).stdout);`,
     ],
+    [
+      'cross-spawn',
+      `import { spawnSync } from "cross-spawn"; console.log(spawnSync(process.execPath, ["-e", ${print}], {encoding:"utf8"}).stdout);`,
+      'cross-spawn v8',
+    ],
   ]) {
-    test(`runs migrated ${from} source in Node and Bun`, () => {
+    test(`runs migrated ${api} source in Node and Bun`, () => {
       const dir = mkdtempSync(join(root, '.fy-test-'));
       try {
         const file = join(dir, 'translated.mjs');
