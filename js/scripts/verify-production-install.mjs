@@ -16,6 +16,9 @@ const { ProcessRunner } = await import('command-stream/process-runner');
 assert.equal(commonjs.ProcessRunner, ProcessRunner);
 
 const manifest = require('command-stream/package.json');
+for (const lifecycle of ['preinstall', 'install', 'postinstall', 'prepare']) {
+  assert.equal(manifest.scripts?.[lifecycle], undefined, lifecycle);
+}
 for (const section of [
   'dependencies',
   'optionalDependencies',

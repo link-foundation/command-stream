@@ -24,6 +24,11 @@ on:
       - 'js/src/bun.cjs'
       - '.github/workflows/bun-shell.yml'
   workflow_dispatch:
+    inputs:
+      trace_subprocess:
+        description: Trace slow subprocesses and print warning stack traces
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -77,24 +82,25 @@ jobs:
         shell: bash
         env:
           TARGET: ${{ matrix.target }}
+          TRACE_SUBPROCESS: ${{ inputs.trace_subprocess }}
         run: |
           # Bun 1.4.2 itself can crash on Windows; trace one case at a time so
           # the log names the case that crashed it.
           ref_args=()
           if [ "$RUNNER_OS" = Windows ]; then ref_args=(--trace --concurrency 1); fi
-          # Subprocess tracing (warnings only) for the runners where the port
-          # has lost a child's output or hung: Bun on macOS, Deno on Windows
-          # (issue #216: three `node -e` cases returned empty stdout after ~3.2s).
-          if [ "$RUNNER_OS" = macOS ] || [ "$RUNNER_OS" = Windows ]; then
+          bun_args=()
+          if [ "$TRACE_SUBPROCESS" = true ]; then
             export COMMAND_STREAM_TRACE_SUBPROCESS=1
+            export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--trace-warnings"
+            bun_args=(--trace-warnings)
           fi
           case "$TARGET" in
-            'Bun.$ reference') bun conformance/bun-shell/run-bun-reference.mjs "${ref_args[@]}" ;;
+            'Bun.$ reference') bun "${bun_args[@]}" conformance/bun-shell/run-bun-reference.mjs "${ref_args[@]}" ;;
             'port on Bun')
               if [ "$RUNNER_OS" = macOS ]; then
-                bun conformance/bun-shell/run-js.mjs --trace
+                bun "${bun_args[@]}" conformance/bun-shell/run-js.mjs --trace
               else
-                bun conformance/bun-shell/run-js.mjs
+                bun "${bun_args[@]}" conformance/bun-shell/run-js.mjs
               fi ;;
             'port on Node.js') node conformance/bun-shell/run-js.mjs ;;
             'port on Deno') deno run -A conformance/bun-shell/run-js.mjs ;;

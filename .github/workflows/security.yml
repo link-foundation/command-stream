@@ -246,11 +246,7 @@ jobs:
       # experiments/secretlint-scope.sh for the probe that shows the glob does
       # reach dot-directories such as .github/. Files that are generated rather
       # than authored here are listed in .secretlintignore; the rule set is in
-      # .secretlintrc.json. The versions are pinned so a new rule release cannot
-      # turn an unrelated pull request red -- bump them deliberately.
+      # .secretlintrc.json. Secretlint v14 bundles that preset. Pin the CLI so
+      # a new rule release cannot turn an unrelated pull request red.
       - name: Run secretlint over the working tree
-        run: |
-          npx --yes \
-            -p secretlint@14.1.0 \
-            -p @secretlint/secretlint-rule-preset-recommend@13.1.0 \
-            secretlint "**/*"
+        run: npx --yes secretlint@14.1.0 "**/*"

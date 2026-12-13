@@ -256,8 +256,13 @@ function feedStdin(stream, plan, childDone) {
       }
       if (!stream.write(chunk)) {
         await new Promise((resolve) => {
-          stream.once('drain', resolve);
-          stream.once('close', resolve);
+          const resume = () => {
+            stream.removeListener('drain', resume);
+            stream.removeListener('close', resume);
+            resolve();
+          };
+          stream.once('drain', resume);
+          stream.once('close', resume);
         });
       }
     }

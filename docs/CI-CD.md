@@ -23,6 +23,14 @@ Package and feature workflows filter paths to the files they read. Repository
 quality and parity checks cover every pull request. External link checks run
 separately so third-party availability cannot block unrelated pull requests.
 
+To enable the repository's pre-commit hooks, run `cd js && bun run setup:hooks`
+once after installing the development dependencies. The published package has
+no hook-install lifecycle script.
+
+For a Bun Shell conformance investigation, enable `trace_subprocess` in the
+manual workflow. It logs the phase of slow subprocesses and adds Node/Bun
+warning stack traces.
+
 ## Invariants
 
 - **Warnings are errors.** `eslint --max-warnings 0`; `RUSTFLAGS`/`RUSTDOCFLAGS`
@@ -52,7 +60,9 @@ separately so third-party availability cannot block unrelated pull requests.
   into the checkout, both package writers compare the candidate against the SHA
   tested by the workflow. If source or dependencies changed, use the workflow for
   the newer `main` commit. A retry allows the metadata-only version commit
-  produced by release automation, and npm publishes from the verified checkout.
+  produced by release automation. The guard checks manifest and lock contents
+  for changes beyond the package version. npm publishes from the verified
+  checkout.
 - **Release jobs gate on `!cancelled()`, not `always()`.** A job with `needs:`
   is skipped when a dependency is skipped, and _any_ non-`success()` condition
   lifts that — so `always()` adds nothing except the risk of running after a

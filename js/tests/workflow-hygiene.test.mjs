@@ -903,6 +903,7 @@ describe('the release versioning step is exercised before a merge', () => {
         );
       }
       git('init', '-q');
+      git('config', 'core.autocrlf', 'false');
       git('config', 'user.name', 'Test');
       git('config', 'user.email', 'test@example.com');
       git('add', '.');

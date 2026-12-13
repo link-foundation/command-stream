@@ -18,6 +18,7 @@ on:
       - 'conformance/**'
       - '.github/scripts/**'
       - '.github/workflows/js.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   pull_request:
@@ -36,6 +37,7 @@ on:
       - 'conformance/**'
       - '.github/scripts/**'
       - '.github/workflows/js.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   workflow_dispatch:
@@ -259,7 +261,10 @@ jobs:
 
       - name: Install system dependencies (macOS)
         if: matrix.os == 'macos-15'
-        run: brew install jq
+        run: |
+          if ! command -v jq >/dev/null 2>&1; then
+            brew install jq
+          fi
 
       - name: Install system dependencies (Windows)
         if: matrix.os == 'windows-2025'
