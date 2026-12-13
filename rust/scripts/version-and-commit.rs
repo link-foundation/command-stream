@@ -17,9 +17,9 @@
 //! ```cargo
 //! [dependencies]
 //! regex = "1.13.2"
-//! jiff = { version = "1.1.0", default-features = false, features = ["std"] }
+//! jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 //! ureq = "3.6.0"
-//! serde = { version = "1.0.229", features = ["derive"] }
+//! serde = { version = "1.0.230", features = ["derive"] }
 //! serde_json = "1.0.157"
 //! ```
 

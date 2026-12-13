@@ -207,14 +207,14 @@
     "@resvg/resvg-js": "^2.6.2",
     "@xterm/headless": "^6.0.0",
     "gifenc": "^1.0.3",
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "26.6.11",
-    "@types/shelljs": "0.10.0",
+    "@types/node": "26.6.12",
+    "@types/shelljs": "0.10.1",
     "chalk": "^6.0.1",
     "dejavu-fonts-ttf": "^2.37.3",
     "esbuild": "0.28.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
@@ -231,7 +231,7 @@
     "cross-spawn": "^7.1.2",
     "execa": "10.2.1",
     "meta-language": "^0.46.0",
-    "acorn": "8.19.0"
+    "acorn": "8.19.2"
   },
   "optionalDependencies": {
     "node-pty": "^1.1.0"
