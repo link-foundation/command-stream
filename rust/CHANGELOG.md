@@ -197,6 +197,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [2.3.0] - 2026-12-13
+
+### Added
+
+- Add `TerminalSession::on_output_bytes`, `write_bytes`, and `pid` for live PTY relays.
+
+### Fixed
+
+- Decode terminal output across PTY reads so split UTF-8 characters are preserved in captures.
+
 ## [2.2.0] - 2026-12-13
 
 ### Added
