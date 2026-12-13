@@ -143,6 +143,8 @@ pub enum TerminalTraceEvent {
     Exit {
         exit_code: i32,
         signal: Option<String>,
+        /// The native Unix signal number when the child was killed by a signal.
+        signal_number: Option<i32>,
     },
 }
 
@@ -294,6 +296,9 @@ pub struct Asciicast {
 pub struct TerminalCapture {
     pub exit_code: i32,
     pub signal: Option<String>,
+    /// The native Unix signal number, if a signal ended the PTY child.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signal_number: Option<i32>,
     pub output: String,
     pub transcript: String,
     pub frames: Vec<TerminalFrame>,
