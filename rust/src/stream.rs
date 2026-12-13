@@ -103,6 +103,7 @@ pub struct StreamingRunner {
     prefer_local: crate::PreferLocal,
     stdin_content: Option<Vec<u8>>,
     stdin_pipe: bool,
+    inherit_process_group: bool,
     timeout: Option<Duration>,
     kill_signal: String,
     kill_grace_ms: u64,
@@ -143,11 +144,19 @@ impl StreamingRunner {
             prefer_local: crate::PreferLocal::Off,
             stdin_content: None,
             stdin_pipe: false,
+            inherit_process_group: false,
             timeout: None,
             kill_signal: DEFAULT_KILL_SIGNAL.to_string(),
             kill_grace_ms: DEFAULT_KILL_GRACE_MS,
             exit_pump_grace_ms: DEFAULT_EXIT_PUMP_GRACE_MS,
         }
+    }
+
+    /// On Unix, keep the child in the caller's process group. Cancellation
+    /// and timeout signal the direct child. Stdio settings still apply.
+    pub fn inherit_process_group(mut self) -> Self {
+        self.inherit_process_group = true;
+        self
     }
 
     /// Set the working directory
@@ -371,6 +380,7 @@ impl StreamingRunner {
             env,
             stdin_content: self.stdin_content.take(),
             stdin_requests,
+            inherit_process_group: self.inherit_process_group,
             timeout: self.timeout,
             kill_signal: self.kill_signal.clone(),
         };

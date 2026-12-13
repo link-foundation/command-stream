@@ -2,7 +2,7 @@
 
 use command_stream::terminal::{
     capture_terminal, open_terminal, read_asciicast, TerminalCaptureOptions, TerminalInteraction,
-    TerminalKey, TerminalPattern, TerminalResize,
+    TerminalKey, TerminalPattern, TerminalResize, TerminalTraceCallback, TerminalTraceEvent,
 };
 use std::fs;
 use std::sync::mpsc;
@@ -19,6 +19,38 @@ fn shell_options(script: &str) -> TerminalCaptureOptions {
         timeout: Some(Duration::from_secs(3)),
         ..TerminalCaptureOptions::default()
     }
+}
+
+#[test]
+fn distinguishes_normal_exit_one_from_a_native_signal() {
+    use std::os::unix::process::ExitStatusExt;
+    use std::sync::{Arc, Mutex};
+
+    let normal = capture_terminal(shell_options("exit 1")).unwrap();
+    assert_eq!(normal.exit_code, 1);
+    assert_eq!(normal.signal, None);
+    assert_eq!(normal.signal_number, None);
+
+    let script = "kill -TERM $$";
+    let native = std::process::Command::new("/bin/sh")
+        .args(["-c", script])
+        .status()
+        .unwrap();
+    assert_eq!(native.signal(), Some(libc::SIGTERM));
+
+    let exit_events = Arc::new(Mutex::new(Vec::new()));
+    let mut options = shell_options(script);
+    let events = Arc::clone(&exit_events);
+    options.on_trace = Some(TerminalTraceCallback::new(move |trace| {
+        if let TerminalTraceEvent::Exit { signal_number, .. } = trace.event {
+            events.lock().unwrap().push(signal_number);
+        }
+    }));
+    let signaled = capture_terminal(options).unwrap();
+    assert_eq!(signaled.exit_code, 1);
+    assert!(signaled.signal.is_some());
+    assert_eq!(signaled.signal_number, native.signal());
+    assert_eq!(*exit_events.lock().unwrap(), [Some(libc::SIGTERM)]);
 }
 
 #[test]

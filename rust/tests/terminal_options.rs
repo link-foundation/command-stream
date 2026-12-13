@@ -240,7 +240,8 @@ fn on_trace_reports_output_interactions_and_exit() {
         events.last().unwrap().event,
         TerminalTraceEvent::Exit {
             exit_code: 0,
-            signal: None
+            signal: None,
+            signal_number: None,
         }
     );
     let output = events

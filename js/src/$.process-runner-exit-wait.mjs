@@ -163,7 +163,7 @@ function processGroupIsAlive(pgid) {
 /**
  * After a managed kill, a command's direct child is often a shell wrapper that
  * dies on the group signal at once while the grandchild doing the real work is
- * still handling it. On POSIX every child leads its own process group, so the
+ * still handling it. When a POSIX child leads its own process group, the
  * command has exited only once that group is empty. A process group id cannot
  * be reused while the group has members, so polling it is safe; the remaining
  * race (the id being reused after the group emptied and before the next poll)
@@ -206,12 +206,12 @@ function addExitSource(runner, source) {
  * @param {object} runner - ProcessRunner instance
  * @param {object} child - Child process
  */
-export function trackChildExit(runner, child) {
+export function trackChildExit(runner, child, signalGroup = true) {
   addExitSource(
     runner,
     processExitSource(
       observeChildExit(child),
-      child?.pid,
+      signalGroup ? child?.pid : undefined,
       () => !child?.[OBSERVATION]?.settled
     )
   );

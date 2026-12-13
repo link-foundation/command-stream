@@ -485,7 +485,8 @@ impl ProcessRunner {
         // the same line, spawning interactive commands without `detached`.
         #[cfg(unix)]
         {
-            self.own_process_group = !self.shares_the_terminal();
+            self.own_process_group =
+                !self.options.inherit_process_group && !self.shares_the_terminal();
             if self.own_process_group {
                 cmd.process_group(0);
             }

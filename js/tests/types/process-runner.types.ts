@@ -16,6 +16,7 @@ export async function subpath(): Promise<void> {
   const options: ProcessOptions = {
     mirror: false,
     interruption: 'caller',
+    processGroup: 'inherit',
     windowsDetached: false,
   };
   const runner = new ProcessRunner({ mode: 'shell', command: 'true' }, options);

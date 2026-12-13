@@ -121,8 +121,9 @@ cells. Independent-buffer scrollback also has a 1,000,000-cell limit. These fini
 limits avoid pathological allocations; buffers are not fixed to 80 by 24.
 Terminal protocols and application behavior still matter: graphics protocols,
 platform-specific escape extensions and applications that ignore resize events
-cannot be made identical by a text emulator. Node native PTY support must be
-installed; the existing optional-dependency diagnostics explain missing support.
+can render differently in a text emulator. Unix Bun uses its native PTY when
+`Bun.Terminal` is available. The [installation guide](INSTALLATION.md)
+covers the Node helper and optional native addon used on other runtimes.
 
 ## Foreground terminal relays
 

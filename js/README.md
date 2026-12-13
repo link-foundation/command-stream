@@ -153,8 +153,7 @@ npm install command-stream # npm
 bun add command-stream # Bun
 ```
 
-Core execution works without native builds or lifecycle scripts. See
-[optional PTY installation](docs/INSTALLATION.md) for terminal setup.
+Core execution works without native builds or lifecycle scripts. See [optional PTY installation](docs/INSTALLATION.md) for terminal setup.
 
 ### Lightweight shell entry point
 
@@ -1778,7 +1777,8 @@ As with any shell-enabled process, pass only trusted `file` and `args` values; s
 - `stdin: 'inherit' | 'ignore' | string | Buffer` - How to handle stdin
 - `interactive: boolean` - Enable TTY forwarding for interactive commands (requires `stdin: 'inherit'` and TTY environment)
 - `interruption: 'managed' | 'caller'` - Choose who handles interruption. See [Caller-owned interruption](#caller-owned-interruption)
-- `windowsDetached: boolean` - Windows only: start a piped command with or without Node's `detached` spawn flag. By default an executable started directly is detached, so `detach()` can hand it off, and `cmd.exe` is attached. Set `false` for console programs such as Windows PowerShell, which can exit with code `0` and empty stdout when detached. An attached command ends with the supervisor's job. Ignored on other platforms, where commands always lead their own process group
+- `processGroup: 'auto' | 'inherit'` - For async Unix commands, set `'inherit'` to keep the child in the caller's process group with any stdio setting, including redirected stdin and captured output. The operating system delivers foreground signals to the group. Timeout, abort, and `kill()` signal only the child. Defaults to `'auto'`
+- `windowsDetached: boolean` - Windows only: start a piped command with or without Node's `detached` spawn flag. By default an executable started directly is detached, so `detach()` can hand it off, and `cmd.exe` is attached. Set `false` for console programs such as Windows PowerShell, which can exit with code `0` and empty stdout when detached. An attached command ends with the supervisor's job. Ignored on other platforms
 - `cwd: string` - Working directory for command
 - `env: object` - The child's complete environment. It **replaces** the inherited environment rather than adding to it, so spread `process.env` to keep it: `{ ...process.env, MY_VAR: 'value' }`. To remove an inherited variable, leave it out or set it to `undefined`: `{ ...process.env, ANTHROPIC_API_KEY: undefined }` (the same applies to `captureTerminal()`/`openTerminal()` `env`, and to the built-in `env` command)
 - `exitPumpGrace: number` - Milliseconds to wait for buffered output to drain after the process exits before aborting stdio reads held open by a grandchild (default `100`; see [Async Iteration](#async-iteration-real-time-streaming))

@@ -87,6 +87,7 @@ pub(crate) struct ProcessSetup {
     /// Live stdin requests, present when the runner was built with
     /// [`crate::StreamingRunner::stdin_pipe`] (issue #230).
     pub(crate) stdin_requests: Option<StdinReceiver>,
+    pub(crate) inherit_process_group: bool,
     /// Stop the child with `kill_signal` once this much time has passed.
     pub(crate) timeout: Option<Duration>,
     /// Signal used when the timeout elapses.
@@ -131,6 +132,7 @@ pub(crate) async fn run_streaming_process(
         env,
         stdin_content,
         stdin_requests,
+        inherit_process_group,
         timeout,
         kill_signal,
     } = setup;
@@ -162,8 +164,13 @@ pub(crate) async fn run_streaming_process(
 
     // Run the child in its own process group so we can signal the whole group
     // (parent + grandchildren), matching the JavaScript implementation.
-    #[cfg(unix)]
-    cmd.process_group(0);
+    let delivery = if cfg!(unix) && inherit_process_group {
+        Delivery::ProcessOnly
+    } else {
+        #[cfg(unix)]
+        cmd.process_group(0);
+        Delivery::ProcessAndGroup
+    };
 
     if let Some(ref cwd) = cwd {
         cmd.current_dir(cwd);
@@ -173,7 +180,8 @@ pub(crate) async fn run_streaming_process(
     let mut child = cmd.spawn()?;
     // Armed until the child is confirmed to have exited; dropping the task
     // anywhere before that, as a runtime shutdown does, stops the group.
-    let mut owned_group = OwnedProcessGroup::new(child.id());
+    let mut owned_group =
+        OwnedProcessGroup::new(child.id().filter(|_| delivery == Delivery::ProcessAndGroup));
     // Publish the id before any awaiting, so a consumer asking for it as soon
     // as the first chunk arrives already sees it.
     let _ = pid_tx.send(child.id());
@@ -231,7 +239,7 @@ pub(crate) async fn run_streaming_process(
             // being dropped). Stop the process group with the requested signal.
             let signal = maybe_signal.unwrap_or_else(|| DEFAULT_KILL_SIGNAL.to_string());
             trace_lazy("StreamingRunner", || format!("Kill requested | signal={}", signal));
-            code = stop_child(&mut child, &signal, grace.kill_ms, &exit_signal_tx).await;
+            code = stop_child(&mut child, &signal, grace.kill_ms, delivery, &exit_signal_tx).await;
             owned_group.disarm();
         }
         () = &mut deadline => {
@@ -239,7 +247,7 @@ pub(crate) async fn run_streaming_process(
                 format!("Timeout elapsed | timeout={timeout:?} signal={kill_signal}")
             });
             let _ = timed_out_tx.send(true);
-            code = stop_child(&mut child, &kill_signal, grace.kill_ms, &exit_signal_tx).await;
+            code = stop_child(&mut child, &kill_signal, grace.kill_ms, delivery, &exit_signal_tx).await;
             owned_group.disarm();
         }
     }
@@ -296,19 +304,19 @@ pub(crate) async fn run_streaming_process(
 ///
 /// It is disarmed once the child is confirmed to have exited. Until then the
 /// leader is unreaped, so its pid, and therefore the group id, cannot have
-/// been reused. On Unix the child always leads its own group
-/// (`process_group(0)`), so the group id equals its pid.
-pub(crate) struct OwnedProcessGroup {
+/// been reused. On Unix the guard is armed only for a child leading its
+/// own group, so the group id equals its pid.
+struct OwnedProcessGroup {
     pid: Option<u32>,
 }
 
 impl OwnedProcessGroup {
-    pub(crate) fn new(pid: Option<u32>) -> Self {
+    fn new(pid: Option<u32>) -> Self {
         OwnedProcessGroup { pid }
     }
 
     /// The child has been reaped; there is nothing left to own.
-    pub(crate) fn disarm(&mut self) {
+    fn disarm(&mut self) {
         self.pid = None;
     }
 }
@@ -355,6 +363,7 @@ async fn stop_child(
     child: &mut Child,
     signal: &str,
     grace_ms: u64,
+    delivery: Delivery,
     exit_signal_tx: &watch::Sender<Option<String>>,
 ) -> i32 {
     let pid = child.id();
@@ -370,9 +379,7 @@ async fn stop_child(
     // won rather than a guarantee.
     if cfg!(unix) && grace_ms > 0 && signal != "SIGKILL" {
         if let Some(pid) = pid {
-            // The child is always spawned with `process_group(0)`, so it leads
-            // the group named by its own pid.
-            send_signal_to_process(pid, signal, Delivery::ProcessAndGroup);
+            send_signal_to_process(pid, signal, delivery);
         }
         // Keep the leader unreaped until escalation: its descendants may
         // ignore the first signal even when the leader exits. Reaping it here
@@ -381,7 +388,7 @@ async fn stop_child(
     }
     if let Some(pid) = pid {
         // Windows uses taskkill here before terminating the parent.
-        send_signal_to_process(pid, "SIGKILL", Delivery::ProcessAndGroup);
+        send_signal_to_process(pid, "SIGKILL", delivery);
     }
     let _ = child.start_kill();
     let _ = child.wait().await;

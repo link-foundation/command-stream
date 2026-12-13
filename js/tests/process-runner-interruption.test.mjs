@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -104,3 +104,79 @@ test('validates interruption at construction and before a start override', () =>
     runner.kill();
   }
 });
+
+test(
+  'piped foreground commands inherit the caller group and stop by PID',
+  { skip: process.platform !== 'linux' },
+  () => {
+    const entry = JSON.stringify(new URL('../src/$.mjs', import.meta.url).href);
+    const script = `
+      import assert from 'node:assert/strict';
+      import { execFileSync } from 'node:child_process';
+      import { command, exec, ProcessRunner } from ${entry};
+      const group = (pid) =>
+        Number(execFileSync('ps', ['-o', 'pgid=', '-p', String(pid)]));
+      const caller = group(process.pid);
+      const childGroup = 'ps -o pgid= -p "$$"';
+      const options = { stdin: 'inherit', interactive: true, capture: true, mirror: false };
+      const inherited = await exec('/bin/sh', ['-c',
+        childGroup + '; IFS= read -r line; printf "%s" "$line"; printf detail >&2'
+      ], { ...options, processGroup: 'inherit', detached: false });
+      assert.equal(inherited.code, 0);
+      assert.equal(String(inherited.stdout).trim(), caller + '\\nredirected');
+      assert.equal(String(inherited.stderr), 'detail');
+      const automatic = await exec('/bin/sh', ['-c', childGroup], options);
+      assert.notEqual(Number(String(automatic.stdout)), caller);
+
+      const pipeline = new ProcessRunner(
+        { mode: 'shell', command: "sh -c 'ps -o pgid= -p \\"$$\\"' | cat" },
+        { processGroup: 'inherit', mirror: false, stdin: 'ignore' },
+      );
+      assert.equal(Number(String((await pipeline).stdout)), caller);
+
+      const source = command('/bin/sh', '-c', childGroup).runner();
+      const sink = command('/bin/sh', '-c', childGroup + '; exec cat')
+        .with({ timeout: 2500 }).runner();
+      const piped = await source.pipe(sink).start({ processGroup: 'inherit' });
+      assert.equal(piped.code, 0);
+      assert.deepEqual(String(piped.stdout).trim().split(/\\s+/).map(Number), [caller, caller]);
+
+      const signals = [];
+      const nativeKill = process.kill;
+      process.kill = (pid, signal) => {
+        signals.push([pid, signal]);
+        return nativeKill(pid, signal);
+      };
+      for (const trigger of ['timer', 'abort']) {
+        const abort = new AbortController();
+        const runner = new ProcessRunner({
+          mode: 'exec', file: '/bin/sh',
+          args: ['-c', 'trap "" TERM; printf ready; exec sleep 4'],
+        }, {
+          processGroup: 'inherit', stdin: 'ignore', mirror: false, killGrace: 20,
+          ...(trigger === 'timer' ? { timeout: 500 } : { signal: abort.signal }),
+        });
+        const ready = new Promise((resolve) => runner.on('stdout', resolve));
+        const result = runner.start();
+        await ready;
+        const pid = runner.pid;
+        if (trigger === 'abort') abort.abort();
+        assert.equal((await result).code, 143);
+        assert.equal((await runner.waitForExit()).signal, 'SIGKILL');
+        assert.ok(signals.some(([target, signal]) => target === pid && signal === 'SIGTERM'));
+        assert.ok(signals.some(([target, signal]) => target === pid && signal === 'SIGKILL'));
+        assert.ok(signals.every(([target]) => target === pid));
+        signals.length = 0;
+      }
+      console.log('verified');
+    `;
+    const result = spawnSync(process.execPath, ['-e', script], {
+      input: 'redirected\n',
+      encoding: 'utf8',
+      timeout: 8000,
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), 'verified');
+  }
+);

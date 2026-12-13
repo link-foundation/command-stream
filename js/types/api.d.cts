@@ -75,6 +75,12 @@ export interface ProcessOptions {
   /** Give the caller ownership of interruption. Default: `'managed'`. */
   interruption?: 'managed' | 'caller';
   /**
+   * Unix async commands: set 'inherit' to join the caller's process group
+   * regardless of stdio. Timeout and cancellation signal only the child.
+   * Default: 'auto'. Ignored for fire-and-forget commands.
+   */
+  processGroup?: 'auto' | 'inherit';
+  /**
    * Windows only: the native `detached` spawn flag for piped commands. By
    * default an executable started directly is detached (so `detach()` can
    * hand it off) and `cmd.exe` is attached. `false` starts the command

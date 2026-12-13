@@ -281,16 +281,60 @@ fn command_builder(options: &TerminalCaptureOptions) -> CommandBuilder {
     command
 }
 
+/// Keep the native signal alongside portable-pty's exit code and description.
+struct TerminalExitStatus {
+    status: ExitStatus,
+    signal_number: Option<i32>,
+}
+
+fn read_child_exit(
+    child: &mut dyn Child,
+    blocking: bool,
+) -> std::io::Result<Option<TerminalExitStatus>> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::ExitStatusExt;
+
+        // The native Unix PTY returns std::process::Child. Wait on that same
+        // handle before portable-pty converts the signal to a description.
+        let child = child.downcast_mut::<std::process::Child>().ok_or_else(|| {
+            std::io::Error::other("native Unix PTY did not return a std::process::Child")
+        })?;
+        let native = if blocking {
+            child.wait().map(Some)?
+        } else {
+            child.try_wait()?
+        };
+        Ok(native.map(|status| TerminalExitStatus {
+            signal_number: status.signal(),
+            status: status.into(),
+        }))
+    }
+    #[cfg(not(unix))]
+    {
+        let status = if blocking {
+            child.wait().map(Some)?
+        } else {
+            child.try_wait()?
+        };
+        Ok(status.map(|status| TerminalExitStatus {
+            status,
+            signal_number: None,
+        }))
+    }
+}
+
 fn capture_result(
-    status: portable_pty::ExitStatus,
+    exit: TerminalExitStatus,
     output: String,
     frames: Vec<TerminalFrame>,
     interaction_count: usize,
     asciicast: Asciicast,
 ) -> TerminalCapture {
     TerminalCapture {
-        exit_code: status.exit_code() as i32,
-        signal: status.signal().map(str::to_owned),
+        exit_code: exit.status.exit_code() as i32,
+        signal: exit.status.signal().map(str::to_owned),
+        signal_number: exit.signal_number,
         transcript: unroll_terminal_frames(&frames),
         output,
         frames,
@@ -352,7 +396,7 @@ pub struct TerminalSession {
     last_output: Option<Instant>,
     dirty: bool,
     reader_closed: bool,
-    status: Option<ExitStatus>,
+    status: Option<TerminalExitStatus>,
     timed_out: bool,
     stop_deadline: Option<Instant>,
     exit_traced: bool,
@@ -535,10 +579,11 @@ impl TerminalSession {
             return;
         }
         self.exit_traced = true;
-        if let Some(status) = self.status.clone() {
+        if let Some(status) = self.status.as_ref() {
             self.trace(TerminalTraceEvent::Exit {
-                exit_code: status.exit_code() as i32,
-                signal: status.signal().map(str::to_owned),
+                exit_code: status.status.exit_code() as i32,
+                signal: status.status.signal().map(str::to_owned),
+                signal_number: status.signal_number,
             });
         }
     }
@@ -698,9 +743,7 @@ impl TerminalSession {
             self.dirty = false;
         }
         if self.status.is_none() {
-            self.status = self
-                .child
-                .try_wait()
+            self.status = read_child_exit(self.child.as_mut(), false)
                 .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
         }
         if self.status.is_none() {
@@ -731,11 +774,8 @@ impl TerminalSession {
 
     fn stop(&mut self) -> Result<(), TerminalCaptureError> {
         let _ = self.child.kill();
-        let status = self
-            .child
-            .wait()
+        self.status = read_child_exit(self.child.as_mut(), true)
             .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
-        self.status = Some(status);
         Ok(())
     }
 
@@ -841,7 +881,7 @@ impl TerminalSession {
         self.trace_exit();
         let capture = capture_result(
             self.status
-                .clone()
+                .take()
                 .expect("child status is available after the capture loop"),
             std::mem::take(&mut self.output),
             std::mem::take(&mut self.frames),
