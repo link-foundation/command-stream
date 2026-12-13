@@ -4,6 +4,9 @@
 //! The binary executes one region at a time so CI verifies every example:
 //! `cargo run --example language_features -- await-result`.
 
+#[path = "language_features/dispatch.rs"]
+mod dispatch;
+
 use command_stream::commands::{CommandContext, VirtualCommandRegistry};
 use command_stream::zx;
 use command_stream::{
@@ -872,53 +875,10 @@ async fn fy_module() -> ExampleResult {
 }
 // endfeature:fy
 
-async fn execute(id: &str) -> ExampleResult {
-    match id {
-        "command-builder" => command_builder().await,
-        "stream-processing" => stream_processing().await,
-        "terminal-buffer" => terminal_buffer().await,
-        "command-packages" => command_packages().await,
-        "fy" => fy_module().await,
-        "await-result" => await_result().await,
-        "result-text" => result_text().await,
-        "sync-execution" => sync_execution().await,
-        "exit-codes" => exit_codes().await,
-        "options" => options().await,
-        "timeouts" => timeouts().await,
-        "env-removal" => env_removal().await,
-        "detached" => detached().await,
-        "function-api" => function_api().await,
-        "cancellation" => cancellation().await,
-        "async-iteration" => async_iteration().await,
-        "events" => events().await,
-        "stdin-streaming" => stdin_streaming().await,
-        "buffers-strings" => buffers_strings().await,
-        "mirror-capture" => mirror_capture().await,
-        "builtin-catalog" => builtin_catalog().await,
-        "builtin-filesystem" => builtin_filesystem().await,
-        "builtin-text" => builtin_text().await,
-        "builtin-environment" => builtin_environment().await,
-        "virtual-commands" => virtual_commands().await,
-        "virtual-context" => virtual_context().await,
-        "virtual-streaming" => virtual_streaming().await,
-        "pipelines" => pipelines().await,
-        "redirection" => redirection().await,
-        "sequences" => sequences().await,
-        "interpolation" => interpolation().await,
-        "shell-settings" => shell_settings().await,
-        "ansi-utils" => ansi_utils().await,
-        "zx-compat" => zx_compat().await,
-        "execa-compat" => execa_compat().await,
-        "shelljs-compat" => shelljs_compat().await,
-        "native-text" => native_text().await,
-        _ => Err(format!("unknown feature: {id}").into()),
-    }
-}
-
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
     let id = std::env::args().nth(1).ok_or("pass a feature id")?;
-    let observations = execute(&id).await?;
+    let observations = dispatch::execute(&id).await?;
 
     println!("# {id} — Rust");
     for item in &observations {

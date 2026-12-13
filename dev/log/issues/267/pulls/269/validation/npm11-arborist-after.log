@@ -1,0 +1,11 @@
+ci-optional-1.0.0.tgz
+ci-parent-1.0.0.tgz
+npm 11.21.3
+{"name":"ci-optional","omit":["optional"],"global":false,"optional":true,"top":"local","topIsProjectRoot":true,"topIsWorkspace":false,"topIsGlobalPackage":false,"omitted":true,"experimentOverride":false}
+
+added 1 package in 369ms
+{"name":"ci-optional","omit":["optional"],"global":true,"optional":true,"top":"ci-parent","topIsProjectRoot":false,"topIsWorkspace":false,"topIsGlobalPackage":true,"omitted":false,"experimentOverride":true}
+
+added 1 package in 250ms
+Local install omitted ci-optional
+Global install omitted ci-optional

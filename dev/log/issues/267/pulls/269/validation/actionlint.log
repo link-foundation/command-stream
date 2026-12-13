@@ -1,0 +1,2 @@
+actionlint 1.7.12 completed successfully with the single upstream schema exception for concurrency.queue.
+Command: actionlint -ignore 'unexpected key .queue. for .concurrency. section'

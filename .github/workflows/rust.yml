@@ -7,15 +7,23 @@ on:
     paths:
       - 'rust/**'
       - 'fixtures/fy/**'
+      - '.github/scripts/check-release-revision.sh'
+      - '.github/scripts/publish-preflight.mjs'
+      - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'rust/**'
       - 'fixtures/fy/**'
+      - '.github/scripts/check-release-revision.sh'
+      - '.github/scripts/publish-preflight.mjs'
+      - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   workflow_dispatch:
@@ -32,6 +40,7 @@ on:
         description: 'Version bump type'
         required: true
         type: choice
+        default: patch
         options:
           - patch
           - minor
@@ -70,8 +79,8 @@ jobs:
     timeout-minutes: 10
     if: github.event_name == 'pull_request'
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-changelog
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-changelog
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -100,22 +109,53 @@ jobs:
         # the pipeline but no workflow ran it, so the guard was dead (issue #199).
         run: rust-script rust/scripts/check-version-modification.rs
 
-  lint:
-    name: Lint and format Rust
+  publish-preflight:
+    name: Verify crates.io publishing credentials
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    needs: [changelog]
-    # `!cancelled()` rather than `always()`: a cancelled changelog check must not
-    # leave this job running.
-    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.changelog.result == 'success') }}
-    # id-token lets the main-branch credential preflight request a crates.io
-    # trusted publishing token; nothing in this job publishes.
+    timeout-minutes: 5
     permissions:
       contents: read
       id-token: write
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-lint
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-publish-preflight
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Authenticate with crates.io (trusted publishing)
+        if: vars.CRATES_IO_TRUSTED_PUBLISHING != 'false'
+        id: crates_auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
+      - name: Explain crates.io trusted publishing setup
+        if: ${{ !cancelled() && steps.crates_auth.outcome == 'failure' }}
+        run: |
+          echo '::error::Register the command-stream trusted publisher on crates.io for link-foundation/command-stream (workflow rust.yml), then rerun the workflow. See .github/DEPLOYMENT.md.'
+          exit 1
+
+      - name: Check registry publish credentials
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token }}
+          CRATES_IO_TRUSTED_PUBLISHING: ${{ vars.CRATES_IO_TRUSTED_PUBLISHING }}
+          LEGACY_CARGO_TOKEN: ${{ vars.CRATES_IO_TRUSTED_PUBLISHING == 'false' && (secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN) || '' }}
+        run: node .github/scripts/publish-preflight.mjs crates
+
+  lint:
+    name: Lint and format Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [changelog, publish-preflight]
+    if: >-
+      !cancelled() &&
+      ((github.event_name == 'pull_request' && needs.changelog.result == 'success') ||
+       (github.event_name != 'pull_request' && needs.publish-preflight.result == 'success') ||
+       (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -132,23 +172,6 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: bash .github/scripts/simulate-fresh-merge.sh
-
-      # Trusted publishing (OIDC) comes first; the token secrets remain a
-      # fallback until the crates.io trusted publisher is registered and the
-      # first OIDC release has succeeded (issue #226). The action's post step
-      # revokes the short-lived token.
-      - name: Authenticate with crates.io (trusted publishing)
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        id: crates_auth
-        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
-        continue-on-error: true
-
-      - name: Check registry publish credentials
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN }}
-          CRATES_IO_AUTH_OUTCOME: ${{ steps.crates_auth.outcome }}
-        run: node .github/scripts/publish-preflight.mjs crates
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master @ 2026-10-06
@@ -203,8 +226,8 @@ jobs:
     # The matrix value is part of the group so the per-OS entries stay parallel
     # and only a superseded run of the *same* entry is cancelled.
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-test-${{ matrix.os }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.os }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     strategy:
       fail-fast: false
       matrix:
@@ -292,8 +315,8 @@ jobs:
     needs: [lint]
     if: ${{ !cancelled() && needs.lint.result == 'success' }}
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-scripts
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-scripts
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -372,8 +395,8 @@ jobs:
     needs: [lint, test]
     if: ${{ !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success' }}
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-build
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-build
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -430,6 +453,8 @@ jobs:
       needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       id-token: write
@@ -439,6 +464,7 @@ jobs:
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in
@@ -448,6 +474,12 @@ jobs:
       - uses: actions/checkout@v7.0.1 # zizmor: ignore[artipacked]
         with:
           fetch-depth: 0
+
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh rust origin/main
+          git merge --ff-only origin/main
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master @ 2026-10-06
@@ -469,6 +501,11 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: rust-script rust/scripts/check-release-needed.rs --tag-prefix rust-v
 
+      - name: Authenticate with crates.io (trusted publishing)
+        if: steps.release_needed.outputs.should_release == 'true' && vars.CRATES_IO_TRUSTED_PUBLISHING != 'false'
+        id: crates_auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
       - name: Version Rust crate and commit to main
         if: steps.release_needed.outputs.should_release == 'true'
         id: version
@@ -481,17 +518,11 @@ jobs:
         id: current_version
         run: rust-script rust/scripts/get-version.rs
 
-      - name: Authenticate with crates.io (trusted publishing)
-        if: steps.version.outputs.version_committed == 'true' || steps.release_needed.outputs.skip_bump == 'true'
-        id: crates_auth
-        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
-        continue-on-error: true
-
       - name: Publish to crates.io
         if: steps.version.outputs.version_committed == 'true' || steps.release_needed.outputs.skip_bump == 'true'
         id: publish_crate
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || (vars.CRATES_IO_TRUSTED_PUBLISHING == 'false' && (secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN) || '') }}
         run: rust-script rust/scripts/publish-crate.rs
 
       - name: Create Rust GitHub Release
@@ -518,12 +549,15 @@ jobs:
       needs.scripts.result == 'success' && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       id-token: write
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in
@@ -534,6 +568,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh rust origin/main
+          git merge --ff-only origin/main
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master @ 2026-10-06
         with:
@@ -542,6 +582,11 @@ jobs:
       - name: Install rust-script
         run: cargo install rust-script --version 0.36.0 --locked
 
+      - name: Authenticate with crates.io (trusted publishing)
+        if: vars.CRATES_IO_TRUSTED_PUBLISHING != 'false'
+        id: crates_auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
       - name: Version Rust crate and commit to main
         id: version
         env:
@@ -549,17 +594,11 @@ jobs:
           RELEASE_DESCRIPTION: ${{ github.event.inputs.description }}
         run: rust-script rust/scripts/version-and-commit.rs --bump-type "$BUMP_TYPE" --description "$RELEASE_DESCRIPTION" --tag-prefix rust-v --release-label Rust
 
-      - name: Authenticate with crates.io (trusted publishing)
-        if: steps.version.outputs.version_committed == 'true'
-        id: crates_auth
-        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
-        continue-on-error: true
-
       - name: Publish to crates.io
         if: steps.version.outputs.version_committed == 'true'
         id: publish_crate
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || (vars.CRATES_IO_TRUSTED_PUBLISHING == 'false' && (secrets.CARGO_REGISTRY_TOKEN || secrets.CARGO_TOKEN) || '') }}
         run: rust-script rust/scripts/publish-crate.rs
 
       - name: Create Rust GitHub Release
@@ -587,6 +626,7 @@ jobs:
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in

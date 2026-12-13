@@ -86,6 +86,28 @@ pub fn stage_release_metadata(repo: &Path, rust_root: &str) -> Result<(), String
     Ok(())
 }
 
+pub fn rebase_release(repo: &Path, upstream: &str) -> Result<(), String> {
+    if std::env::var_os("RELEASE_TESTED_SHA").is_some() {
+        let output = Command::new("bash")
+            .current_dir(repo)
+            .args([
+                ".github/scripts/check-release-revision.sh",
+                "rust",
+                upstream,
+            ])
+            .output()
+            .map_err(|error| error.to_string())?;
+        if !output.status.success() {
+            return Err(String::from_utf8_lossy(&output.stderr).into_owned());
+        }
+    }
+    if let Err(error) = git(repo, &["rebase", upstream]) {
+        let _ = git(repo, &["rebase", "--abort"]);
+        return Err(error);
+    }
+    Ok(())
+}
+
 pub fn push_release(repo: &Path, branch: &str, tag: &str, message: &str) -> Result<(), String> {
     for attempt in 1..=3 {
         match git(repo, &["push", "origin", branch]) {
@@ -98,10 +120,8 @@ pub fn push_release(repo: &Path, branch: &str, tag: &str, message: &str) -> Resu
                     "Push lost a race (attempt {}/3); rebasing on origin/{}",
                     attempt, branch
                 );
-                if let Err(rebase_error) = git(repo, &["pull", "--rebase", "origin", branch]) {
-                    let _ = git(repo, &["rebase", "--abort"]);
-                    return Err(rebase_error);
-                }
+                git(repo, &["fetch", "origin", branch])?;
+                rebase_release(repo, &format!("origin/{branch}"))?;
             }
         }
     }

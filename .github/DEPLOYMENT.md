@@ -38,23 +38,18 @@ crates.io publishing uses trusted publishing through GitHub Actions OIDC
 - Workflow file: `rust.yml`
 - Environment: none
 
-`package-registry-manager setup --repository . --registry crates-io --migrate
---execute` registers the publisher. The `release` and `instant-release` jobs
-have `id-token: write` and run `rust-lang/crates-io-auth-action` (pinned to the
-v1.0.5 commit) right before `rust/scripts/publish-crate.rs`. The step's
-short-lived token is passed as `CARGO_REGISTRY_TOKEN`, and the action's post
-step revokes it.
+A crate owner can add this publisher in the crate's Trusted Publishing settings
+on crates.io. Rerun the failed main workflow after registering it. The preflight
+and both release jobs request a short-lived token with
+`rust-lang/crates-io-auth-action`. Each release job requests its own token before
+committing a version bump. The action revokes the token when the job ends.
 
-Until the trusted publisher is registered and the first OIDC release has
-succeeded, the publish step falls back to these secrets, in this order:
-
-- `CARGO_REGISTRY_TOKEN` - Cargo's native environment variable name, preferred
-- `CARGO_TOKEN` - backwards-compatible fallback used by older organization
-  workflows
-
-Once an OIDC release has gone through, the secrets can be deleted. The fallback
-expression then evaluates to the OIDC token alone. Rust release scripts run from
-`rust/scripts/`. Rust GitHub releases are tagged as `rust-v<version>`.
+Administrators can explicitly select legacy credentials by setting the GitHub
+repository variable `CRATES_IO_TRUSTED_PUBLISHING=false`. That mode uses the
+`CARGO_REGISTRY_TOKEN` secret or its older name, `CARGO_TOKEN`. Remove the variable
+to restore trusted publishing and remove any unused secret after the first
+successful OIDC release. Rust release scripts run from `rust/scripts/`. Rust
+GitHub releases are tagged as `rust-v<version>`.
 
 Rust PRs that change crate code must add a changelog fragment in
 `rust/changelog.d/`.
@@ -108,22 +103,19 @@ cargo package --allow-dirty
 - Missing Rust changelog: add one `rust/changelog.d/*.md` file.
 - npm trusted publishing failure: verify npm trusted publisher settings match
   `.github/workflows/js.yml`.
-- crates.io authentication failure: verify that the crates.io trusted
-  publisher matches `rust.yml`. The preflight warns when the OIDC exchange
-  failed and the `CARGO_REGISTRY_TOKEN` / `CARGO_TOKEN` fallback was checked
-  instead.
+- crates.io authentication failure requires a crate owner to verify the publisher
+  matches the repository and `rust.yml`. The main preflight fails if the selected
+  credential is missing or rejected.
 - crate version already exists: rerun the Rust workflow if a previous release
   partially completed; the Rust scripts check crates.io and GitHub release
   artifacts before deciding whether to bump.
 
 ## Release Preflight and Diagnostics
 
-On `main`, the first lint job checks registry credentials before running package
-checks. JavaScript exchanges a GitHub OIDC identity for a package-specific npm
-publish token and discards it. Rust requires the job's GitHub OIDC identity (`id-token: write`), requests a
-crates.io trusted publishing token, and falls back to the token secrets if that
-exchange fails. It then sends publish metadata without an archive to the
-crates.io publish endpoint with that credential.
+On `main`, a dedicated preflight verifies registry credentials before the package
+checks run. JavaScript exchanges a GitHub OIDC identity for a package-specific npm
+publish token and discards it. The Rust preflight sends publish metadata without
+an archive to crates.io using the selected credential.
 The specific missing-archive response proves token authentication and publish
 scopes passed; no crate can be published by this request. Actual publishing
 remains the authoritative ownership check, including team ownership. Pull request jobs do not receive release credentials.

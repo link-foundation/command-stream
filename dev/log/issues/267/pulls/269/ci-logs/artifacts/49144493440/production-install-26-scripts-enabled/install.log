@@ -1,0 +1,139 @@
+Unable to find image 'node:26-bookworm-slim' locally
+26-bookworm-slim: Pulling from library/node
+b1dd3d113aab: Pulling fs layer
+fe05ece79d63: Pulling fs layer
+61ca04568e0f: Pulling fs layer
+88dac99988f0: Pulling fs layer
+88dac99988f0: Waiting
+fe05ece79d63: Verifying Checksum
+fe05ece79d63: Download complete
+b1dd3d113aab: Verifying Checksum
+b1dd3d113aab: Download complete
+61ca04568e0f: Verifying Checksum
+61ca04568e0f: Download complete
+88dac99988f0: Verifying Checksum
+88dac99988f0: Download complete
+b1dd3d113aab: Pull complete
+fe05ece79d63: Pull complete
+61ca04568e0f: Pull complete
+88dac99988f0: Pull complete
+Digest: sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
+Status: Downloaded newer image for node:26-bookworm-slim
+
+> node-pty@1.1.0 install
+> node scripts/prebuild.js || node-gyp rebuild
+
+[32m> Checking prebuilds...[0m
+[33m> Rebuilding because directory /tmp/tmp.eti6fio4Lj/local/node_modules/node-pty/prebuilds/linux-x64 does not exist[0m
+gyp info it worked if it ends with ok
+gyp info using node-gyp@12.4.0
+gyp info using node@26.15.0 | linux | x64
+gyp ERR! find Python 
+gyp ERR! find Python --python was not set on the command line
+gyp ERR! find Python Python is not set from environment variable PYTHON
+gyp ERR! find Python checking if "python3" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python checking if "python" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python 
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python You need to install the latest version of Python.
+gyp ERR! find Python Node-gyp should be able to find and use Python. If not,
+gyp ERR! find Python you can try one of the following options:
+gyp ERR! find Python - Use the switch --python="/path/to/pythonexecutable"
+gyp ERR! find Python (accepted by both node-gyp and npm)
+gyp ERR! find Python - Set the environment variable PYTHON
+gyp ERR! find Python For more information consult the documentation at:
+gyp ERR! find Python https://github.com/nodejs/node-gyp#installation
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python 
+gyp ERR! configure error 
+gyp ERR! stack Error: Could not find any Python installation to use
+gyp ERR! stack at PythonFinder.fail (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:300:11)
+gyp ERR! stack at PythonFinder.findPython (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:160:17)
+gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+gyp ERR! stack at async configure (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:27:18)
+gyp ERR! stack at async run (/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js:81:18)
+gyp ERR! System Linux 7.0.0-1020-azure
+gyp ERR! command "/usr/local/bin/node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /tmp/tmp.eti6fio4Lj/local/node_modules/node-pty
+gyp ERR! node -v v26.15.0
+gyp ERR! node-gyp -v v12.4.0
+gyp ERR! $npm_package_name node-pty
+gyp ERR! $npm_package_version 1.1.0
+gyp ERR! not ok 
+
+added 33 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   command-stream@3.4.0 (prepare: cd .. && js/node_modules/.bin/husky || true)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+found 0 vulnerabilities
+
+added 3 packages in 662ms
+PASS: Node v26.15.0, local production install, scripts-enabled, no build toolchain
+
+> node-pty@1.1.0 install
+> node scripts/prebuild.js || node-gyp rebuild
+
+[32m> Checking prebuilds...[0m
+[33m> Rebuilding because directory /tmp/tmp.eti6fio4Lj/global/prefix/lib/node_modules/command-stream/node_modules/node-pty/prebuilds/linux-x64 does not exist[0m
+gyp info it worked if it ends with ok
+gyp info using node-gyp@12.4.0
+gyp info using node@26.15.0 | linux | x64
+gyp ERR! find Python 
+gyp ERR! find Python --python was not set on the command line
+gyp ERR! find Python Python is not set from environment variable PYTHON
+gyp ERR! find Python checking if "python3" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python checking if "python" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python 
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python You need to install the latest version of Python.
+gyp ERR! find Python Node-gyp should be able to find and use Python. If not,
+gyp ERR! find Python you can try one of the following options:
+gyp ERR! find Python - Use the switch --python="/path/to/pythonexecutable"
+gyp ERR! find Python (accepted by both node-gyp and npm)
+gyp ERR! find Python - Set the environment variable PYTHON
+gyp ERR! find Python For more information consult the documentation at:
+gyp ERR! find Python https://github.com/nodejs/node-gyp#installation
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python 
+gyp ERR! configure error 
+gyp ERR! stack Error: Could not find any Python installation to use
+gyp ERR! stack at PythonFinder.fail (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:300:11)
+gyp ERR! stack at PythonFinder.findPython (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:160:17)
+gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+gyp ERR! stack at async configure (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:27:18)
+gyp ERR! stack at async run (/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js:81:18)
+gyp ERR! System Linux 7.0.0-1020-azure
+gyp ERR! command "/usr/local/bin/node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /tmp/tmp.eti6fio4Lj/global/prefix/lib/node_modules/command-stream/node_modules/node-pty
+gyp ERR! node -v v26.15.0
+gyp ERR! node-gyp -v v12.4.0
+gyp ERR! $npm_package_name node-pty
+gyp ERR! $npm_package_version 1.1.0
+gyp ERR! not ok 
+
+added 33 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   command-stream@3.4.0 (prepare: cd .. && js/node_modules/.bin/husky || true)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=command-stream` to allow these scripts once, or `npm config set allow-scripts=command-stream --location=user` to allow them for all global installs.
+
+added 1 package in 191ms
+PASS: Node v26.15.0, global production install, scripts-enabled, no build toolchain
+
+added 4 packages in 2s
+PASS: local isolated ESM/CommonJS production declarations
+PASS: global isolated ESM/CommonJS production declarations

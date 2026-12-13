@@ -1,0 +1,96 @@
+[0m[32mDownload[0m http://127.0.0.1:36197/command-stream.mjs
+[0m[32mDownload[0m https://esm.sh/execa@10.2.1?target=denonext&conditions=node
+[0m[32mDownload[0m https://esm.sh/meta-language@%5E0.46.0?target=denonext&conditions=node
+[0m[32mDownload[0m https://esm.sh/acorn@8.19.2?target=denonext&conditions=node
+[0m[32mDownload[0m https://esm.sh/cross-spawn@%5E7.1.2?target=denonext&conditions=node
+[0m[32mDownload[0m https://esm.sh/@sindresorhus/merge-streams@%5E4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/figures@%5E6.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/get-stream@%5E9.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/human-signals@%5E8.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/is-plain-obj@%5E4.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/is-stream@%5E4.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/npm-run-path@%5E6.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/pretty-ms@%5E9.3.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/signal-exit@%5E4.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/strip-final-newline@%5E4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/which-command@%5E0.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/yoctocolors@%5E2.2.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/execa@10.2.1/X-Y25vZGU/denonext/execa.mjs
+[0m[32mDownload[0m https://esm.sh/meta-language@0.46.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/acorn@8.19.2/X-Y25vZGU/denonext/acorn.mjs
+[0m[32mDownload[0m https://esm.sh/cross-spawn@7.1.2?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/@sindresorhus/merge-streams@4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/figures@6.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/get-stream@9.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/human-signals@8.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/is-plain-obj@4.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/is-stream@4.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/npm-run-path@6.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/pretty-ms@9.3.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/signal-exit@4.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/strip-final-newline@4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/which-command@0.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/yoctocolors@2.2.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/links-notation@0.13.0/X-Y25vZGU/denonext/links-notation.mjs
+[0m[32mDownload[0m https://esm.sh/meta-language@0.46.0/X-Y25vZGU/denonext/meta-language.mjs
+[0m[32mDownload[0m https://esm.sh/path-key@%5E3.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/shebang-command@%5E2.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/which@%5E2.0.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/cross-spawn@7.1.2/X-Y25vZGU/denonext/cross-spawn.mjs
+[0m[32mDownload[0m https://esm.sh/@sindresorhus/merge-streams@4.0.0/X-Y25vZGU/denonext/merge-streams.mjs
+[0m[32mDownload[0m https://esm.sh/is-unicode-supported@%5E2.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/figures@6.1.0/X-Y25vZGU/denonext/figures.mjs
+[0m[32mDownload[0m https://esm.sh/@sec-ant/readable-stream@%5E0.4.1/ponyfill?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/get-stream@9.0.1/X-Y25vZGU/denonext/get-stream.mjs
+[0m[32mDownload[0m https://esm.sh/human-signals@8.0.1/X-Y25vZGU/denonext/human-signals.mjs
+[0m[32mDownload[0m https://esm.sh/is-plain-obj@4.1.0/X-Y25vZGU/denonext/is-plain-obj.mjs
+[0m[32mDownload[0m https://esm.sh/is-stream@4.0.1/X-Y25vZGU/denonext/is-stream.mjs
+[0m[32mDownload[0m https://esm.sh/path-key@%5E4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/unicorn-magic@%5E0.3.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/npm-run-path@6.0.0/X-Y25vZGU/denonext/npm-run-path.mjs
+[0m[32mDownload[0m https://esm.sh/parse-ms@%5E4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/pretty-ms@9.3.1/X-Y25vZGU/denonext/pretty-ms.mjs
+[0m[32mDownload[0m https://esm.sh/signal-exit@4.1.0/X-Y25vZGU/denonext/signals.mjs
+[0m[32mDownload[0m https://esm.sh/signal-exit@4.1.0/X-Y25vZGU/denonext/signal-exit.mjs
+[0m[32mDownload[0m https://esm.sh/strip-final-newline@4.0.0/X-Y25vZGU/denonext/strip-final-newline.mjs
+[0m[32mDownload[0m https://esm.sh/which-command@0.1.0/X-Y25vZGU/denonext/which-command.mjs
+[0m[32mDownload[0m https://esm.sh/yoctocolors@2.2.0/X-Y25vZGU/denonext/yoctocolors.mjs
+[0m[32mDownload[0m https://esm.sh/path-key@3.1.1?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/shebang-command@2.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/which@2.0.2?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/is-unicode-supported@2.1.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/@sec-ant/readable-stream@0.4.1/ponyfill?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/path-key@4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/unicorn-magic@0.3.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/parse-ms@4.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/path-key@3.1.1/X-Y25vZGU/denonext/path-key.mjs
+[0m[32mDownload[0m https://esm.sh/shebang-regex@%5E3.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/shebang-command@2.0.0/X-Y25vZGU/denonext/shebang-command.mjs
+[0m[32mDownload[0m https://esm.sh/isexe@%5E2.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/which@2.0.2/X-Y25vZGU/denonext/which.mjs
+[0m[32mDownload[0m https://esm.sh/is-unicode-supported@2.1.0/X-Y25vZGU/denonext/is-unicode-supported.mjs
+[0m[32mDownload[0m https://esm.sh/@sec-ant/readable-stream@0.4.1/X-Y25vZGU/denonext/ponyfill/asyncIterator.mjs
+[0m[32mDownload[0m https://esm.sh/@sec-ant/readable-stream@0.4.1/X-Y25vZGU/denonext/ponyfill/fromAnyIterable.mjs
+[0m[32mDownload[0m https://esm.sh/@sec-ant/readable-stream@0.4.1/X-Y25vZGU/denonext/ponyfill.mjs
+[0m[32mDownload[0m https://esm.sh/path-key@4.0.0/X-Y25vZGU/denonext/path-key.mjs
+[0m[32mDownload[0m https://esm.sh/unicorn-magic@0.3.0/X-Y25vZGU/denonext/unicorn-magic.mjs
+[0m[32mDownload[0m https://esm.sh/parse-ms@4.0.0/X-Y25vZGU/denonext/parse-ms.mjs
+[0m[32mDownload[0m https://esm.sh/shebang-regex@3.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/isexe@2.0.0?conditions=node&target=denonext
+[0m[32mDownload[0m https://esm.sh/shebang-regex@3.0.0/X-Y25vZGU/denonext/shebang-regex.mjs
+[0m[32mDownload[0m https://esm.sh/isexe@2.0.0/X-Y25vZGU/denonext/isexe.mjs
+Imported http://127.0.0.1:36197/command-stream.mjs: typeof $ = function
+Core command execution passed
+ShellJS process execution passed
+ShellJS normal globs and depth protection passed
+TerminalBuffer works with an explicitly installed peer
+[0m[32mDownload[0m https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/js/src/$.mjs?target=denonext&conditions=node&deps=execa%4010.2.1%2Ccross-spawn%40%5E7.1.2%2Cacorn%408.19.2%2Cmeta-language%40%5E0.46.0
+[0m[32mDownload[0m https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/X-ZGFjb3JuQDguMTkuMixjcm9zcy1zcGF3bkA3LjEuMixleGVjYUAxMC4yLjEsbWV0YS1sYW5ndWFnZUAwLjQ2LjAKY25vZGU/denonext/js/src/execa/index.mjs
+[0m[32mDownload[0m https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/X-ZGFjb3JuQDguMTkuMixjcm9zcy1zcGF3bkA3LjEuMixleGVjYUAxMC4yLjEsbWV0YS1sYW5ndWFnZUAwLjQ2LjAKY25vZGU/denonext/js/src/$.mjs
+[0m[32mDownload[0m https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/X-ZGFjb3JuQDguMTkuMixjcm9zcy1zcGF3bkA3LjEuMixleGVjYUAxMC4yLjEsbWV0YS1sYW5ndWFnZUAwLjQ2LjAKY25vZGU/denonext/js/src/commands/index.mjs
+[0m[32mDownload[0m https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/X-ZGFjb3JuQDguMTkuMixjcm9zcy1zcGF3bkA3LjEuMixleGVjYUAxMC4yLjEsbWV0YS1sYW5ndWFnZUAwLjQ2LjAKY25vZGU/denonext/js/src/fy/index.mjs
+Imported https://esm.sh/gh/link-foundation/command-stream@60f9829160293470b8ecf526989f16c7eb226994/js/src/$.mjs?target=denonext&conditions=node&deps=execa%4010.2.1%2Ccross-spawn%40%5E7.1.2%2Cacorn%408.19.2%2Cmeta-language%40%5E0.46.0: typeof $ = function
+Core command execution passed
+ShellJS process execution passed
+ShellJS normal globs and depth protection passed
+TerminalBuffer works with an explicitly installed peer

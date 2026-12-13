@@ -12,18 +12,28 @@ for tool in make gcc g++ python3; do
   fi
 done
 
-flags=(--omit=dev --no-audit --no-fund --foreground-scripts)
+flags=(--omit=dev --no-audit --no-fund)
+if [ "${CI_SCRIPTS_DEBUG:-false}" = true ]; then
+  flags+=(--foreground-scripts)
+fi
 npm_version="$(npm --version)"
+scopes=(local global)
 case "$mode" in
   scripts-enabled) ;;
   scripts-disabled) flags+=(--ignore-scripts) ;;
-  omit-optional) flags+=(--omit=optional) ;;
+  omit-optional)
+    flags+=(--omit=optional)
+    # npm/cli#8284: --global still installs optional dependencies from tarballs.
+    # Exercise optional omission in a local prefix and global installs in both
+    # script modes above.
+    scopes=(local)
+    ;;
   *) echo "Unknown install mode: $mode" >&2; exit 1 ;;
 esac
 
 directory="$(mktemp -d)"
 trap 'rm -rf "$directory"' EXIT
-for scope in local global; do
+for scope in "${scopes[@]}"; do
   consumer="$directory/$scope"
   mkdir -p "$consumer"
   cp "$script_directory/verify-production-install.mjs" "$consumer/check.mjs"
@@ -47,14 +57,14 @@ for scope in local global; do
     # Audit the actual resolved consumer graph without repository exceptions.
     npm audit --omit=dev --audit-level=high
   fi
-  node check.mjs "$scope"
+  node check.mjs "$scope" "$mode"
   # With the emulator explicitly installed, verify the existing native PTY
   # diagnostic in the same toolchain-free consumer.
   terminal_peer="$(node -p 'require("command-stream/package.json").peerDependencies["@xterm/headless"]')"
   if [ "$scope" = global ]; then
     npm install --global --prefix "$consumer/prefix" --ignore-scripts --no-audit --no-fund "@xterm/headless@$terminal_peer"
   else
-    npm install --ignore-scripts --no-audit --no-fund "@xterm/headless@$terminal_peer"
+    npm install "${flags[@]}" --ignore-scripts "@xterm/headless@$terminal_peer"
   fi
   node --input-type=module -e '
     import assert from "node:assert/strict";
@@ -71,7 +81,7 @@ typescript_version="$(node -p 'require(process.argv[1]).devDependencies.typescri
 node_types_version="$(node -p 'require(process.argv[1]).devDependencies["@types/node"]' "$script_directory/../package.json")"
 npm install --prefix "$directory/type-tools" --ignore-scripts --no-audit --no-fund \
   "typescript@$typescript_version" "@types/node@$node_types_version"
-for scope in local global; do
+for scope in "${scopes[@]}"; do
   consumer="$directory/$scope"
   ln -s "$directory/type-tools/node_modules/@types" "$consumer/node_modules/@types"
   cp "$script_directory/production-types.mts" "$script_directory/production-types.cts" "$consumer/"

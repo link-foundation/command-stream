@@ -1,0 +1,183 @@
+bun test v1.4.5 (a7733435c)
+
+js/tests/yes-command-cleanup.test.mjs:
+(pass) Yes Command Cleanup Tests > should stop yes command when breaking from async iteration [18.07ms]
+(pass) Yes Command Cleanup Tests > should stop yes command when killed explicitly [7.17ms]
+(pass) Yes Command Cleanup Tests > should stop yes command on timeout [108.63ms]
+(pass) Yes Command Cleanup Tests > should stop yes when error occurs in handler [6.11ms]
+(pass) Yes Command Cleanup Tests > should handle multiple yes commands without interference [4.33ms]
+COUNT:3
+FINISHED:true
+(pass) Yes Command Cleanup Tests > should cleanup yes command in subprocess [508.71ms]
+
+js/tests/virtual.test.mjs:
+Hello, Alice!
+(pass) Virtual Commands System > Registration API > should register and execute custom virtual command [10.16ms]
+/bin/sh: 1: temp: not found
+(pass) Virtual Commands System > Registration API > should unregister commands [11.87ms]
+(pass) Virtual Commands System > Registration API > should list registered commands [2.57ms]
+/tmp
+(pass) Virtual Commands System > Built-in Commands > should execute virtual cd command [9.89ms]
+/tmp/gh-issue-solver-1797199181091
+(pass) Virtual Commands System > Built-in Commands > should execute virtual pwd command [3.39ms]
+Hello World
+(pass) Virtual Commands System > Built-in Commands > should execute virtual echo command [4.15ms]
+Hello(pass) Virtual Commands System > Built-in Commands > should execute echo with -n flag [3.67ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual sleep command [104.93ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual true command [4.53ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual false command [6.70ms]
+echo: shell builtin
+(pass) Virtual Commands System > Built-in Commands > should execute virtual which command [5.96ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual exit command [5.94ms]
+NODE_ENV=test
+CAML_LD_LIBRARY_PATH=/home/box/.opam/default/lib/stublibs:/home/box/.opam/default/lib/ocaml/stublibs:/home/box/.opam/default/lib/ocaml
+CODEX_MANAGED_PACKAGE_ROOT=/home/box/.bun/install/global/node_modules/@openai/codex
+OCAML_TOPLEVEL_PATH=/home/box/.opam/default/lib/toplevel
+COLORTERM=
+HIVE_MIND_COPILOT_CLI_VERSION=1.0.122
+PYENV_SHELL=bash
+CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES=0
+NVM_INC=/home/box/.nvm/versions/node/v26.14.0/include/node
+CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1
+HOSTNAME=46f447cb2d4f
+CLAUDE_CODE_DISABLE_FAST_MODE=1
+HIVE_MIND_GEMINI_CLI_VERSION=0.72.1
+CODEX_VERSION=0.174.0
+START_SESSION_NAME=c2f2e832-3b49-43b0-af0a-8d3c2bca330a
+JAVA_HOME=/home/box/.sdkman/candidates/java/current
+CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
+CODEX_MANAGED_BY_BUN=1
+SDKMAN_CANDIDATES_DIR=/home/box/.sdkman/candidates
+RBENV_SHELL=bash
+CLAUDE_CODE_ENABLE_TASKS=1
+PERLBREW_HOME=/home/box/.perlbrew
+GH_PAGER=cat
+SDKMAN_BROKER_API=https://broker.sdkman.io
+OCAMLTOP_INCLUDE_PATH=/home/box/.opam/default/lib/toplevel
+PERLBREW_SHELLRC_VERSION=1.02
+PWD=/tmp/gh-issue-solver-1797199181091
+ENABLE_CLAUDEAI_MCP_SERVERS=false
+HIVE_MIND_DOCKER_ISOLATION_IMAGE_TAG=2.52.0
+CLAUDE_CODE_DISABLE_MOUSE=1
+MANPATH=
+CLAUDE_CODE_DISABLE_ORG_MEMORY=1
+OPAM_SWITCH_PREFIX=/home/box/.opam/default
+DIND_STORAGE_DRIVER=fuse-overlayfs
+HOME=/home/box
+CODEX_SESSION_ID=01a2716b-f9a0-7d81-b73f-a934ca33f447
+LANG=C.UTF-8
+CLAUDE_CODE_DISABLE_CLAUDE_MDS=1
+CARGO_HOME=/home/box/.cargo
+CLAUDE_CODE_RESUME_INTERRUPTED_TURN=1
+CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+DENO_INSTALL=/home/box/.deno
+CLAUDE_CODE_DISABLE_CRON=1
+HIVE_MIND_AGENT_CLI_VERSION=0.29.0
+DISABLE_FEEDBACK_COMMAND=1
+CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h
+CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
+CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=0
+GOROOT=/home/box/.go
+DOTNET_BUNDLE_EXTRACT_BASE_DIR=/home/box/.cache/dotnet_bundle_extract
+CODEX_HOME=/home/box/.hive-mind/codex-tasks/link-foundation/command-stream/run-n6gDdV
+HIVE_MIND_CLAUDE_CODE_VERSION=2.1.337
+CLAUDE_CODE_ENABLE_REMOTE_RECAP=0
+NVM_DIR=/home/box/.nvm
+HIVE_MIND_IMAGE_VARIANT=dind
+START_EXECUTION_ID=9cd5f552-2eba-4e1b-9d77-a65929d088f5
+CLAUDE_CODE_PROMPT_CACHE_TTL=1h
+CLAUDE_CODE_ENABLE_NARRATION=0
+TERM=dumb
+CODEX_THREAD_ID=01a2716b-f9a0-7d81-b73f-a934ca33f447
+GIT_PAGER=cat
+KOTLIN_HOME=/home/box/.sdkman/candidates/kotlin/current
+GIT_CONFIG_VALUE_0=Authorization: Basic eC1hY2Nlc3MtdG9rZW46Z2hvX1ptczFnV3JyTFFVVTltN0JoYkVPRDJ0bUNrSHAyOTFYeWFDdw==
+BOX_DIND_BASE_IMAGE=ghcr.io/link-foundation/box:2.10.7-amd64
+HIVE_MIND_GIT_AUTH_TRANSPORT=github.com
+SDKMAN_DIR=/home/box/.sdkman
+HIVE_MIND_IMAGE_NATIVE_BIN=/home/box/.hive-native/bin
+CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS=1
+CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0
+HIVE_MIND_QWEN_CODE_VERSION=0.29.6
+SHLVL=1
+NVM_CD_FLAGS=
+PAGER=cat
+HIVE_MIND_OPENCODE_VERSION=1.19.6
+GIT_CONFIG_COUNT=1
+SDKMAN_CANDIDATES_API=https://api.sdkman.io/2
+HIVE_MIND_TASK_IMAGE=konard/hive-mind-dind:2.52.0
+FORMAL_AI_ATTACHMENT_OCR_LANGUAGES=eng+rus
+START_ATTEMPT=1
+NO_COLOR=1
+CLAUDE_CODE_CLASSIFIER_SUMMARY=0
+CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=4
+CODEX_CI=1
+DISABLE_AUTOUPDATER=1
+HIVE_MIND_PARENT_SESSION_ID=c2f2e832-3b49-43b0-af0a-8d3c2bca330a
+LC_CTYPE=C.UTF-8
+FORMAL_AI_INSTALL_GRANT=workspace
+PYENV_ROOT=/home/box/.pyenv
+BUN_INSTALL=/home/box/.bun
+CODEX_TOOL_CALL_ID=exec-698fb388-6162-47ce-ade5-16f6b6e3dbca
+LC_ALL=C.UTF-8
+HIVE_MIND_TASK_IMAGE_DIGEST=sha256:7d5787fe96a6af4533f2fc5034925ae16e7dd6153ec7b4fb6fbc21446c66d053
+PATH=/home/box/.bun/install/global/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/shims:/home/box/.pyenv/bin:/home/box/.deno/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.deno/bin:/home/box/.hive-mind/codex-tasks/link-foundation/command-stream/run-n6gDdV/tmp/arg0-linux/codex-arg0bhlavh:/home/box/.bun/install/global/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/box/.local/bin:/home/box/.local/bin:/home/box/.perl5/bin:/home/box/.opam/default/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.elan/bin:/home/box/.swift/usr/bin:/home/box/.rbenv/shims:/home/box/.rbenv/bin:/home/box/.sdkman/candidates/kotlin/current/bin:/home/box/.sdkman/candidates/java/current/bin:/home/box/.go/bin:/home/box/.go/path/bin:/home/box/.pyenv/bin:/home/box/.nvm/versions/node/v26.14.0/bin:/home/box/.deno/bin:/home/box/.node-bin:/home/linuxbrew/.linuxbrew/opt/php@8.3/bin:/home/linuxbrew/.linuxbrew/opt/php@8.3/sbin:/home/linuxbrew/.linuxbrew/bin:/home/box/.pyenv/bin:/home/box/.rbenv/bin:/home/box/.rbenv/shims:/home/box/.swift/usr/bin:/home/box/.elan/bin:/home/box/.local/bin:/home/box/.cargo/bin:/home/box/.deno/bin:/home/box/.bun/bin:/home/box/.go/bin:/home/box/.go/path/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/box/.dotnet/tools
+PERLBREW_ROOT=/home/box/.perl5
+SDKMAN_PLATFORM=linuxx64
+RUST_LOG=debug
+NVM_BIN=/home/box/.nvm/versions/node/v26.14.0/bin
+HIVE_MIND_CODEX_CLI_VERSION=0.174.0
+DEBIAN_FRONTEND=noninteractive
+GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+RBENV_ROOT=/home/box/.rbenv
+HIVE_MIND_PARENT_CODEX_HOME=/home/box/.codex
+GOPATH=/home/box/.go/path
+OPAM_LAST_ENV=/home/box/.opam/.last-env/env-c0387f92ccf63cfe0b44dd86fdc92b5c-0
+_=/home/box/.bun/bin/bun
+TZ=UTC
+(pass) Virtual Commands System > Built-in Commands > should execute virtual env command [6.65ms]
+(pass) Virtual Commands System > Built-in Commands > should execute virtual test command [8.34ms]
+virtual ls output
+LICENSE
+README.md
+claude-profile-list.sh
+claude-profile-restore.sh
+claude-profile-save.sh
+claude-profiles.mjs
+conformance
+dev
+docs
+eslint.config.js
+experiments
+extensions
+fixtures
+gitpod-backup-auth.sh
+gitpod-restore-auth.sh
+js
+lychee.toml
+rust
+scripts
+(pass) Virtual Commands System > Virtual vs System Commands > should prioritize virtual commands over system commands [22.20ms]
+Sun Dec 13 22:13:06 UTC 2026
+(pass) Virtual Commands System > Virtual vs System Commands > should fall back to system commands when virtual not found [12.02ms]
+1
+2
+3
+(pass) Virtual Commands System > Streaming Virtual Commands > should support async generator virtual commands [37.52ms]
+chunk1
+chunk2
+(pass) Virtual Commands System > Streaming Virtual Commands > should handle events with streaming virtual commands [4.80ms]
+Virtual command failed(pass) Virtual Commands System > Error Handling > should handle virtual command errors [4.85ms]
+FailedFailedFailed(pass) Virtual Commands System > Error Handling > should respect errexit setting with virtual commands [9.69ms]
+Args: [one, two three, four]
+(pass) Virtual Commands System > Command Arguments and Stdin > should pass arguments correctly to virtual commands [6.98ms]
+Received: test input
+
+(pass) Virtual Commands System > Command Arguments and Stdin > should pass stdin to virtual commands [7.43ms]
+output(pass) Virtual Commands System > Shell Settings Integration > should respect verbose setting for virtual commands [4.83ms]
+output(pass) Virtual Commands System > Shell Settings Integration > should respect xtrace setting for virtual commands [3.63ms]
+
+ 30 pass
+ 0 fail
+ 70 expect() calls
+Ran 30 tests across 2 files. [1.66s]

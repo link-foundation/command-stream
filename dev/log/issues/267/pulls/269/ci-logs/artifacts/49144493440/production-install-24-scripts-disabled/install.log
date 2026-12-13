@@ -1,0 +1,46 @@
+Unable to find image 'node:24-bookworm-slim' locally
+24-bookworm-slim: Pulling from library/node
+b1dd3d113aab: Pulling fs layer
+27e98448a700: Pulling fs layer
+230619265295: Pulling fs layer
+b54500babeb9: Pulling fs layer
+c08859d11dfd: Pulling fs layer
+b54500babeb9: Waiting
+c08859d11dfd: Waiting
+27e98448a700: Verifying Checksum
+27e98448a700: Download complete
+b1dd3d113aab: Verifying Checksum
+b1dd3d113aab: Download complete
+230619265295: Verifying Checksum
+230619265295: Download complete
+b54500babeb9: Verifying Checksum
+b54500babeb9: Download complete
+c08859d11dfd: Verifying Checksum
+c08859d11dfd: Download complete
+b1dd3d113aab: Pull complete
+27e98448a700: Pull complete
+230619265295: Pull complete
+b54500babeb9: Pull complete
+c08859d11dfd: Pull complete
+Digest: sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+Status: Downloaded newer image for node:24-bookworm-slim
+
+added 35 packages in 2s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+found 0 vulnerabilities
+
+added 1 package in 304ms
+PASS: Node v24.24.0, local production install, scripts-disabled, no build toolchain
+
+added 35 packages in 3s
+
+added 1 package in 171ms
+PASS: Node v24.24.0, global production install, scripts-disabled, no build toolchain
+
+added 4 packages in 3s
+PASS: local isolated ESM/CommonJS production declarations
+PASS: global isolated ESM/CommonJS production declarations

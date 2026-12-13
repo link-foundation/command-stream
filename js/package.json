@@ -171,7 +171,7 @@
     "docs:check": "cd .. && node scripts/generate-docs.mjs --check",
     "check": "bun run lint && bun run format:check && bun run check:duplication && bun run check:types",
     "build:terminal-font": "node scripts/build-terminal-font.mjs",
-    "prepare": "cd .. && js/node_modules/.bin/husky || true",
+    "setup:hooks": "cd .. && js/node_modules/.bin/husky",
     "changeset": "changeset",
     "changeset:version": "bun scripts/changeset-version.mjs",
     "changeset:publish": "changeset publish",
@@ -235,6 +235,10 @@
   },
   "optionalDependencies": {
     "node-pty": "^1.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "node-pty@1.1.0": true
   },
   "peerDependencies": {
     "@resvg/resvg-js": "^2.6.2",

@@ -1,0 +1,137 @@
+path	git-blob	matching-command-stream-paths (exact path; otherwise same basename)
+.github/actions/download-artifact/action.yml	ad04042cdbaef5963011fe8b9160617a99002f36	—
+.github/actions/setup-buildx-resilient/action.yml	c5f6560a608109d7045270449a0164526368cebf	—
+.github/actions/setup-python/action.yml	103789129090f22324aae84fb25735892824d786	—
+.github/codeql/codeql-config.yml	555e8508fecbc2e7e52ddcd8790df7eff5a3563c	.github/codeql/codeql-config.yml (different blob)
+.github/dependabot.yml	3b5e3cdbdf441d776a65e2207f72b209965b97f3	—
+.github/dependency-policy/check.mjs	dd072bbb4f8ae4306827fac8d9e422d2707015af	—
+.github/dependency-policy/check.test.mjs	a584f9ebb95ab771b1a8170ecf1ef37aacaa4090	—
+.github/dependency-policy/package-lock.json	b807cf293ef918cae31203f62bf11e8c87368bce	js/package-lock.json (different blob)
+.github/dependency-policy/package.json	606a75dfeb299568d9cd4aa60da3c09af664df7c	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+.github/scripts/check-secrets.mjs	b192edf0cdaf291b99258d17f2d9175ce68a7dbe	—
+.github/scripts/check-secrets.test.mjs	c2a0e911d352d6180f8fe78f6bec0a32c65d0244	—
+.github/secretlint/debug-adapter/index.mjs	c2fe6aba9630085aa9fe5b60d5337f0a1a12b109	js/examples/packages/deploy/index.mjs (different blob)
+.github/secretlint/debug-adapter/package.json	266df4fcf665c0360fb04f0583d1970d815b1b12	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+.github/secretlint/engine.mjs	11ff02412364a6e2737aa181b7c53a05f439bac5	—
+.github/secretlint/package-lock.json	36c781d327482c1eb65b9d8c558e5ceda897dbae	js/package-lock.json (different blob)
+.github/secretlint/package.json	c63b0ddc964ee1c4eba2c5bad125dbe40ab03d67	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+.github/workflows/dependency-audit.yml	59c1b0931fae04adc96456c3cbe5d03183990469	—
+.github/workflows/desktop-release.yml	b813bb64aeb88673e87c0a995285348e94f1aa2e	—
+.github/workflows/javascript-first-example.yml	57fccbd409a837baf5d79f61fbbde030f1d43077	—
+.github/workflows/javascript-first-gate.yml	abce7031d4556ef5de2a6120e0e98e57ec742d31	—
+.github/workflows/links.yml	a633ff7ff7ddf33a35547f21fda4eb6bf51c4c9e	.github/workflows/links.yml (different blob)
+.github/workflows/release.yml	d896b1ca1f2829d09f92f1a8ef70e610b5e5740e	—
+.github/workflows/rerun-infrastructure-failures.yml	f9c2f9fed6166826575e2403120570bc555a04fa	—
+.github/workflows/security.yml	e1f9bdf62fa29a9147307c80f9ff7fd661bf161a	.github/workflows/security.yml (different blob)
+.github/workflows/workflows.yml	b147ce0da4b39557c7ecf5d6aa4432346b014891	.github/workflows/workflows.yml (different blob)
+.github/zizmor.yml	017190e235f0f2a107660de56f9664caa60ce011	.github/zizmor.yml (different blob)
+.lycheeignore	c465921e629701ad5e6b3b3dac7d3b4811ad92a9	.lycheeignore (different blob)
+.pre-commit-config.yaml	0fce6d7f68881305045ad0c7db5a54ea6de1ea70	—
+.python-version	861845e450f570a6e923d43052feb4773ecabb88	—
+.secretlintrc.json	7a1a5df3c28e6739fd639bc2a2eac39f62f9a122	.secretlintrc.json (same blob)
+Cargo.lock	18c230078a7f660a9a98ff73b5b6e81200e018d0	rust/Cargo.lock (different blob);rust/benchmarks/Cargo.lock (different blob)
+Cargo.toml	ae9fd6cd4995eaa9e594bc11dfe1b6cf0b76b050	rust/Cargo.toml (different blob);rust/benchmarks/Cargo.toml (different blob)
+changelog.d/README.md	b3437e321d87768eb8a7ab42943d5d1ca4968f74	conformance/bun-shell/README.md (different blob);conformance/text-commands/README.md (different blob);js/.changeset/README.md (different blob);rust/changelog.d/README.md (different blob)
+docs/ci-cd/troubleshooting.md	6c03d1d2ea7ef8e5fa6666fb7fc735e73e2f0c22	—
+examples/javascript-first/Cargo.lock	2ca05d5ec0dfeaa4e5a9dcc9e2988668696ad1a4	rust/Cargo.lock (different blob);rust/benchmarks/Cargo.lock (different blob)
+examples/javascript-first/Cargo.toml	ccbcb2ff9d6d9dbd6df337ac7993465720f4bef1	rust/Cargo.toml (different blob);rust/benchmarks/Cargo.toml (different blob)
+examples/javascript-first/Dockerfile	ca5f77780d113ff4c8ea7e2a01a9aeb59e0bc8b9	—
+examples/javascript-first/package.json	6cccea3ff05e77d570a4e9c811441ab2f601939e	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+lychee.toml	67b1827d244cfbe16cd88235ccacdc6289bd5024	lychee.toml (different blob)
+requirements-dev.in	9d93df0fad1e0fe36ba37c0d640a38c65e34b66f	—
+requirements-dev.txt	bf1daeadaff702e07d46f3554e3ee741668e0b45	—
+rust-toolchain.toml	140a9199e85f8f4e767c49b585ea1ad27ad9f2e8	—
+scripts/bump-version.rs	852d57f14ff3068b4b0ada107407c62b23574c82	rust/scripts/bump-version.rs (different blob)
+scripts/changelog-files.rs	a67e58c1fccd8a206218a97eabcfef653d95e04a	—
+scripts/check-cargo-lock.rs	6bf4ba706135d13b6e9e650c72601f5f8d9dd744	—
+scripts/check-cargo-warnings.sh	562dec7530a2d34734a604d5eae12c1f540183d4	—
+scripts/check-changelog-fragment.rs	9835b1ff6024d9df4248cefd947131239e234012	rust/scripts/check-changelog-fragment.rs (different blob)
+scripts/check-codeql-results.mjs	dcefc21a8c641c66778cf1d5e8d389c9f248f2c5	—
+scripts/check-codeql-results.test.mjs	99e47b012253becfb55cc283299332801a32783c	—
+scripts/check-crate-size.rs	fe925fad728c9f67bb3f0b390850a700f7454472	rust/scripts/check-crate-size.rs (different blob)
+scripts/check-dependency-graph.sh	ee1fce9e3c2107d1dac3592fa467c0187d15ad70	—
+scripts/check-file-size.rs	132124dbd1c3dcbc0ce9e763c5c9f9cb44829268	rust/scripts/check-file-size.rs (different blob)
+scripts/check-pipeline-status.sh	693bdedd9a630d1d0eb459b59918b64aafcd2587	—
+scripts/check-release-needed.rs	431ef1334036cb224fa8b051ee9a1b159143aacc	rust/scripts/check-release-needed.rs (different blob)
+scripts/check-required-docs.sh	1cf417202b4cdecea6b84c1bcf5e9b3cfeed3565	—
+scripts/check-version-modification.rs	78cabb41f1aaa6b5b0af95f3686f2d93bdef9dc3	rust/scripts/check-version-modification.rs (different blob)
+scripts/check-web-archive.mjs	988e90a67695c229d30fdb1edf9a3f21c0118114	—
+scripts/check-web-archive.test.mjs	a3acad4f4e51a0fccdb6851fa392bef37ebf977f	—
+scripts/check-workflow-tools.rs	8a0487eff75e83c578fd34c82a04d0001d301fa9	—
+scripts/collect-changelog.rs	e9d18575d354e9f9c2978abb7c0999339ba6c624	rust/scripts/collect-changelog.rs (different blob)
+scripts/crates-publish-preflight.mjs	e074ee62bd5951c1261d0bc05018b9579e17f8b1	—
+scripts/crates-publish-preflight.test.mjs	157eee0d2cb470ab774fd7fa044be525648a75dd	—
+scripts/create-changelog-fragment.rs	822c11845ad445673369e8965905d1da896eb924	rust/scripts/create-changelog-fragment.rs (different blob)
+scripts/create-github-release.rs	b8b1da66f9b71a39058b4d9678a2c6e5142b816a	rust/scripts/create-github-release.rs (different blob)
+scripts/desktop-release-resolve.sh	35b98045c401e7fc1ee5be9109a96936adfe526d	—
+scripts/detect-code-changes.rs	c24df09699b19996b69516bcb30891a108a45c94	rust/scripts/detect-code-changes.rs (different blob)
+scripts/detect-javascript.mjs	466618c555a96640743313096906424ae4f5f7e5	—
+scripts/detect-javascript.test.mjs	dbf347c88b80349202bfe20507faf7a790bfbaf0	—
+scripts/extract-artifacts.py	24907337178315b1c18ad7651e88d6a40accf371	—
+scripts/fixtures/lychee-report.md	0d6e41d66f455e5bc7a050de8d3bd8e9d1bb9ba7	—
+scripts/get-bump-type.rs	774b2f008983e7767b5375768f0c0804a0dc50b3	rust/scripts/get-bump-type.rs (different blob)
+scripts/get-version.rs	fefce881c4321de1606206619e5d8a6ba5f6b370	rust/scripts/get-version.rs (different blob)
+scripts/git-config.rs	8936793f10940d56a6d78d5bcd70248787b100d5	rust/scripts/git-config.rs (same blob)
+scripts/github-output.rs	43667b054935c6063aee874a1edc02db1401da2c	—
+scripts/github_cli_retry.py	fff9f7652b6dcd92bd5f7f281dcef61d81bebc31	—
+scripts/install-rust-script.sh	4d028900148f25165df1ab301e03a4dc748e21db	—
+scripts/issue-237.test.mjs	ebb68ebd435269f9076c83cee3daeb7e4f34675d	—
+scripts/javascript-first-auto.test.mjs	ad8955a2fdb0a3c4a61d9c27210e2868b17a0b2a	—
+scripts/javascript-first-provenance.test.mjs	90a2e6e22442617da8aa1ed0648c9ee454526133	—
+scripts/javascript-first.test.mjs	3bb5b6176589979205503a08992c50becbae48d3	—
+scripts/package-desktop.sh	60ad2f7191b96f97cc68f87591ed2201e5d02959	—
+scripts/preflight-credentials.sh	2da52c8caa5f961cc1b3965d0d83af8710ef13bf	—
+scripts/prepare-audit-source.sh	fca78bd32914b328c61ea6978d9b2435e916040e	—
+scripts/publish-crate.rs	81dec95401c1794529205714448d70385126dacb	rust/scripts/publish-crate.rs (different blob)
+scripts/read-job-cancel-in-progress.sh	1d73060bb1d98d5e34ab8342d55a88a9c5245c73	—
+scripts/recheck-broken-links.mjs	d53864aa5ab1a28dcf602717547931a7c9dd1a1d	—
+scripts/recheck-broken-links.test.mjs	c3ab3b168808b5d06a3e0ae6f30ab79ffe3a0b04	—
+scripts/registry.rs	7359d7eb415ba7b628ebe101fa34a74cbfad9d6b	—
+scripts/release-content.rs	bfce983653d2829064382c4a5de020f84364fa90	—
+scripts/release-index.rs	e7efe31f4910a60d24d58e7d713e0ef8d0eb2f31	—
+scripts/release-naming.rs	675bd8fe3c7417d39d91077235183275da9b36b2	—
+scripts/run-javascript-first-auto.mjs	85e9ee9bda7be675fdae61d145a01abade9e7a54	—
+scripts/run-javascript-first.sh	d5ed4b52ad2e0e2d037150ee3f6aa1c6ab5581c0	—
+scripts/run-with-budget-warning.sh	b8d4f0d4be254f0bf3116b4fcb70cbcbfd5a27a2	—
+scripts/rust-paths.rs	ff5f1991a5a82e809d71538f3c61583be536757b	rust/scripts/rust-paths.rs (different blob)
+scripts/security_inputs.py	b2ee06bf07aff0bb59006dbefeea896aa3481c28	—
+scripts/simulate-fresh-merge.sh	4c6db7bad291f3da3b56fe4d1b4e0b3f84f70832	.github/scripts/simulate-fresh-merge.sh (different blob)
+scripts/smoke-test-published-crate.rs	1a6465d536fb17241ea48171a1509b2d0803d9be	—
+scripts/test-scripts.sh	93c6d9f7b88929a3aa963c568ac7ba030984c86c	—
+scripts/unacquired-jobs.py	92cbad4d23be25b56043b58e453489fae500cef3	—
+scripts/verify-javascript-provenance.mjs	4d059574375a9d9e9d9365f1c3befbbc2d3891f6	—
+scripts/version-and-commit.rs	31193721076c9f54cacc7b7a17d45f84dee8f60a	rust/scripts/version-and-commit.rs (different blob)
+scripts/version-and-commit/crates-io.rs	575d1496e713567ed94547a26183dd99635f03d5	—
+scripts/version-and-commit/source-guard.rs	d0aff10f008df0c9e26fc635e282c1badfb17553	—
+scripts/version-and-commit/tests.rs	491260d8812cf06abd9ba57b16a09ba47b0e08bd	rust/scripts/version-and-commit/tests.rs (different blob)
+scripts/wait-for-crate.rs	e9b43cd211a39a1d6a2beb1668e89dde24b81bfa	rust/scripts/wait-for-crate.rs (different blob)
+scripts/workflow_receipts.py	cb316b437f5e25a210704f2899134b751b812307	—
+tests/unit/ci-cd/changelog_parsing.rs	c8da82004da9b922e1a08650c810b8e62d75dcec	—
+tests/unit/ci-cd/desktop_release_resolve.rs	7005d9524890b53695a549734a4307c4ca769712	—
+tests/unit/ci-cd/issue_119.rs	e338219fef9f0aeac86db07a0ed7d392aff9ced2	—
+tests/unit/ci-cd/issue_127.rs	88e86d6f486ffe1f1e9b951aac09c07c60518fd7	—
+tests/unit/ci-cd/issue_135.rs	ae0ea8f19a6c5a145996a05d2c486022fc1955d8	—
+tests/unit/ci-cd/issue_141.rs	906262458cacb5cadcb7aef8251736204e3a1124	—
+tests/unit/ci-cd/issue_143.rs	c6f41a4d54a2920c48b892c45b66053538f44c1e	—
+tests/unit/ci-cd/issue_147.rs	338d8889f4d9bff120c778080f4ca5be98b224a3	—
+tests/unit/ci-cd/issue_149.rs	8617235127becaa2d81a5dd6895242affa742871	—
+tests/unit/ci-cd/issue_150.rs	02013e4e218bc76b8ed8617671903bcc359ec292	—
+tests/unit/ci-cd/issue_156.rs	60a8873df3837b513a441b71a722a3e7ca34f476	—
+tests/unit/ci-cd/issue_157.rs	d180c62d98232f7869bb2d9c10c77e3b565a56a3	—
+tests/unit/ci-cd/issue_160.rs	06f811982260023f9936616b53aae056f6d8f465	—
+tests/unit/ci-cd/issue_161.rs	1d401fc589196051fdc2ac56214f1439d688e23a	—
+tests/unit/ci-cd/issue_163.rs	394594a73baa18eb2f8cdc7d335a7ec55fdca631	—
+tests/unit/ci-cd/issue_168.rs	ceae2a33ee2fc45a79fc185924103b12b2fdbb9a	—
+tests/unit/ci-cd/issue_171.rs	8a2808db019b40d6646e723a5fa067a9ff8bd720	—
+tests/unit/ci-cd/issue_172.rs	ce4c4713082964ca3dec1770dfe523ed1d453bcc	—
+tests/unit/ci-cd/issue_188.rs	4e5b893a4949fc956db44969912f7a928533ab23	—
+tests/unit/ci-cd/issue_193.rs	1e8f190f31a976d4670f4d04f00fb4327e88e16b	—
+tests/unit/ci-cd/mod.rs	7d6fe4761bcdc4316e0140e34e14b8391b375376	—
+tests/unit/ci-cd/release_naming_tests.rs	6529da06f24a0196d8d67f5a205a4ff7de5d0139	—
+tests/unit/ci-cd/version_and_commit_behind_check.rs	f15a0b301b8351c8ddefb7fef5f3ad8499049f1f	—
+tests/unit/ci-cd/version_and_commit_tag_order.rs	d627c44bfbdbb317de39a9f60653ad138f200856	—
+tests/unit/ci-cd/workflow_desktop_release.rs	b1262a27b05b5bc6b89bd0b77357ddbd49551a20	—
+tests/unit/ci-cd/workflow_release.rs	dc40777ba1bb3a370bae83938379af9224bac823	—
+tests/unit/ci-cd/workflow_release_gates.rs	dd373bf61901c76ae4a1221e9103c7d6de6825f8	—
+tests/unit/ci-cd/workflow_security.rs	14c0afb6fccb1025a17c89d443134383ce50cd80	—
+tests/unit/ci-cd/workspace_manifest_resolution.rs	20728d7ea1d5ffe1c36ad7f340840eb243f51c0c	—

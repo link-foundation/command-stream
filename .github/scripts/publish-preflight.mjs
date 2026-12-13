@@ -52,24 +52,16 @@ export async function checkCratePublisher({
   env = process.env,
   fetchFn = fetch,
 }) {
-  // Trusted publishing is the primary path (issue #226): the job must be able
-  // to request a GitHub OIDC token even while the token secrets remain as a
-  // fallback for releases made before the trusted publisher is registered.
-  if (
-    !env.ACTIONS_ID_TOKEN_REQUEST_URL ||
-    !env.ACTIONS_ID_TOKEN_REQUEST_TOKEN
-  ) {
+  const legacy = env.CRATES_IO_TRUSTED_PUBLISHING?.toLowerCase() === 'false';
+  const token = legacy ? env.LEGACY_CARGO_TOKEN : env.CARGO_REGISTRY_TOKEN;
+  if (!token) {
     throw new Error(
-      'crates.io trusted publishing requires GitHub id-token: write'
+      legacy
+        ? 'Set the CARGO_REGISTRY_TOKEN or CARGO_TOKEN secret for legacy crates.io publishing'
+        : 'No crates.io trusted publishing token. Register this repository and rust.yml in the crate settings (see .github/DEPLOYMENT.md)'
     );
   }
-  const token = env.CARGO_REGISTRY_TOKEN || env.CARGO_TOKEN;
-  if (!token) {
-    throw new Error('Missing crates.io publish credential');
-  }
-  // CRATES_IO_AUTH_OUTCOME is the outcome of rust-lang/crates-io-auth-action.
-  const source =
-    env.CRATES_IO_AUTH_OUTCOME === 'success' ? 'trusted-publishing' : 'token';
+  const source = legacy ? 'legacy token' : 'trusted publishing';
   const headers = {
     Authorization: token,
     'User-Agent': 'command-stream CI credential preflight',
@@ -115,7 +107,14 @@ if (
   try {
     if (process.argv[2] === 'npm') {
       const { name } = JSON.parse(readFileSync('js/package.json', 'utf8'));
-      await checkNpmPublisher({ packageName: name });
+      try {
+        await checkNpmPublisher({ packageName: name });
+      } catch (error) {
+        throw new Error(
+          `${error.message}. Check that the npm trusted publisher matches link-foundation/command-stream and js.yml (see .github/DEPLOYMENT.md)`,
+          { cause: error }
+        );
+      }
     } else if (process.argv[2] === 'crates') {
       const manifest = readFileSync('rust/Cargo.toml', 'utf8');
       const name = manifest.match(/^name\s*=\s*"([^"]+)"/m)?.[1];
@@ -123,14 +122,7 @@ if (
         throw new Error('Missing crate name');
       }
       const { source } = await checkCratePublisher({ packageName: name });
-      if (source === 'token') {
-        console.log(
-          '::warning::crates.io trusted publishing token exchange failed; ' +
-            'the long-lived token fallback was checked instead. Register the ' +
-            'trusted publisher with `package-registry-manager setup ' +
-            '--repository . --registry crates-io --migrate --execute`.'
-        );
-      }
+      console.log(`crates.io ${source} credential verified`);
     } else {
       throw new Error(
         'Usage: node .github/scripts/publish-preflight.mjs npm|crates'

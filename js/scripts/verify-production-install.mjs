@@ -16,6 +16,9 @@ const { ProcessRunner } = await import('command-stream/process-runner');
 assert.equal(commonjs.ProcessRunner, ProcessRunner);
 
 const manifest = require('command-stream/package.json');
+for (const lifecycle of ['preinstall', 'install', 'postinstall', 'prepare']) {
+  assert.equal(manifest.scripts?.[lifecycle], undefined, lifecycle);
+}
 for (const section of [
   'dependencies',
   'optionalDependencies',
@@ -86,6 +89,11 @@ for (const name of terminalPeers) {
   assert.equal(manifest.peerDependenciesMeta?.[name]?.optional, true);
 }
 const packageRequire = createRequire(require.resolve('command-stream'));
+if (process.argv[3] === 'omit-optional') {
+  assert.throws(() => packageRequire.resolve('node-pty/package.json'), {
+    code: 'MODULE_NOT_FOUND',
+  });
+}
 for (const name of terminalPeers) {
   assert.throws(() => packageRequire.resolve(name), {
     code: 'MODULE_NOT_FOUND',

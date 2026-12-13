@@ -1,0 +1,36 @@
+✖ stdin backpressure removes both listeners after each drain (21.886781ms)
+✔ subprocess observes exit and close emitted before the spawn await resumes (1.994545ms)
+✔ subprocess captures output emitted before the spawn await resumes (5.588452ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 453.186293
+
+✖ failing tests:
+
+test at js/tests/bun-shell-subprocess-race.test.mjs:6:1
+✖ stdin backpressure removes both listeners after each drain (21.886781ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   1,
+  +   2
+  -   0,
+  -   0
+    ]
+
+      at TestContext.<anonymous> (file:///tmp/gh-issue-solver-1797199181091/js/tests/bun-shell-subprocess-race.test.mjs:44:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 2 ],
+    expected: [ 0, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

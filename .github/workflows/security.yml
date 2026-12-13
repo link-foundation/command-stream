@@ -12,6 +12,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   # Advisories are published against code that has not changed, so a
   # change-triggered audit alone goes stale between releases.
   schedule:
@@ -31,8 +32,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-codeql-${{ matrix.language }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-codeql-${{ matrix.language }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     permissions:
       # Reading the workflow run is what lets CodeQL attribute results to it.
       actions: read
@@ -64,6 +65,9 @@ jobs:
           # is no autobuild step: asking CodeQL to build the crate would spend
           # several minutes reproducing what the rust workflow already does.
           build-mode: none
+          # Each SHA has an immutable TRAP cache key. Repeated analyses of the
+          # same tree on ready, schedule or rerun would contend for that key.
+          trap-caching: ${{ github.run_attempt == 1 && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'ready_for_review')) }}
 
       - name: Analyze
         uses: github/codeql-action/analyze@v4.38.2
@@ -75,8 +79,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-dependency-review
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-dependency-review
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     permissions:
       contents: read
       # Only used to post the summary comment below, never to push.
@@ -96,9 +100,6 @@ jobs:
         uses: actions/dependency-review-action@v5.0.0
         with:
           fail-on-severity: high
-          # No upstream patch; runtime depth guard and regression coverage are
-          # documented in .github/audit-ignore.txt. Other advisories still fail.
-          allow-ghsas: GHSA-vfj7-8cjw-p6xm
           comment-summary-in-pr: on-failure
 
   npm-audit:
@@ -106,8 +107,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-npm-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-npm-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -142,8 +143,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-bun-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-bun-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -183,8 +184,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-cargo-audit
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-cargo-audit
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -202,7 +203,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: bash .github/scripts/simulate-fresh-merge.sh
 
-      - uses: taiki-e/install-action@f7e5d7c961414b23f5b25b2da9294395d08513ad # v2.87.26
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
           tool: cargo-audit@0.23.0
 
@@ -217,8 +218,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-secret-scan
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-secret-scan
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -245,11 +246,7 @@ jobs:
       # experiments/secretlint-scope.sh for the probe that shows the glob does
       # reach dot-directories such as .github/. Files that are generated rather
       # than authored here are listed in .secretlintignore; the rule set is in
-      # .secretlintrc.json. The versions are pinned so a new rule release cannot
-      # turn an unrelated pull request red -- bump them deliberately.
+      # .secretlintrc.json. Secretlint v14 bundles that preset. Pin the CLI so
+      # a new rule release cannot turn an unrelated pull request red.
       - name: Run secretlint over the working tree
-        run: |
-          npx --yes \
-            -p secretlint@14.1.0 \
-            -p @secretlint/secretlint-rule-preset-recommend@13.1.0 \
-            secretlint "**/*"
+        run: npx --yes -p secretlint@14.1.0 secretlint "**/*"

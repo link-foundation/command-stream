@@ -51,6 +51,20 @@ describe('repository language layout', () => {
     expect(existsFromRepo('js/scripts/publish-to-npm.mjs')).toBe(true);
   });
 
+  test('reviews npm dependency lifecycle scripts at their locked versions', () => {
+    const manifest = JSON.parse(readFromRepo('js/package.json'));
+    const lock = JSON.parse(readFromRepo('js/package-lock.json'));
+    const scripts = Object.entries(lock.packages)
+      .filter(([path, entry]) => path && entry.hasInstallScript)
+      .map(
+        ([path, entry]) =>
+          `${path.split('node_modules/').at(-1)}@${entry.version}`
+      );
+    expect(manifest.allowScripts).toEqual(
+      Object.fromEntries(scripts.map((selector) => [selector, true]))
+    );
+  });
+
   test('lints and formats from the repository root, not from js/', () => {
     // eslint and prettier both treat the directory holding their configuration
     // as the base path of the linted project. While these files lived in js/,

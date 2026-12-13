@@ -1,0 +1,259 @@
+bun test v1.4.5 (a7733435c)
+
+js/tests/yes-command-cleanup.test.mjs:
+(pass) Yes Command Cleanup Tests > should stop yes command when breaking from async iteration [23.64ms]
+(pass) Yes Command Cleanup Tests > should stop yes command when killed explicitly [8.79ms]
+(pass) Yes Command Cleanup Tests > should stop yes command on timeout [108.20ms]
+(pass) Yes Command Cleanup Tests > should stop yes when error occurs in handler [4.20ms]
+(pass) Yes Command Cleanup Tests > should handle multiple yes commands without interference [4.62ms]
+COUNT:3
+FINISHED:true
+(pass) Yes Command Cleanup Tests > should cleanup yes command in subprocess [645.34ms]
+
+js/tests/release-git.test.mjs:
+(pass) release revision guard rejects untested inputs and allows a metadata-only release retry [738.83ms]
+[master (root-commit) eb5a793] 1.4.1 "quoted" \ literal $(echo unintended)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 package.json
+(pass) release commits preserve their message literally without shell parsing [83.04ms]
+(pass) release staging refuses unrelated tracked and untracked files [157.50ms]
+(pass) release staging is safe to repeat after consuming a fragment [188.70ms]
+From /tmp/release-retry-gOPIci/remote
+ * branch            main       -> FETCH_HEAD
+                                                                                Successfully rebased and updated refs/heads/main.
+(pass) a release retry resumes publication when main has consumed its changeset [807.66ms]
+(pass) only a lost push race is rebased and retried [1.57ms]
+(pass) push failure stops immediately: GH013: repository rule violations [rejected] (fetch first) [1.76ms]
+(pass) push failure stops immediately: authentication failed [0.07ms]
+(pass) push failure stops immediately: network unavailable [0.02ms]
+
+js/tests/workflow-hygiene.test.mjs:
+(pass) workflow files > at least the four known workflows are present [0.07ms]
+(pass) workflow files > benchmarks.yml declares a least-privilege top-level permissions block [0.09ms]
+(pass) workflow files > bun-shell.yml declares a least-privilege top-level permissions block [0.03ms]
+(pass) workflow files > dependencies.yml declares a least-privilege top-level permissions block
+(pass) workflow files > docs.yml declares a least-privilege top-level permissions block
+(pass) workflow files > js.yml declares a least-privilege top-level permissions block
+(pass) workflow files > links.yml declares a least-privilege top-level permissions block
+(pass) workflow files > parity.yml declares a least-privilege top-level permissions block
+(pass) workflow files > quality.yml declares a least-privilege top-level permissions block
+(pass) workflow files > rust.yml declares a least-privilege top-level permissions block
+(pass) workflow files > security.yml declares a least-privilege top-level permissions block
+(pass) workflow files > workflows.yml declares a least-privilege top-level permissions block
+(pass) workflow files > benchmarks.yml keeps secrets out of the workflow-level env block [0.12ms]
+(pass) workflow files > bun-shell.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > dependencies.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > docs.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > js.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > links.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > parity.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > quality.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > rust.yml keeps secrets out of the workflow-level env block [0.05ms]
+(pass) workflow files > security.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > workflows.yml keeps secrets out of the workflow-level env block
+(pass) workflow files > benchmarks.yml uses !cancelled() rather than always() [0.11ms]
+(pass) workflow files > bun-shell.yml uses !cancelled() rather than always()
+(pass) workflow files > dependencies.yml uses !cancelled() rather than always()
+(pass) workflow files > docs.yml uses !cancelled() rather than always()
+(pass) workflow files > js.yml uses !cancelled() rather than always() [0.02ms]
+(pass) workflow files > links.yml uses !cancelled() rather than always()
+(pass) workflow files > parity.yml uses !cancelled() rather than always()
+(pass) workflow files > quality.yml uses !cancelled() rather than always()
+(pass) workflow files > rust.yml uses !cancelled() rather than always() [0.02ms]
+(pass) workflow files > security.yml uses !cancelled() rather than always() [0.40ms]
+(pass) workflow files > workflows.yml uses !cancelled() rather than always() [0.05ms]
+(pass) workflow files > benchmarks.yml has no expression interpolation inside run: blocks [0.17ms]
+(pass) workflow files > bun-shell.yml has no expression interpolation inside run: blocks [0.01ms]
+(pass) workflow files > dependencies.yml has no expression interpolation inside run: blocks [0.01ms]
+(pass) workflow files > docs.yml has no expression interpolation inside run: blocks
+(pass) workflow files > js.yml has no expression interpolation inside run: blocks [0.08ms]
+(pass) workflow files > links.yml has no expression interpolation inside run: blocks
+(pass) workflow files > parity.yml has no expression interpolation inside run: blocks
+(pass) workflow files > quality.yml has no expression interpolation inside run: blocks [0.01ms]
+(pass) workflow files > rust.yml has no expression interpolation inside run: blocks [0.04ms]
+(pass) workflow files > security.yml has no expression interpolation inside run: blocks [0.02ms]
+(pass) workflow files > workflows.yml has no expression interpolation inside run: blocks
+(pass) workflow files > benchmarks.yml pins every third-party action to a full commit hash [0.31ms]
+(pass) workflow files > bun-shell.yml pins every third-party action to a full commit hash [0.02ms]
+(pass) workflow files > dependencies.yml pins every third-party action to a full commit hash [0.04ms]
+(pass) workflow files > docs.yml pins every third-party action to a full commit hash [0.01ms]
+(pass) workflow files > js.yml pins every third-party action to a full commit hash [0.30ms]
+(pass) workflow files > links.yml pins every third-party action to a full commit hash
+(pass) workflow files > parity.yml pins every third-party action to a full commit hash
+(pass) workflow files > quality.yml pins every third-party action to a full commit hash [0.01ms]
+(pass) workflow files > rust.yml pins every third-party action to a full commit hash [0.06ms]
+(pass) workflow files > security.yml pins every third-party action to a full commit hash [0.02ms]
+(pass) workflow files > workflows.yml pins every third-party action to a full commit hash
+(pass) workflow files > benchmarks.yml scopes concurrency per job instead of per workflow when it can write [0.24ms]
+(pass) workflow files > bun-shell.yml scopes concurrency per job instead of per workflow when it can write [0.01ms]
+(pass) workflow files > dependencies.yml scopes concurrency per job instead of per workflow when it can write [0.01ms]
+(pass) workflow files > docs.yml scopes concurrency per job instead of per workflow when it can write [0.03ms]
+(pass) workflow files > js.yml scopes concurrency per job instead of per workflow when it can write [0.07ms]
+(pass) workflow files > links.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > parity.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > quality.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > rust.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > security.yml scopes concurrency per job instead of per workflow when it can write [0.02ms]
+(pass) workflow files > workflows.yml scopes concurrency per job instead of per workflow when it can write
+(pass) workflow files > benchmarks.yml gives every job a concurrency group [0.29ms]
+(pass) workflow files > bun-shell.yml gives every job a concurrency group [0.01ms]
+(pass) workflow files > dependencies.yml gives every job a concurrency group
+(pass) workflow files > docs.yml gives every job a concurrency group
+(pass) workflow files > js.yml gives every job a concurrency group [0.02ms]
+(pass) workflow files > links.yml gives every job a concurrency group
+(pass) workflow files > parity.yml gives every job a concurrency group
+(pass) workflow files > quality.yml gives every job a concurrency group
+(pass) workflow files > rust.yml gives every job a concurrency group [0.01ms]
+(pass) workflow files > security.yml gives every job a concurrency group [0.04ms]
+(pass) workflow files > workflows.yml gives every job a concurrency group [0.01ms]
+(pass) workflow files > benchmarks.yml puts writer jobs in the shared non-cancellable group [0.12ms]
+(pass) workflow files > bun-shell.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > dependencies.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > docs.yml puts writer jobs in the shared non-cancellable group [0.02ms]
+(pass) workflow files > js.yml puts writer jobs in the shared non-cancellable group [0.02ms]
+(pass) workflow files > links.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > parity.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > quality.yml puts writer jobs in the shared non-cancellable group
+(pass) workflow files > rust.yml puts writer jobs in the shared non-cancellable group [0.02ms]
+(pass) workflow files > security.yml puts writer jobs in the shared non-cancellable group [0.85ms]
+(pass) workflow files > workflows.yml puts writer jobs in the shared non-cancellable group [0.04ms]
+(pass) workflow files > benchmarks.yml preserves each push and ready check and cancels superseded PR commits [0.55ms]
+(pass) workflow files > bun-shell.yml preserves each push and ready check and cancels superseded PR commits [0.03ms]
+(pass) workflow files > dependencies.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > docs.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > js.yml preserves each push and ready check and cancels superseded PR commits [0.08ms]
+(pass) workflow files > links.yml preserves each push and ready check and cancels superseded PR commits [0.01ms]
+(pass) workflow files > parity.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > quality.yml preserves each push and ready check and cancels superseded PR commits [0.03ms]
+(pass) workflow files > rust.yml preserves each push and ready check and cancels superseded PR commits [0.03ms]
+(pass) workflow files > security.yml preserves each push and ready check and cancels superseded PR commits [0.03ms]
+(pass) workflow files > workflows.yml preserves each push and ready check and cancels superseded PR commits
+(pass) workflow files > benchmarks.yml rechecks the merge result when the pull request becomes ready [0.06ms]
+(pass) workflow files > bun-shell.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > dependencies.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > js.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > parity.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > quality.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > rust.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > security.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > workflows.yml rechecks the merge result when the pull request becomes ready
+(pass) workflow files > js.yml isolates publishing credentials from pull request validation [0.08ms]
+(pass) workflow files > rust.yml isolates publishing credentials from pull request validation [0.02ms]
+(pass) workflow files > benchmarks.yml gives every matrix job a name that distinguishes its entries [3.57ms]
+(pass) workflow files > bun-shell.yml gives every matrix job a name that distinguishes its entries [0.19ms]
+(pass) workflow files > dependencies.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > docs.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > js.yml gives every matrix job a name that distinguishes its entries [0.19ms]
+(pass) workflow files > links.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > parity.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > quality.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow files > rust.yml gives every matrix job a name that distinguishes its entries [0.02ms]
+(pass) workflow files > security.yml gives every matrix job a name that distinguishes its entries [0.01ms]
+(pass) workflow files > workflows.yml gives every matrix job a name that distinguishes its entries
+(pass) workflow linting is itself wired into CI > actionlint runs from the Docker image that bundles shellcheck [0.47ms]
+(pass) workflow linting is itself wired into CI > zizmor runs with the repository policy at low confidence [0.48ms]
+(pass) workflow linting is itself wired into CI > every checkout in benchmarks.yml drops the token or says why it keeps it [0.69ms]
+(pass) workflow linting is itself wired into CI > every checkout in bun-shell.yml drops the token or says why it keeps it [0.12ms]
+(pass) workflow linting is itself wired into CI > every checkout in dependencies.yml drops the token or says why it keeps it [0.06ms]
+(pass) workflow linting is itself wired into CI > every checkout in docs.yml drops the token or says why it keeps it [0.04ms]
+(pass) workflow linting is itself wired into CI > every checkout in js.yml drops the token or says why it keeps it [1.12ms]
+(pass) workflow linting is itself wired into CI > every checkout in links.yml drops the token or says why it keeps it [0.12ms]
+(pass) workflow linting is itself wired into CI > every checkout in parity.yml drops the token or says why it keeps it [0.04ms]
+(pass) workflow linting is itself wired into CI > every checkout in quality.yml drops the token or says why it keeps it [0.05ms]
+(pass) workflow linting is itself wired into CI > every checkout in rust.yml drops the token or says why it keeps it [0.19ms]
+(pass) workflow linting is itself wired into CI > every checkout in security.yml drops the token or says why it keeps it [0.07ms]
+(pass) workflow linting is itself wired into CI > every checkout in workflows.yml drops the token or says why it keeps it [0.04ms]
+(pass) workflow linting is itself wired into CI > only the release jobs suppress artipacked [2.17ms]
+(pass) workflow linting is itself wired into CI > the zizmor policy requires hash pins by default [2.04ms]
+(pass) workflow linting is itself wired into CI > the lint workflow triggers on changes to .github [0.33ms]
+(pass) workflow linting is itself wired into CI > every workflow file is covered by these checks [0.47ms]
+(pass) benchmark baselines stay reproducible across package releases > the Rust baseline refreshes only its local package before running locked [0.12ms]
+(pass) every shipped ecosystem is audited > both JavaScript lockfiles are audited, not just one [1.36ms]
+(pass) every shipped ecosystem is audited > the Rust lockfile is audited [0.06ms]
+(pass) every shipped ecosystem is audited > dependency review uses only the documented unpatched advisory exceptions [1.24ms]
+(pass) every shipped ecosystem is audited > CodeQL covers both languages and the workflows [0.06ms]
+(pass) every shipped ecosystem is audited > CodeQL skips archived evidence but never shipped files [8.22ms]
+(pass) every shipped ecosystem is audited > the working tree is scanned for committed credentials [1.36ms]
+(pass) every shipped ecosystem is audited > the security workflow is not narrowed by a paths filter [0.04ms]
+(pass) every shipped ecosystem is audited > the audits also run on a schedule [0.02ms]
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-changelog-fragment.rs [0.03ms]
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-version-modification.rs
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-file-size.rs
+(pass) the shipped quality gates are actually invoked > rust.yml runs check-crate-size.rs
+(pass) the shipped quality gates are actually invoked > Rust provisions npm before running the cross-platform integration tests [0.72ms]
+(pass) the shipped quality gates are actually invoked > every rust/scripts entry is invoked or a documented exception [2.91ms]
+(pass) the shipped quality gates are actually invoked > each Rust test job runs the doc tests once [0.07ms]
+(pass) the shipped quality gates are actually invoked > both languages enforce a maximum file length [1.84ms]
+(pass) checks validate the merge result, not a stale preview > the exemption list has no stale entries [0.39ms]
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml/javascript merges the base branch before it checks anything [0.17ms]
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml/rust merges the base branch before it checks anything [0.03ms]
+(pass) checks validate the merge result, not a stale preview > bun-shell.yml/conformance merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > dependencies.yml/freshness merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/changeset-check merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/publish-preflight merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/lint merges the base branch before it checks anything [0.03ms]
+(pass) checks validate the merge result, not a stale preview > js.yml/test merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/production-install merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/deno-cdn merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > js.yml/process-tree merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > parity.yml/parity merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/format merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/docs merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > quality.yml/hygiene merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/changelog merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/publish-preflight merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/lint merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/test merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/scripts merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > rust.yml/build merges the base branch before it checks anything [0.02ms]
+(pass) checks validate the merge result, not a stale preview > security.yml/codeql merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/dependency-review merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/npm-audit merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/bun-audit merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/cargo-audit merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > security.yml/secret-scan merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > workflows.yml/actionlint merges the base branch before it checks anything
+(pass) checks validate the merge result, not a stale preview > workflows.yml/zizmor merges the base branch before it checks anything [0.01ms]
+(pass) checks validate the merge result, not a stale preview > benchmarks.yml only simulates a merge where it can work [0.18ms]
+(pass) checks validate the merge result, not a stale preview > bun-shell.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > dependencies.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > docs.yml only simulates a merge where it can work
+(pass) checks validate the merge result, not a stale preview > js.yml only simulates a merge where it can work [6.73ms]
+(pass) checks validate the merge result, not a stale preview > links.yml only simulates a merge where it can work [0.02ms]
+(pass) checks validate the merge result, not a stale preview > parity.yml only simulates a merge where it can work [0.03ms]
+(pass) checks validate the merge result, not a stale preview > quality.yml only simulates a merge where it can work [0.01ms]
+(pass) checks validate the merge result, not a stale preview > rust.yml only simulates a merge where it can work [0.08ms]
+(pass) checks validate the merge result, not a stale preview > security.yml only simulates a merge where it can work [0.02ms]
+(pass) checks validate the merge result, not a stale preview > workflows.yml only simulates a merge where it can work
+(pass) repository-wide checks are not hidden behind a paths filter > the quality workflow exists and runs on every pull request [0.15ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the format job runs bun run format:check [0.12ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the docs job runs bun test js/tests/docs-validation.test.mjs [0.01ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the hygiene job runs bun test js/tests/workflow-hygiene.test.mjs
+(pass) repository-wide checks are not hidden behind a paths filter > benchmarks.yml filters push and pull_request identically [0.06ms]
+(pass) repository-wide checks are not hidden behind a paths filter > bun-shell.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > dependencies.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > docs.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > js.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > links.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > parity.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > quality.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > rust.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > security.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > workflows.yml filters push and pull_request identically
+(pass) repository-wide checks are not hidden behind a paths filter > every file eslint lints outside js/ triggers the lint job [9.73ms]
+(pass) repository-wide checks are not hidden behind a paths filter > the formatter is not confined to one language directory [0.36ms]
+(pass) external links are checked without gating pull requests > the link workflow exists and runs lychee [0.13ms]
+(pass) external links are checked without gating pull requests > it runs on a schedule and on demand, never on a pull request [0.05ms]
+(pass) external links are checked without gating pull requests > a broken link fails the scheduled run [0.23ms]
+(pass) external links are checked without gating pull requests > github.com is throttled by the configuration lychee loads [2.33ms]
+(pass) external links are checked without gating pull requests > archived copies of other repositories are excluded [0.22ms]
+(pass) external links are checked without gating pull requests > every .lycheeignore entry is a valid regex with a stated reason [0.92ms]
+                                                                                Successfully rebased and updated refs/heads/master.
+(pass) the release versioning step is exercised before a merge > release preparation can synchronize after a concurrent Rust release [225.94ms]
+(pass) the release versioning step is exercised before a merge > the lint job dry-runs the versioning script after the fresh merge [0.38ms]
+(pass) the release versioning step is exercised before a merge > the release job versions through the same script [0.34ms]
+
+ 238 pass
+ 0 fail
+ 553 expect() calls
+Ran 238 tests across 3 files. [3.33s]

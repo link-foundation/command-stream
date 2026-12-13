@@ -608,9 +608,10 @@ fn main() {
             });
         if !local.is_empty() && !remote.is_empty() && local != remote {
             println!("Local branch is behind remote, rebasing...");
-            if let Err(e) = exec("git", &["rebase", &format!("origin/{}", current_branch)]) {
+            if let Err(e) =
+                release_git::rebase_release(Path::new("."), &format!("origin/{}", current_branch))
+            {
                 eprintln!("Error rebasing onto origin/{}: {}", current_branch, e);
-                let _ = exec("git", &["rebase", "--abort"]);
                 exit(1);
             }
         }

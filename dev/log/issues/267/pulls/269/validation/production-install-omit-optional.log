@@ -1,0 +1,10 @@
+command-stream-3.4.0.tgz
+
+added 30 packages in 8s
+found 0 vulnerabilities
+
+added 1 package in 1s
+PASS: Node v26.14.0, local production install, omit-optional, no build toolchain
+
+added 4 packages in 3s
+PASS: local isolated ESM/CommonJS production declarations

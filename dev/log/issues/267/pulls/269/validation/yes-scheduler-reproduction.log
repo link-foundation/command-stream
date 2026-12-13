@@ -1,0 +1,9 @@
+{
+  oldElapsedMs: 267.52051299999994,
+  timerFiredMs: 262.6366640000001,
+}
+{
+  chunks: 1,
+  signal: "SIGTERM",
+  finished: true,
+}
