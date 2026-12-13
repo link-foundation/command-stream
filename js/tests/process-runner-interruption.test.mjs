@@ -113,7 +113,7 @@ test(
     const script = `
       import assert from 'node:assert/strict';
       import { execFileSync } from 'node:child_process';
-      import { exec, ProcessRunner } from ${entry};
+      import { command, exec, ProcessRunner } from ${entry};
       const group = (pid) =>
         Number(execFileSync('ps', ['-o', 'pgid=', '-p', String(pid)]));
       const caller = group(process.pid);
@@ -133,6 +133,13 @@ test(
         { processGroup: 'inherit', mirror: false, stdin: 'ignore' },
       );
       assert.equal(Number(String((await pipeline).stdout)), caller);
+
+      const source = command('/bin/sh', '-c', childGroup).runner();
+      const sink = command('/bin/sh', '-c', childGroup + '; exec cat')
+        .with({ timeout: 2500 }).runner();
+      const piped = await source.pipe(sink).start({ processGroup: 'inherit' });
+      assert.equal(piped.code, 0);
+      assert.deepEqual(String(piped.stdout).trim().split(/\\s+/).map(Number), [caller, caller]);
 
       const signals = [];
       const nativeKill = process.kill;

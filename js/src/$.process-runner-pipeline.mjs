@@ -619,9 +619,11 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       trace('ProcessRunner', () => 'Executing source command');
       trackRunnerExit(this, source);
       const { processGroup } = this.options;
-      const sourceResult = await (processGroup === undefined
-        ? source._startAsync()
-        : source.start({ processGroup }));
+      if (processGroup !== undefined && !source.started) {
+        source.options = { ...source.options, processGroup };
+        source._updateSigintForwarding();
+      }
+      const sourceResult = await source._startAsync();
 
       if (this._cancelled || sourceResult.code !== 0) {
         trace(
