@@ -7,7 +7,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import '../src/$.mjs';
 import { ProcessRunner } from '../src/process-runner.mjs';
 
 const fixture = fileURLToPath(
@@ -125,6 +127,22 @@ test(
 );
 
 test(
+  'waitForExit keeps a native status when kill follows exit',
+  posix,
+  async () => {
+    const runner = new ProcessRunner(
+      { mode: 'exec', file: process.execPath, args: ['-e', 'process.exit(3)'] },
+      quiet
+    );
+    runner.start();
+    runner.child.once('exit', () => runner.kill());
+
+    assert.equal((await runner).code, 143);
+    assert.deepEqual(await runner.waitForExit(), { code: 3, signal: null });
+  }
+);
+
+test(
   'waitForExit reports the runner result when no process started',
   { timeout: 10000 },
   async () => {
@@ -148,7 +166,9 @@ test(
 // checked for a child that is still exiting when the runner has settled.
 for (const [name, command, settlesEarly] of [
   ['a command sequence', (child) => `true && ${child}`, true],
-  ['a pipeline', (child) => `${child} | cat`, false],
+  // The virtual cat buffers its stdin until EOF. Use native cat to forward
+  // the child's readiness message while the upstream stage is still alive.
+  ['a pipeline', (child) => `${child} | /bin/cat`, false],
 ]) {
   test(`waitForExit waits for the processes of ${name}`, posix, async () => {
     await withMarker(async (marker) => {
@@ -172,3 +192,35 @@ for (const [name, command, settlesEarly] of [
     });
   });
 }
+
+test(
+  'waitForExit observes the destination stopped by a .pipe() kill',
+  posix,
+  async () => {
+    await withMarker(async (marker) => {
+      const readyFile = `${marker}.ready`;
+      const source = new ProcessRunner(
+        { mode: 'shell', command: 'echo input' },
+        { ...quiet, capture: true }
+      );
+      const runner = source.pipe(slowExit([marker, '', readyFile]));
+      runner.start();
+      try {
+        for (
+          let attempt = 0;
+          attempt < 100 && !existsSync(readyFile);
+          attempt++
+        ) {
+          await delay(20);
+        }
+        assert.equal(existsSync(readyFile), true, 'the destination started');
+      } finally {
+        runner.kill();
+      }
+
+      assert.equal((await runner).code, 143);
+      assert.deepEqual(await runner.waitForExit(), { code: 0, signal: null });
+      assert.equal(existsSync(marker), true, 'the destination handled SIGTERM');
+    });
+  }
+);

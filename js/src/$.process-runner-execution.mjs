@@ -958,9 +958,11 @@ export function attachExecutionMethods(ProcessRunner, deps) {
               hasDestination: !!this.spec.destination,
             })}`
         );
-        return await this._runProgrammaticPipeline(
-          this.spec.source,
-          this.spec.destination
+        return this.finish(
+          await this._runProgrammaticPipeline(
+            this.spec.source,
+            this.spec.destination
+          )
         );
       }
       const shellArgv = isShellArgvSpec(this.spec);

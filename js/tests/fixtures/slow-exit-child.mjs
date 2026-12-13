@@ -7,7 +7,7 @@
 // it ignores SIGTERM entirely, so only SIGKILL stops it.
 import { writeFileSync } from 'node:fs';
 
-const [marker, mode] = process.argv.slice(2);
+const [marker, mode, readyFile] = process.argv.slice(2);
 process.on('SIGTERM', () => {
   if (mode === 'ignore-term') {
     return;
@@ -19,5 +19,9 @@ process.on('SIGTERM', () => {
     process.exit(0);
   }, 250);
 });
+if (readyFile) {
+  writeFileSync(readyFile, 'ready');
+}
 process.stdout.write('ready\n');
-setInterval(() => {}, 1000);
+// Bound the fixture's lifetime if the test fails before it can stop the child.
+setTimeout(() => process.exit(1), 5000);

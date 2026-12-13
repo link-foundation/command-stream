@@ -69,11 +69,13 @@ export function observeChildExit(child) {
   } else if (child.exited && typeof child.exited.then === 'function') {
     // Bun subprocess: its `exited` promise is unaffected by listener removal.
     child.exited.then(
-      (code) =>
+      (code) => {
+        const signal = normalizeBunExitSignal(code, child.signalCode);
         observation.settle({
-          code,
-          signal: normalizeBunExitSignal(code, child.signalCode),
-        }),
+          code: signal ? null : code,
+          signal,
+        });
+      },
       () => observation.settle(NO_PROCESS)
     );
   } else if (typeof child.once === 'function') {
@@ -186,9 +188,10 @@ async function waitForProcessGroup(promise, pid) {
 function processExitSource(promise, pid, running) {
   // Only an interrupted command waits for its whole process group: after a
   // normal exit, background daemons it left behind are not part of the exit.
+  let groupExit;
   return {
     wait: (interrupted) =>
-      interrupted ? waitForProcessGroup(promise, pid) : promise,
+      interrupted ? (groupExit ??= waitForProcessGroup(promise, pid)) : promise,
     running,
   };
 }
@@ -246,14 +249,13 @@ export function trackStatusExit(runner, status, pid) {
  */
 export function trackRunnerExit(runner, nested) {
   addExitSource(runner, {
-    wait: (interrupted) => waitForExit(nested, interrupted),
+    wait: () => waitForExit(nested),
     running: () => !nested.finished,
   });
 }
 
 /**
- * Remember the exit source that was still running when a managed kill()
- * cancelled the runner; its exit is what the caller interrupted.
+ * Remember the latest native exit and the sources affected by a managed kill.
  * @param {object} runner - ProcessRunner instance
  */
 export function recordInterruptedExit(runner) {
@@ -261,8 +263,15 @@ export function recordInterruptedExit(runner) {
     return;
   }
   const sources = runner._exitSources ?? [];
-  const latest = sources[sources.length - 1];
-  runner._interruptedExit = latest?.running() ? latest : null;
+  const latest = sources.at(-1);
+  runner._interruptedExit = latest ?? null;
+  // Completed stages may have left background daemons. Wait for the process
+  // groups targeted by this kill, including the direct child's group if its
+  // leader already exited but the runner is still draining the pipes.
+  runner._interruptedExitSources = new Set(sources.filter((s) => s.running()));
+  if (latest && runner._child?.pid) {
+    runner._interruptedExitSources.add(latest);
+  }
 }
 
 async function waitForRunnerSettled(runner) {
@@ -290,20 +299,20 @@ async function waitForRunnerSettled(runner) {
  * Resolve with the real `{ code, signal }` after the runner has settled and
  * every process it started has exited.
  * @param {object} runner - ProcessRunner instance
- * @param {boolean} [interrupted] - Whether an enclosing runner was killed
  * @returns {Promise<{code: number|null, signal: string|null}>}
  */
-export async function waitForExit(runner, interrupted = false) {
+export async function waitForExit(runner) {
   await waitForRunnerSettled(runner);
-  const killed = interrupted || runner._interruptedExit !== undefined;
+  const wait = (source) =>
+    source.wait(runner._interruptedExitSources?.has(source));
   const sources = runner._exitSources ?? [];
   for (let seen = 0; seen < sources.length;) {
     const pending = sources.slice(seen);
     seen = sources.length;
-    await Promise.all(pending.map((source) => source.wait(killed)));
+    await Promise.all(pending.map(wait));
   }
   if (runner._interruptedExit) {
-    return runner._interruptedExit.wait(killed);
+    return wait(runner._interruptedExit);
   }
   return {
     code: runner.result?.code ?? null,

@@ -605,7 +605,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       trackRunnerExit(this, source);
       const sourceResult = await source._startAsync();
 
-      if (sourceResult.code !== 0) {
+      if (this._cancelled || sourceResult.code !== 0) {
         trace(
           'ProcessRunner',
           () =>
@@ -626,6 +626,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
         ...destination.options,
         stdin: sourceResult.stdout,
       });
+      this._activeNestedRunner = destWithStdin;
       trackRunnerExit(this, destWithStdin);
 
       const destResult = await destWithStdin._startAsync();
@@ -675,6 +676,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       this.finish(result);
 
       return result;
+    } finally {
+      this._activeNestedRunner = null;
     }
   };
 }
