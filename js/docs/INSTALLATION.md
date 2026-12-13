@@ -23,10 +23,13 @@ Set `artifacts: ['transcript', 'frames', 'cast', 'snapshot', 'recording']` to
 write the other formats without the GIF dependencies. Missing peers are
 reported when the corresponding feature is used.
 
-`node-pty` is an optional dependency, loaded only when `captureTerminal()` or
-`openTerminal()` opens a pseudoterminal. If its installation fails or optional
-dependencies are omitted, ordinary process execution remains available. PTY
-calls report installation instructions when the native binding is unavailable.
+On Unix, Bun releases that provide `Bun.Terminal` use the runtime's native
+PTY. Install the terminal emulator with `bun add @xterm/headless`.
+
+Node, Windows, and Bun releases without `Bun.Terminal` use a Node helper and
+the optional `node-pty` addon. PTY calls on that backend report installation
+instructions when the addon is unavailable. Ordinary process execution
+works with optional dependencies omitted.
 
 The stable `node-pty` release has no Linux prebuilds, so Linux PTY users need
 Python, make, and a C/C++ compiler and must allow its lifecycle scripts. On
@@ -35,9 +38,8 @@ Debian or Ubuntu, install `python3` and `build-essential`, then run
 For global installations, rebuild in the global prefix with
 `npm rebuild --global node-pty` after installing the toolchain.
 
-Bun users must trust `node-pty`'s install scripts. npm versions that enforce a
-script allowlist also need to allow `node-pty`; ignoring scripts still supports
-the core API but leaves PTY support unavailable if no usable prebuild exists.
+When using the helper backend, allow `node-pty`'s install scripts in Bun or
+npm if the package manager requires a script allowlist.
 
 CI installs the packed package locally and globally in Node 22, 24, and 26
 slim containers without Python, make, or C/C++ compilers. Each runtime covers

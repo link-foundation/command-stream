@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { constants, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
+import { setTimeout as delay } from 'node:timers/promises';
 import { TerminalBuffer, openTerminal, captureTerminal } from '../src/$.mjs';
 import { spawnTerminalPty } from '../src/terminal-pty.mjs';
 
@@ -237,6 +239,120 @@ test('invalid PTY dimensions are rejected before starting a child', async () => 
     );
   }
 });
+
+test(
+  'uses the native Bun PTY with an empty PATH',
+  { skip: process.platform === 'win32' || !globalThis.Bun?.Terminal },
+  () => {
+    const entry = JSON.stringify(new URL('../src/$.mjs', import.meta.url).href);
+    const script = `
+      import assert from 'node:assert/strict';
+      import { openTerminal } from ${entry};
+      const chunks = [];
+      const program = \`
+        process.stdin.setRawMode(true);
+        process.stdin.once('data', data => {
+          process.stdout.write(Buffer.concat([Buffer.of(0x82, 0xac), data]));
+          process.exitCode = 23;
+          process.stdin.pause();
+        });
+        process.stdout.write(Buffer.concat([
+          Buffer.from('pid=' + process.pid + ';'), Buffer.of(0xe2),
+        ]));
+      \`;
+      const session = await openTerminal({
+        file: process.execPath,
+        args: ['-e', program],
+        recording: false,
+        autoReply: false,
+        timeoutMilliseconds: 3000,
+        onOutputBytes: (bytes) => chunks.push(bytes),
+      });
+      try {
+        await session.waitFor(/pid=\\d+;/, { timeoutMilliseconds: 2000 });
+        const prefix = 'pid=' + session.process.pid + ';';
+        assert.equal(session.output, prefix);
+        session.process.writeBytes(Uint8Array.of(0xff, 0x7f));
+        assert.deepEqual(await session.exited, { exitCode: 23, signal: 0 });
+        assert.deepEqual(
+          Buffer.concat(chunks),
+          Buffer.concat([Buffer.from(prefix + '€'), Buffer.of(0xff, 0x7f)]),
+        );
+        assert.equal(session.output, prefix + '€\\ufffd\\x7f');
+      } finally {
+        await session.dispose();
+      }
+      console.log('verified');
+    `;
+    const result = spawnSync(process.execPath, ['-e', script], {
+      env: { ...process.env, PATH: '', COMMAND_STREAM_NODE_BINARY: '/no-node' },
+      encoding: 'utf8',
+      timeout: 8000,
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), 'verified');
+  }
+);
+
+test(
+  'Bun keeps reading the PTY after the child exits while a descendant holds it open',
+  {
+    skip: process.platform !== 'linux' || !globalThis.Bun?.Terminal,
+    timeout: 8000,
+  },
+  async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'command-stream-bun-pty-'));
+    const release = join(directory, 'release');
+    let session;
+    try {
+      session = await openTerminal({
+        file: '/bin/sh',
+        args: [
+          '-c',
+          `trap '' HUP
+          (
+            n=0
+            while [ ! -f "$1" ] && [ "$n" -lt 250 ]; do
+              /bin/sleep 0.02
+              n=$((n + 1))
+            done
+            if [ -f "$1" ]; then printf late; fi
+          ) &
+          printf initial
+          exit 23`,
+          'sh',
+          release,
+        ],
+        timeoutMilliseconds: 6000,
+      });
+      await session.waitFor('initial', { timeoutMilliseconds: 2000 });
+      const deadline = Date.now() + 2000;
+      for (;;) {
+        try {
+          process.kill(session.process.pid, 0);
+        } catch (error) {
+          if (error.code !== 'ESRCH') {
+            throw error;
+          }
+          break;
+        }
+        assert.ok(Date.now() < deadline, 'child should exit before PTY EOF');
+        await delay(10);
+      }
+      assert.equal(session.running, true);
+      await writeFile(release, '');
+      assert.deepEqual(await session.exited, { exitCode: 23, signal: 0 });
+      assert.equal(session.output, 'initiallate');
+    } finally {
+      if (session?.running) {
+        await writeFile(release, '');
+      }
+      await session?.dispose();
+      await rm(directory, { force: true, recursive: true });
+    }
+  }
+);
 
 test('reports the PTY child PID after a short-lived command exits', async () => {
   const chunks = [];

@@ -1,3 +1,4 @@
+import { constants } from 'node:os';
 import { StringDecoder } from 'node:string_decoder';
 import { trace } from './$.trace.mjs';
 
@@ -80,7 +81,142 @@ const watchHostExit = (host, receive) => {
   });
 };
 
-export const spawnTerminalPty = async (
+const createPtyEvents = (onOutputBytes) => {
+  const dataListeners = new Set();
+  const exitListeners = new Set();
+  const pendingData = [];
+  const decoder = new StringDecoder('utf8');
+  let pendingExit;
+  const emitData = (text) => {
+    if (!text) {
+      return;
+    }
+    if (dataListeners.size === 0) {
+      pendingData.push(text);
+    } else {
+      for (const listener of dataListeners) {
+        listener(text);
+      }
+    }
+  };
+  const emitExit = (message) => {
+    emitData(decoder.end());
+    if (exitListeners.size === 0) {
+      pendingExit = message;
+    } else {
+      for (const listener of exitListeners) {
+        listener(message);
+      }
+    }
+  };
+  return {
+    emitData,
+    emitExit,
+    emitBytes(bytes) {
+      const text = decoder.write(bytes);
+      onOutputBytes?.(bytes);
+      emitData(text);
+    },
+    onData(listener) {
+      dataListeners.add(listener);
+      for (const data of pendingData.splice(0)) {
+        listener(data);
+      }
+      return { dispose: () => dataListeners.delete(listener) };
+    },
+    onExit(listener) {
+      exitListeners.add(listener);
+      if (pendingExit) {
+        listener(pendingExit);
+        pendingExit = undefined;
+      }
+      return { dispose: () => exitListeners.delete(listener) };
+    },
+  };
+};
+
+const spawnBunTerminal = (
+  file,
+  args,
+  { cwd, env, name, cols, rows },
+  onOutputBytes
+) => {
+  const { emitBytes, emitExit, onData, onExit } =
+    createPtyEvents(onOutputBytes);
+  const { promise: eof, resolve: endOutput } = Promise.withResolvers();
+  let childExited = false;
+  let forceClose = false;
+  const closeOutput = (terminal) => {
+    terminal.close();
+    endOutput();
+  };
+  const proc = globalThis.Bun.spawn([file, ...args], {
+    cwd,
+    env,
+    terminal: {
+      name,
+      cols,
+      rows,
+      data(_terminal, bytes) {
+        emitBytes(
+          Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+        );
+      },
+      exit() {
+        // Linux reports EIO when the last slave closes. This callback only
+        // marks the end of PTY output; the child supplies the exit status.
+        endOutput();
+      },
+    },
+    onExit(child, exitCode, signal, error) {
+      childExited = true;
+      if (forceClose) {
+        closeOutput(child.terminal);
+      } else {
+        // Bun unreferences the master after child exit. Keep draining if a
+        // descendant still has the slave open.
+        child.terminal.ref();
+      }
+      void eof.then(() => {
+        child.terminal.close();
+        emitExit({
+          exitCode: exitCode ?? (error ? 1 : 0),
+          signal:
+            typeof signal === 'number'
+              ? signal
+              : (constants.signals[signal] ?? 0),
+          error,
+        });
+      });
+    },
+  });
+  const { terminal } = proc;
+  return {
+    get pid() {
+      return proc.pid;
+    },
+    onData,
+    onExit,
+    write: (data) => terminal.write(data),
+    writeBytes: (bytes) => terminal.write(bytes),
+    resize: (width, height) => terminal.resize(width, height),
+    kill(signal = 'SIGTERM') {
+      if (signal === 'SIGKILL') {
+        // Explicit forced shutdown also releases a slave left open by a
+        // descendant. Bun drains available bytes before delivering onExit.
+        forceClose = true;
+        if (childExited) {
+          closeOutput(terminal);
+        }
+      }
+      if (!childExited) {
+        proc.kill(signal);
+      }
+    },
+  };
+};
+
+const spawnHelperTerminal = async (
   file,
   args,
   options,
@@ -89,7 +225,7 @@ export const spawnTerminalPty = async (
     nodeBinary: nodeBinaryOverride,
     spawn: spawnOverride,
     onOutputBytes,
-  } = {}
+  }
 ) => {
   const [{ spawn }, { dirname }, { fileURLToPath }] = await Promise.all([
     import('node:child_process'),
@@ -106,11 +242,8 @@ export const spawnTerminalPty = async (
     env: process.env,
     stdio: ['pipe', 'pipe', 'pipe'],
   });
-  const dataListeners = new Set();
-  const exitListeners = new Set();
-  const pendingData = [];
-  const decoder = onOutputBytes ? new StringDecoder('utf8') : undefined;
-  let pendingExit;
+  const { emitBytes, emitData, emitExit, onData, onExit } =
+    createPtyEvents(onOutputBytes);
   let hostErrors = '';
   let exited = false;
   let terminalExitReceived = false;
@@ -124,37 +257,14 @@ export const spawnTerminalPty = async (
   const send = (message) => {
     host.stdin.write(`${JSON.stringify(message)}\n`);
   };
-  const emitData = (text) => {
-    if (!text) {
-      return;
-    }
-    if (dataListeners.size === 0) {
-      pendingData.push(text);
-    } else {
-      for (const listener of dataListeners) {
-        listener(text);
-      }
-    }
-  };
-  const emitExit = (message) => {
-    emitData(decoder?.end());
-    if (exitListeners.size === 0) {
-      pendingExit = message;
-    } else {
-      for (const listener of exitListeners) {
-        listener(message);
-      }
-    }
-  };
   parseMessages(host.stdout, (message) => {
     if (message.type === 'data') {
-      const bytes =
-        message.dataBase64 === undefined
-          ? undefined
-          : Buffer.from(message.dataBase64, 'base64');
-      const text = bytes ? decoder.write(bytes) : message.data;
-      onOutputBytes?.(bytes ?? Buffer.from(text, 'utf8'));
-      emitData(text);
+      if (message.dataBase64 === undefined) {
+        onOutputBytes?.(Buffer.from(message.data, 'utf8'));
+        emitData(message.data);
+      } else {
+        emitBytes(Buffer.from(message.dataBase64, 'base64'));
+      }
     } else if (message.type === 'exit') {
       terminalExitReceived = true;
       emitExit(message);
@@ -196,21 +306,8 @@ export const spawnTerminalPty = async (
     get pid() {
       return pid;
     },
-    onData(listener) {
-      dataListeners.add(listener);
-      for (const data of pendingData.splice(0)) {
-        listener(data);
-      }
-      return { dispose: () => dataListeners.delete(listener) };
-    },
-    onExit(listener) {
-      exitListeners.add(listener);
-      if (pendingExit) {
-        listener(pendingExit);
-        pendingExit = undefined;
-      }
-      return { dispose: () => exitListeners.delete(listener) };
-    },
+    onData,
+    onExit,
     write(data) {
       send({ type: 'input', data });
     },
@@ -224,4 +321,17 @@ export const spawnTerminalPty = async (
       send({ type: 'kill', signal });
     },
   };
+};
+
+export const spawnTerminalPty = async (file, args, options, backend = {}) => {
+  if (
+    process.platform !== 'win32' &&
+    typeof globalThis.Bun?.Terminal === 'function' &&
+    backend.hostPath === undefined &&
+    backend.nodeBinary === undefined &&
+    backend.spawn === undefined
+  ) {
+    return spawnBunTerminal(file, args, options, backend.onOutputBytes);
+  }
+  return await spawnHelperTerminal(file, args, options, backend);
 };
