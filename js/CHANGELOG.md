@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0
+
+### Minor Changes
+
+- 57774b5: Add `onOutputBytes`, `session.process.writeBytes()`, and `session.process.pid` for live PTY relays. Unix relays preserve PTY bytes while terminal captures continue to provide decoded UTF-8 text.
+
 ## 3.3.0
 
 ### Minor Changes
