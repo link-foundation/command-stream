@@ -249,4 +249,4 @@ jobs:
       # .secretlintrc.json. Secretlint v14 bundles that preset. Pin the CLI so
       # a new rule release cannot turn an unrelated pull request red.
       - name: Run secretlint over the working tree
-        run: npx --yes secretlint@14.1.0 "**/*"
+        run: npx --yes -p secretlint@14.1.0 secretlint "**/*"

@@ -440,10 +440,12 @@ jobs:
         env:
           NODE_VERSION: ${{ matrix.node-version }}
           INSTALL_MODE: ${{ matrix.mode }}
+          CI_SCRIPTS_DEBUG: ${{ vars.CI_SCRIPTS_DEBUG || 'false' }}
         run: |
           set -euo pipefail
           archive="$(find "$PWD/ci-install-logs" -name '*.tgz' -print -quit)"
           docker run --rm --memory=512m --cpus=2 \
+            -e CI_SCRIPTS_DEBUG \
             -v "$PWD:/repo:ro" -v "$archive:/package.tgz:ro" \
             "node:${NODE_VERSION}-bookworm-slim" \
             bash /repo/js/scripts/test-production-install.sh /package.tgz "$INSTALL_MODE" \

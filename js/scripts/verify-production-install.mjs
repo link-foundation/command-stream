@@ -89,6 +89,11 @@ for (const name of terminalPeers) {
   assert.equal(manifest.peerDependenciesMeta?.[name]?.optional, true);
 }
 const packageRequire = createRequire(require.resolve('command-stream'));
+if (process.argv[3] === 'omit-optional') {
+  assert.throws(() => packageRequire.resolve('node-pty/package.json'), {
+    code: 'MODULE_NOT_FOUND',
+  });
+}
 for (const name of terminalPeers) {
   assert.throws(() => packageRequire.resolve(name), {
     code: 'MODULE_NOT_FOUND',

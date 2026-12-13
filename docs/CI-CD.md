@@ -31,6 +31,12 @@ For a Bun Shell conformance investigation, enable `trace_subprocess` in the
 manual workflow. It logs the phase of slow subprocesses and adds Node/Bun
 warning stack traces.
 
+The production-install matrix tests local and global installs with scripts
+enabled and disabled. It verifies `--omit=optional` in a local prefix and
+asserts that `node-pty` cannot be resolved. npm currently installs the optional
+package anyway for global tarball installs. Set `CI_SCRIPTS_DEBUG=true` to see
+lifecycle command output in the production-install logs. See [npm/cli #8284](https://github.com/npm/cli/issues/8284).
+
 ## Invariants
 
 - **Warnings are errors.** `eslint --max-warnings 0`; `RUSTFLAGS`/`RUSTDOCFLAGS`
