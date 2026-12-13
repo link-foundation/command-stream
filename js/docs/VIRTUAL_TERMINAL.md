@@ -124,6 +124,22 @@ platform-specific escape extensions and applications that ignore resize events
 cannot be made identical by a text emulator. Node native PTY support must be
 installed; the existing optional-dependency diagnostics explain missing support.
 
+## Foreground terminal relays
+
+Set `autoReply: false` on `openTerminal()` when forwarding live PTY output to a
+physical terminal. This gives the physical terminal sole responsibility for
+answering queries such as cursor position requests. The headless terminal keeps
+parsing output and publishing frames as usual. The default `autoReply: true`
+forwards headless replies to the child and records them as input when recording
+is enabled. The option also applies to `captureTerminal()`.
+
+Pass the physical terminal's initial dimensions as `cols` and `rows`. On each
+resize event, call `session.send({ resize: { cols, rows } })` with the latest
+dimensions so both the child and the headless terminal resize. Forward raw PTY
+output to the physical terminal, for example through `onTrace` output events,
+and forward the physical terminal's raw input, including its query replies,
+through `session.process.write(data)`.
+
 ## Rust
 
 `terminal::TerminalBuffer::subscribe()` emits full `BufferFrame` snapshots and
@@ -141,3 +157,7 @@ when consuming receivers asynchronously. `TerminalCaptureOptions` supports
 `frames_on_write` and `recording`. Without recording it keeps one frame, no cast
 events, and the last 1,000,000 output bytes at UTF-8 boundaries. Rust exports
 asciicast and SVG; use the JavaScript renderer for styled SVG/GIF exports.
+
+For a foreground relay, call `session.set_auto_reply(false)` before driving the
+session. Set the initial `cols` and `rows` in `TerminalCaptureOptions` and pass
+resize updates and the physical terminal's input through `session.send()`.

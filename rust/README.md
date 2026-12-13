@@ -867,6 +867,11 @@ returns the usual capture (writing `artifact_directory` artifacts), and `finish`
 waits for a child that exits on its own. `capture_terminal` is implemented on
 top of the same session, so the two paths cannot drift.
 
+Call `session.set_auto_reply(false)` before polling a foreground relay whose
+physical terminal answers terminal queries. Pass that terminal's current
+`cols` and `rows` to `open_terminal` and forward resize events as `resize`
+interactions. Standalone sessions answer queries automatically by default.
+
 Interactions can wait for literal output with `after`, regex output with
 `after_regex`, and output quiescence with `idle_duration`. Named
 `TerminalKey` variants cover arrows, Enter, Tab, Escape, Backspace, Ctrl-C, and

@@ -958,8 +958,8 @@ The session exposes:
   never-throwing variant for cleanup paths, and `finished()` waits for a child
   that exits on its own.
 
-The runnable [`tui-session.mjs`](examples/tui-session.mjs) example walks through
-a deferred-input login.
+The [`tui-session.mjs`](examples/tui-session.mjs) example walks through a deferred-input login.
+For `autoReply: false` and physical terminal sizing, see [foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays).
 
 The artifact directory contains an unrolled `transcript.txt`, machine-readable
 `frames.json`, an asciicast v2 `session.cast`, a final `snapshot.svg`, a

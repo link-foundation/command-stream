@@ -785,6 +785,7 @@ export const openTerminal = async ({
   settleMilliseconds = 35,
   frameMode = 'settled',
   recording = true,
+  autoReply,
   interactions = [],
   stopMarker,
   stopMarkerGraceMilliseconds = 250,
@@ -827,18 +828,18 @@ export const openTerminal = async ({
   } = createCaptureRecorder(asciicast, onTrace, recording);
   const frames = [];
   const events = new EventEmitter();
-  terminal.onData((data) => {
-    if (!state.exitStatus) {
-      child.write(data);
-      record('i', data);
-    }
-  });
   const state = {
     output: '',
     error: undefined,
     exitStatus: undefined,
     recording,
   };
+  terminal.onData((data) => {
+    if (autoReply !== false && !state.exitStatus) {
+      child.write(data);
+      record('i', data);
+    }
+  });
   let settleTimer;
   let disposed = false;
   let sequence = 0;

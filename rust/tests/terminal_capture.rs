@@ -55,6 +55,69 @@ fn live_subscriptions_and_streaming_without_recording() {
 }
 
 #[test]
+fn cursor_position_replies_can_be_left_to_the_physical_terminal() {
+    let script = r#"
+stty raw -echo min 0 time 50
+printf 'ready'
+[ "$(dd bs=1 count=1 2>/dev/null)" = x ] || exit 1
+printf '\033[6n'
+IFS= read -r replies || exit 1
+printf 'replies:%s' "$(printf '%s' "$replies" | tr -cd '0123456789;R')"
+"#;
+    for (auto_reply, reply) in [(true, "\x1b[1;6R"), (false, "\x1b[9;9R")] {
+        let mut session = open_terminal(shell_options(script)).expect("session opens");
+        if !auto_reply {
+            session.set_auto_reply(false);
+        }
+        let wait_limit = Some(Duration::from_secs(3));
+        session
+            .wait_for(&TerminalPattern::text("ready"), Duration::ZERO, wait_limit)
+            .expect("child enters raw mode");
+        session
+            .send(&TerminalInteraction {
+                text: Some("x".into()),
+                ..TerminalInteraction::default()
+            })
+            .expect("child receives the query trigger");
+        session
+            .wait_for(
+                &TerminalPattern::text("\x1b[6n"),
+                Duration::ZERO,
+                wait_limit,
+            )
+            .expect("child sends its query");
+        session
+            .send(&TerminalInteraction {
+                text: Some(if auto_reply {
+                    "\n".into()
+                } else {
+                    format!("{reply}\n")
+                }),
+                ..TerminalInteraction::default()
+            })
+            .expect("child receives the delimiter and any physical reply");
+
+        let capture = session.finish().expect("child exits");
+        let visible_reply = format!("replies:{}", &reply[2..]);
+        assert_eq!(capture.exit_code, 0);
+        assert_eq!(capture.output, format!("ready\x1b[6n{visible_reply}"));
+        assert!(capture.transcript.contains(&visible_reply));
+        let recorded_input: Vec<_> = capture
+            .asciicast
+            .events
+            .iter()
+            .filter(|event| event.code == "i")
+            .map(|event| event.data.as_str())
+            .collect();
+        if auto_reply {
+            assert_eq!(recorded_input, ["x", reply, "\n"]);
+        } else {
+            assert_eq!(recorded_input, ["x", "\x1b[9;9R\n"]);
+        }
+    }
+}
+
+#[test]
 fn invalid_dimensions_are_rejected_before_spawning() {
     let mut options = shell_options("exit 0");
     options.cols = 0;

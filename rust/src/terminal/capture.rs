@@ -334,6 +334,7 @@ impl TerminalPattern {
 pub struct TerminalSession {
     publisher: BufferPublisher,
     options: TerminalCaptureOptions,
+    auto_reply: bool,
     interaction_regexes: Vec<Option<Regex>>,
     master: Box<dyn MasterPty + Send>,
     writer: Box<dyn Write + Send>,
@@ -440,7 +441,15 @@ impl TerminalSession {
             stop_deadline: None,
             exit_traced: false,
             options,
+            auto_reply: true,
         })
+    }
+
+    /// Control forwarding and recording of emulator-generated replies to terminal
+    /// queries. Replies are enabled by default. Call with `false` before polling
+    /// when a physical terminal supplies the replies.
+    pub fn set_auto_reply(&mut self, auto_reply: bool) {
+        self.auto_reply = auto_reply;
     }
 
     /// Raw PTY output seen so far.
@@ -544,7 +553,7 @@ impl TerminalSession {
                 for (index, segment) in segments.into_iter().enumerate() {
                     self.parser.process(segment);
                     let response = take_terminal_input(&mut self.parser);
-                    if !response.is_empty() {
+                    if self.auto_reply && !response.is_empty() {
                         let _ = self.writer.write_all(&response);
                         let _ = self.writer.flush();
                         record(
