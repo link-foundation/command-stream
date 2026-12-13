@@ -89,6 +89,7 @@ mod run_options;
 pub mod signal;
 pub mod state;
 pub mod stream;
+mod stream_outcome;
 mod stream_process;
 pub mod stream_processing;
 mod stream_stdin;

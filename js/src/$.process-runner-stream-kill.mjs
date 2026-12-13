@@ -5,6 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { trace } from './$.trace.mjs';
 import { createResult, getSignalExitCode } from './$.result.mjs';
 import { StreamPipeline } from './stream-processing.mjs';
+import {
+  recordInterruptedExit,
+  releaseChildListeners,
+} from './$.process-runner-exit-wait.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
 
@@ -212,7 +216,8 @@ export function killChildProcess(child, signal, graceMilliseconds) {
       );
     }
   }
-  child.removeAllListeners?.();
+  // waitForExit() still observes the real exit after the listeners go (#251).
+  releaseChildListeners(child);
 }
 
 /**
@@ -307,6 +312,9 @@ function cleanupVirtualGenerator(generator, signal) {
  * @param {string} signal - Kill signal
  */
 function killRunner(runner, signal) {
+  // The cancellation result below is synthetic; remember which process was
+  // interrupted so waitForExit() can report its real exit (#251).
+  recordInterruptedExit(runner);
   runner._cancelled = true;
   runner._cancellationSignal = signal;
   killPipelineComponents(runner.spec, signal);

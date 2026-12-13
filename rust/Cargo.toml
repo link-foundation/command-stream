@@ -41,7 +41,7 @@ font8x8 = "0.3.1"
 
 meta-language = { version = "2.5.0", default-features = false, optional = true }
 
-tree-sitter = { version = "0.27.0", optional = true } # meta-language exact pin: https://github.com/link-foundation/meta-language/issues/197
+tree-sitter = { version = "0.27.0", optional = true } # meta-language 2.5.0 exact pin: https://github.com/link-foundation/meta-language/issues/197
 tree-sitter-javascript = { version = "0.25.0", optional = true }
 
 [dev-dependencies]

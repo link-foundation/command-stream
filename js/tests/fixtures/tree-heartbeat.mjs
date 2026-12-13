@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
+import { appendFileSync, statSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const heartbeat =
@@ -18,7 +18,8 @@ if (process.argv[2] === 'child') {
     stdio: 'ignore',
   });
   writeFileSync(`${heartbeat}.pid`, String(child.pid));
-  while (!existsSync(heartbeat)) {
+  // The first append creates the file before it writes the heartbeat byte.
+  while (!statSync(heartbeat, { throwIfNoEntry: false })?.size) {
     await sleep(10);
   }
   console.log(`CHILD_PID=${child.pid}`);
