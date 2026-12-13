@@ -388,7 +388,15 @@ const createInteractionCoordinator = ({
   };
 };
 
-const startTerminal = async ({ file, args, cwd, env, cols, rows }) => {
+const startTerminal = async ({
+  file,
+  args,
+  cwd,
+  env,
+  cols,
+  rows,
+  onOutputBytes,
+}) => {
   const xterm = await importTerminalDependency(
     '@xterm/headless',
     'Terminal capture'
@@ -406,13 +414,12 @@ const startTerminal = async ({ file, args, cwd, env, cols, rows }) => {
     scrollback: 100_000,
     allowProposedApi: true,
   });
-  const child = await spawnTerminalPty(file, args.map(String), {
-    name: environment.TERM,
-    cols,
-    rows,
-    cwd,
-    env: environment,
-  });
+  const child = await spawnTerminalPty(
+    file,
+    args.map(String),
+    { name: environment.TERM, cols, rows, cwd, env: environment },
+    { onOutputBytes }
+  );
   return { child, environment, terminal };
 };
 
@@ -794,6 +801,7 @@ export const openTerminal = async ({
   artifactOptions,
   artifacts,
   onTrace,
+  onOutputBytes,
   label = 'openTerminal',
 } = {}) => {
   if (!file) {
@@ -814,6 +822,7 @@ export const openTerminal = async ({
     env,
     cols,
     rows: terminalRows,
+    onOutputBytes,
   });
   const asciicast = createAsciicast({
     cols,

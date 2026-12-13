@@ -392,8 +392,13 @@ export async function terminal(): Promise<void> {
     file: 'bash',
     rows: 24,
     autoReply: false,
+    onOutputBytes(data) {
+      expectType<Equal<typeof data, Buffer>>();
+    },
   });
   expectType<Equal<typeof session, TerminalSession>>();
+  expectType<Equal<typeof session.process.pid, number>>();
+  session.process.writeBytes(Uint8Array.of(0xff));
   session.onChange((change) => {
     const rows: number = change.rows;
     void rows;

@@ -44,14 +44,28 @@ const messages = createInterface({ input: process.stdin });
 messages.on('line', (line) => {
   const message = JSON.parse(line);
   if (message.type === 'spawn') {
-    terminal = ptyModule.spawn(message.file, message.args, message.options);
-    terminal.onData((data) => send({ type: 'data', data }));
+    const options = message.options;
+    if (message.rawOutput && process.platform !== 'win32') {
+      options.encoding = null;
+    }
+    terminal = ptyModule.spawn(message.file, message.args, options);
+    terminal.onData((data) => {
+      if (Buffer.isBuffer(data)) {
+        send({ type: 'data', dataBase64: data.toString('base64') });
+      } else {
+        send({ type: 'data', data });
+      }
+    });
     terminal.onExit(({ exitCode, signal }) => {
       send({ type: 'exit', exitCode, signal }, () => process.exit(0));
     });
-    send({ type: 'ready' });
+    send({ type: 'ready', pid: terminal.pid });
   } else if (message.type === 'input') {
-    terminal.write(message.data);
+    terminal.write(
+      message.dataBase64 === undefined
+        ? message.data
+        : Buffer.from(message.dataBase64, 'base64')
+    );
   } else if (message.type === 'resize') {
     terminal.resize(message.cols, message.rows);
   } else if (message.type === 'kill') {

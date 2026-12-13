@@ -959,7 +959,7 @@ The session exposes:
   that exits on its own.
 
 The [`tui-session.mjs`](examples/tui-session.mjs) example walks through a deferred-input login.
-For `autoReply: false` and physical terminal sizing, see [foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays).
+Byte I/O, child PIDs, terminal sizing, and `autoReply: false` are covered in the [foreground terminal relay guide](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays).
 
 The artifact directory contains an unrolled `transcript.txt`, machine-readable
 `frames.json`, an asciicast v2 `session.cast`, a final `snapshot.svg`, a

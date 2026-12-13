@@ -865,6 +865,8 @@ export interface TerminalOptions {
   recording?: boolean;
   /** Forward and record headless terminal replies. Set to `false` for a physical terminal relay. Default: `true`. */
   autoReply?: boolean;
+  /** Receive PTY bytes from startup. On Windows, node-pty provides UTF-8 text that is re-encoded as bytes. */
+  onOutputBytes?: (data: Buffer) => void;
   interactions?: TerminalInteraction[];
   stopMarker?: string | RegExp;
   /** Default: `250`. */
@@ -981,6 +983,8 @@ export interface TerminalDisposable {
 
 /** Pseudoterminal process proxy exposed as `TerminalSession#process`. */
 export interface TerminalProcess {
+  /** The PID of the PTY child. */
+  readonly pid: number;
   onData(listener: (data: string) => void): TerminalDisposable;
   onExit(
     listener: (event: {
@@ -990,6 +994,8 @@ export interface TerminalProcess {
     }) => void
   ): TerminalDisposable;
   write(data: string): void;
+  /** Write bytes directly to the PTY input. */
+  writeBytes(data: Uint8Array): void;
   resize(cols: number, rows: number): void;
   kill(signal?: string): void;
 }
