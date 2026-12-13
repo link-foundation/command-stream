@@ -135,10 +135,15 @@ is enabled. The option also applies to `captureTerminal()`.
 
 Pass the physical terminal's initial dimensions as `cols` and `rows`. On each
 resize event, call `session.send({ resize: { cols, rows } })` with the latest
-dimensions so both the child and the headless terminal resize. Forward raw PTY
-output to the physical terminal, for example through `onTrace` output events,
-and forward the physical terminal's raw input, including its query replies,
-through `session.process.write(data)`.
+dimensions so both the child and the headless terminal resize. Forward output
+with the `onOutputBytes` option, which receives `Buffer` chunks from startup,
+including bytes written before `openTerminal()` resolves. Send input and query
+replies as a `Buffer` or `Uint8Array` with `session.process.writeBytes(bytes)`.
+Use `session.process.pid` to track the child. These APIs work with
+`recording: false`, and `session.output` and `onTrace` still provide decoded text.
+
+On Unix, the byte callback receives the PTY output unchanged. On Windows,
+node-pty supplies decoded UTF-8 text, so the callback receives its UTF-8 bytes.
 
 ## Rust
 
@@ -159,5 +164,8 @@ events, and the last 1,000,000 output bytes at UTF-8 boundaries. Rust exports
 asciicast and SVG; use the JavaScript renderer for styled SVG/GIF exports.
 
 For a foreground relay, call `session.set_auto_reply(false)` before driving the
-session. Set the initial `cols` and `rows` in `TerminalCaptureOptions` and pass
-resize updates and the physical terminal's input through `session.send()`.
+session. Register `session.on_output_bytes(...)` before polling to receive each
+PTY read from startup. Send the physical terminal's input with
+`session.write_bytes(&bytes)` and use `session.pid()` to track the child. Set the
+initial `cols` and `rows` in `TerminalCaptureOptions` and pass resize updates
+through `session.send()`.

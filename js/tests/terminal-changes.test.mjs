@@ -238,6 +238,94 @@ test('invalid PTY dimensions are rejected before starting a child', async () => 
   }
 });
 
+test('reports the PTY child PID after a short-lived command exits', async () => {
+  const chunks = [];
+  const session = await openTerminal({
+    file: process.execPath,
+    args: ['-e', 'process.stdout.write(`child-pid=${process.pid}.`)'],
+    recording: false,
+    onOutputBytes: (chunk) => chunks.push(chunk),
+    timeoutMilliseconds: 3000,
+  });
+  try {
+    assert.equal((await session.exited).exitCode, 0);
+    const pid = Number(session.output.match(/child-pid=(\d+)\./)?.[1]);
+    assert.ok(pid > 0);
+    assert.equal(session.process.pid, pid);
+    assert.equal(Buffer.concat(chunks).toString('utf8'), session.output);
+  } finally {
+    await session.dispose();
+  }
+});
+
+test(
+  'relays PTY bytes and decodes UTF-8 across reads for the transcript',
+  { timeout: 10000, skip: process.platform === 'win32' },
+  async () => {
+    const program = String.raw`
+      process.stdin.setRawMode(true);
+      const input = [];
+      let length = 0;
+      process.stdin.on('data', chunk => {
+        input.push(chunk);
+        length += chunk.length;
+        if (length >= 5) {
+          process.stdin.pause();
+          process.stdout.write(Buffer.concat([
+            Buffer.of(0x82, 0xac), Buffer.from(' echo:'),
+            ...input, Buffer.of(0xe2, 0x82),
+          ]));
+        }
+      });
+      process.stdout.write(Buffer.concat([
+        Buffer.from('BEGIN'), Buffer.of(0xff), Buffer.from('END split:'),
+        Buffer.of(0xe2),
+      ]));
+    `;
+    const chunks = [];
+    const firstPart = Promise.withResolvers();
+    const session = await openTerminal({
+      file: 'node',
+      args: ['-e', program],
+      autoReply: false,
+      onOutputBytes(chunk) {
+        chunks.push(chunk);
+        if (chunk.at(-1) === 0xe2) {
+          firstPart.resolve();
+        }
+      },
+      timeoutMilliseconds: 4000,
+    });
+    try {
+      await Promise.race([
+        firstPart.promise,
+        session.exited.then(() => assert.fail('Missing first UTF-8 byte')),
+      ]);
+      const bytes = Buffer.of(0x00, 0x80, 0xff, 0x1b, 0x78);
+      session.process.writeBytes(bytes.subarray(0, 3));
+      session.process.writeBytes(new Uint8Array(bytes.subarray(3)));
+      const capture = await session.finished();
+      const expected = Buffer.concat([
+        Buffer.from('BEGIN'),
+        Buffer.of(0xff),
+        Buffer.from('END split:€ echo:'),
+        bytes,
+        Buffer.of(0xe2, 0x82),
+      ]);
+      assert.equal(capture.exitCode, 0);
+      assert.deepEqual(Buffer.concat(chunks), expected);
+      assert.equal(capture.output, expected.toString('utf8'));
+      assert.match(capture.transcript, /split:€ echo:/);
+      assert.equal(
+        capture.asciicast.events.map(({ data }) => data).join(''),
+        capture.output
+      );
+    } finally {
+      await session.dispose();
+    }
+  }
+);
+
 for (const [trigger, options] of [
   ['deadline', { timeoutMilliseconds: 1_000 }],
   ['stop marker', { stopMarker: /ready for shutdown/ }],

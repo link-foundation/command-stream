@@ -1,3 +1,4 @@
+import { StringDecoder } from 'node:string_decoder';
 import { trace } from './$.trace.mjs';
 
 const parseMessages = (stream, receive) => {
@@ -87,6 +88,7 @@ export const spawnTerminalPty = async (
     hostPath: hostPathOverride,
     nodeBinary: nodeBinaryOverride,
     spawn: spawnOverride,
+    onOutputBytes,
   } = {}
 ) => {
   const [{ spawn }, { dirname }, { fileURLToPath }] = await Promise.all([
@@ -107,6 +109,7 @@ export const spawnTerminalPty = async (
   const dataListeners = new Set();
   const exitListeners = new Set();
   const pendingData = [];
+  const decoder = onOutputBytes ? new StringDecoder('utf8') : undefined;
   let pendingExit;
   let hostErrors = '';
   let exited = false;
@@ -121,26 +124,42 @@ export const spawnTerminalPty = async (
   const send = (message) => {
     host.stdin.write(`${JSON.stringify(message)}\n`);
   };
+  const emitData = (text) => {
+    if (!text) {
+      return;
+    }
+    if (dataListeners.size === 0) {
+      pendingData.push(text);
+    } else {
+      for (const listener of dataListeners) {
+        listener(text);
+      }
+    }
+  };
+  const emitExit = (message) => {
+    emitData(decoder?.end());
+    if (exitListeners.size === 0) {
+      pendingExit = message;
+    } else {
+      for (const listener of exitListeners) {
+        listener(message);
+      }
+    }
+  };
   parseMessages(host.stdout, (message) => {
     if (message.type === 'data') {
-      if (dataListeners.size === 0) {
-        pendingData.push(message.data);
-      } else {
-        for (const listener of dataListeners) {
-          listener(message.data);
-        }
-      }
+      const bytes =
+        message.dataBase64 === undefined
+          ? undefined
+          : Buffer.from(message.dataBase64, 'base64');
+      const text = bytes ? decoder.write(bytes) : message.data;
+      onOutputBytes?.(bytes ?? Buffer.from(text, 'utf8'));
+      emitData(text);
     } else if (message.type === 'exit') {
       terminalExitReceived = true;
-      if (exitListeners.size === 0) {
-        pendingExit = message;
-      } else {
-        for (const listener of exitListeners) {
-          listener(message);
-        }
-      }
+      emitExit(message);
     } else if (message.type === 'ready') {
-      resolveReady();
+      resolveReady(message.pid);
     }
   });
   host.stderr.setEncoding('utf8');
@@ -151,14 +170,7 @@ export const spawnTerminalPty = async (
     if (!exited) {
       exited = true;
       rejectReady(error);
-      const message = { exitCode: 1, signal: 0, error };
-      if (exitListeners.size === 0) {
-        pendingExit = message;
-      } else {
-        for (const listener of exitListeners) {
-          listener(message);
-        }
-      }
+      emitExit({ exitCode: 1, signal: 0, error });
     }
   });
   watchHostExit(host, (exitCode) => {
@@ -168,20 +180,22 @@ export const spawnTerminalPty = async (
         `PTY host exited with code ${exitCode}: ${hostErrors.trim()}`
       );
       rejectReady(error);
-      const message = { exitCode: exitCode ?? 1, signal: 0, error };
-      if (exitListeners.size === 0) {
-        pendingExit = message;
-      } else {
-        for (const listener of exitListeners) {
-          listener(message);
-        }
-      }
+      emitExit({ exitCode: exitCode ?? 1, signal: 0, error });
     }
   });
 
-  send({ type: 'spawn', file, args, options });
-  await ready;
+  send({
+    type: 'spawn',
+    file,
+    args,
+    options,
+    rawOutput: Boolean(onOutputBytes),
+  });
+  const pid = await ready;
   return {
+    get pid() {
+      return pid;
+    },
     onData(listener) {
       dataListeners.add(listener);
       for (const data of pendingData.splice(0)) {
@@ -199,6 +213,9 @@ export const spawnTerminalPty = async (
     },
     write(data) {
       send({ type: 'input', data });
+    },
+    writeBytes(data) {
+      send({ type: 'input', dataBase64: Buffer.from(data).toString('base64') });
     },
     resize(cols, rows) {
       send({ type: 'resize', cols, rows });

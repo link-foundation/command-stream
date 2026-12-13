@@ -952,6 +952,9 @@ The session exposes:
   `idleMilliseconds` to wait before it is applied.
 - `output`, `transcript`, `frames`, `asciicast`, `running`, `exitStatus`,
   and `exited` (a promise for the child's exit) for live inspection.
+- `process.pid` for the child PID and `process.writeBytes(bytes)` for byte
+  input. Pass `onOutputBytes` when opening the session to receive the PTY byte
+  stream from startup. [Foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays)
 - `close({ signal, timeoutMilliseconds })` — signals the child (escalating to
   `SIGKILL`), then returns the same result object `captureTerminal()` resolves
   to and writes `artifactDirectory` artifacts. `dispose()` is the
