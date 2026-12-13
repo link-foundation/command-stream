@@ -1,0 +1,13 @@
+(node:11376) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+    at node:punycode:7:10
+    at BuiltinModule.compileForInternalLoader (node:internal/bootstrap/realm:440:7)
+    at BuiltinModule.compileForPublicLoader (node:internal/bootstrap/realm:379:10)
+    at loadBuiltinModule (node:internal/modules/helpers:269:7)
+    at loadBuiltinWithHooks (node:internal/modules/cjs/loader:1324:15)
+    at Module._load (node:internal/modules/cjs/loader:1421:48)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1713:12)
+    at require (node:internal/modules/helpers:332:16)
+    at [eval]:1:1
+(node:11376) [CONTROL] Warning: warning control
+(Use `node --trace-warnings ...` to show where the warning was created)
