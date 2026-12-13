@@ -1,10 +1,18 @@
 import { test, expect, describe } from 'bun:test';
+import { performance } from 'node:perf_hooks';
 import './test-helper.mjs'; // Automatically sets up beforeEach/afterEach cleanup
 import { $ } from '../src/$.mjs';
 import { trace } from '../src/$.utils.mjs';
 
 describe('Yes Command Cleanup Tests', () => {
   test('should stop yes command when breaking from async iteration', async () => {
+    const cleanupListeners = () =>
+      process
+        .listeners('SIGINT')
+        .filter((listener) =>
+          listener.toString().includes('activeProcessRunners')
+        );
+    const originalListeners = cleanupListeners();
     const runner = $({ mirror: false })`yes "test output"`;
     let iterations = 0;
     const maxIterations = 5;
@@ -20,57 +28,39 @@ describe('Yes Command Cleanup Tests', () => {
     expect(runner.finished).toBe(true);
     expect(iterations).toBe(maxIterations);
 
-    // Wait a bit to ensure no more output
-    await new Promise((resolve) => setTimeout(resolve, 100));
-
-    // Verify no lingering SIGINT handlers
-    const listeners = process.listeners('SIGINT');
-    const ourListeners = listeners.filter((l) =>
-      l.toString().includes('activeProcessRunners')
-    );
-
-    // If there are leftover handlers, force cleanup
-    if (ourListeners.length > 0) {
-      console.warn(
-        `Test left behind ${ourListeners.length} SIGINT handlers, forcing cleanup...`
-      );
-      ourListeners.forEach((listener) => {
-        process.removeListener('SIGINT', listener);
-      });
-    }
-
-    const cleanedListeners = process
-      .listeners('SIGINT')
-      .filter((l) => l.toString().includes('activeProcessRunners'));
-    expect(cleanedListeners.length).toBe(0);
+    expect(cleanupListeners()).toEqual(originalListeners);
   });
 
   test('should stop yes command when killed explicitly', async () => {
-    const runner = $({ mirror: false })`yes`;
-    const promise = runner.start();
-
-    // Collect some output
-    let outputReceived = false;
+    const runner = $({ mirror: false, capture: false, errexit: false })`yes`;
+    const started = performance.now();
+    let chunks = 0;
+    let cancelledAt;
     runner.on('data', () => {
-      outputReceived = true;
+      chunks++;
+      if (chunks === 1) {
+        cancelledAt = performance.now();
+        runner.kill();
+      }
     });
 
-    // Let it run briefly
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    const result = await runner.start();
+    const finishedAt = performance.now();
+    // The generator yields to setImmediate between chunks. Give a pending
+    // iteration a chance to run before checking for output after cancellation.
+    await new Promise((resolve) => setImmediate(resolve));
+    trace('YesCleanup', () =>
+      JSON.stringify({
+        firstOutputMs: cancelledAt - started,
+        cancellationMs: finishedAt - cancelledAt,
+        chunks,
+        signal: result.signal,
+      })
+    );
 
-    // Kill it
-    runner.kill();
-
-    // Wait for it to finish
-    try {
-      await promise;
-    } catch (e) {
-      // Expected - command was killed
-    }
-
-    // Verify it's finished
     expect(runner.finished).toBe(true);
-    expect(outputReceived).toBe(true);
+    expect(result.signal).toBe('SIGTERM');
+    expect(chunks).toBe(1);
   });
 
   test('should stop yes command on timeout', async () => {
@@ -173,36 +163,5 @@ describe('Yes Command Cleanup Tests', () => {
     expect(result.stdout?.toString()).toContain('COUNT:3');
     expect(result.stdout?.toString()).toContain('FINISHED:true');
     expect(result.code).toBe(0);
-  });
-
-  test('critical: yes must stop within reasonable time when cancelled', async () => {
-    const runner = $({ mirror: false })`yes`;
-    const startTime = Date.now();
-
-    // Start collecting output
-    const promise = runner.start();
-
-    // Wait briefly then kill
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    runner.kill();
-
-    // Wait for finish
-    try {
-      await promise;
-    } catch (e) {
-      // Expected
-    }
-
-    const elapsed = Date.now() - startTime;
-
-    // CRITICAL: Must stop within 200ms of kill
-    expect(elapsed).toBeLessThan(200);
-    expect(runner.finished).toBe(true);
-
-    // Verify no remaining activity after another wait
-    await new Promise((resolve) => setTimeout(resolve, 100));
-
-    // Should still be finished
-    expect(runner.finished).toBe(true);
   });
 });

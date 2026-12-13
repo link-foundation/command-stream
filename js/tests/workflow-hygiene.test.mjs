@@ -186,12 +186,13 @@ describe('workflow files', () => {
         expect(`${jobId}: ${job.concurrency['cancel-in-progress']}`).toBe(
           `${jobId}: false`
         );
+        expect(job.concurrency.queue).toBe('max');
       }
     }
   );
 
   test.each(workflows.map((w) => [w.name, w]))(
-    '%s keeps check jobs cancellable and matrix entries independent',
+    '%s preserves each push and ready check and cancels superseded PR commits',
     (_name, workflow) => {
       for (const [jobId, job] of Object.entries(workflow.doc.jobs)) {
         if (isWriterJob(job)) {
@@ -201,8 +202,14 @@ describe('workflow files', () => {
         expect(`${jobId}: ${group.startsWith('check-')}`).toBe(
           `${jobId}: true`
         );
-        expect(`${jobId}: ${job.concurrency['cancel-in-progress']}`).toBe(
-          `${jobId}: true`
+        expect(group).toContain(
+          "(github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest')"
+        );
+        expect(group).toContain(
+          "(github.event_name == 'push' && github.sha) || github.run_id"
+        );
+        expect(job.concurrency['cancel-in-progress']).toBe(
+          "${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}"
         );
         // Every matrix dimension must appear in the group, otherwise the matrix
         // entries share one group and cancel each other.
@@ -215,6 +222,30 @@ describe('workflow files', () => {
           );
         }
       }
+    }
+  );
+
+  test.each(workflows.filter(({ doc }) => 'pull_request' in doc.on))(
+    '$name rechecks the merge result when the pull request becomes ready',
+    ({ doc }) => {
+      expect(doc.on.pull_request.types).toContain('ready_for_review');
+    }
+  );
+
+  test.each(
+    workflows.filter(({ name }) => ['js.yml', 'rust.yml'].includes(name))
+  )(
+    '$name isolates publishing credentials from pull request validation',
+    ({ doc }) => {
+      const { lint, 'publish-preflight': preflight, release } = doc.jobs;
+      expect(preflight.if).toContain("github.ref == 'refs/heads/main'");
+      expect(preflight.if).not.toContain('pull_request');
+      expect(preflight.permissions['id-token']).toBe('write');
+      expect(lint.permissions?.['id-token']).toBeUndefined();
+      expect(lint.needs).toContain('publish-preflight');
+      expect(lint.if).toContain("needs.publish-preflight.result == 'success'");
+      expect(release.needs).toContain('lint');
+      expect(doc.on.workflow_dispatch.inputs.bump_type.default).toBe('patch');
     }
   );
 
@@ -421,7 +452,10 @@ describe('every shipped ecosystem is audited', () => {
       .map((line) => line.replace(/#.*/, '').trim())
       .filter(Boolean);
     expect(
-      review.with['allow-ghsas'].split(',').map((id) => id.trim())
+      (review.with['allow-ghsas'] ?? '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean)
     ).toEqual(ignored);
     expect(review.with['fail-on-severity']).toBe('high');
   });
@@ -604,6 +638,8 @@ describe('checks validate the merge result, not a stale preview', () => {
       'diffs base against head; a local merge changes neither side of that diff',
     ],
     ['rust.yml/changelog', 'same: the two guards it runs are diff-based'],
+    ['js.yml/publish-preflight', 'uses publishing credentials only on main'],
+    ['rust.yml/publish-preflight', 'uses publishing credentials only on main'],
     [
       'security.yml/codeql',
       'uploads results keyed to the checked-out commit, and GitHub rejects a commit it has never seen',

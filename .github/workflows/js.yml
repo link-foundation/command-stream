@@ -21,7 +21,7 @@ on:
       - 'README.md'
       - 'LICENSE'
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'js/**'
       - 'fixtures/fy/**'
@@ -52,6 +52,7 @@ on:
         description: 'Manual release type'
         required: true
         type: choice
+        default: patch
         options:
           - patch
           - minor
@@ -78,8 +79,8 @@ jobs:
     timeout-minutes: 10
     if: github.event_name == 'pull_request'
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-changeset-check
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-changeset-check
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -105,20 +106,40 @@ jobs:
           bun scripts/check-version.mjs
           bun scripts/validate-changeset.mjs
 
+  publish-preflight:
+    name: Verify npm publishing credentials
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-publish-preflight
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check registry publish credentials
+        run: node .github/scripts/publish-preflight.mjs npm
+
   lint:
     name: Lint and format JavaScript
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
-    needs: [changeset-check]
+    needs: [changeset-check, publish-preflight]
     # `!cancelled()` rather than `always()`: a cancelled changeset-check must not
     # leave this job running.
-    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.changeset-check.result == 'success') }}
+    if: >-
+      !cancelled() &&
+      ((github.event_name == 'pull_request' && needs.changeset-check.result == 'success') ||
+       (github.event_name != 'pull_request' && needs.publish-preflight.result == 'success') ||
+       (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-lint
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -135,10 +156,6 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: bash .github/scripts/simulate-fresh-merge.sh
-
-      - name: Check registry publish credentials
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        run: node .github/scripts/publish-preflight.mjs npm
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -188,8 +205,8 @@ jobs:
     # The matrix values are part of the group so the entries stay parallel and
     # only a superseded run of the *same* entry is cancelled.
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-test-${{ matrix.os }}-${{ matrix.runtime }}-${{ matrix.node-version || 'default' }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-test-${{ matrix.os }}-${{ matrix.runtime }}-${{ matrix.node-version || 'default' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     strategy:
       fail-fast: false
       matrix:
@@ -274,6 +291,7 @@ jobs:
 
       - name: Verify terminal lifecycle with diagnostics (Bun)
         if: matrix.runtime == 'bun'
+        id: bun-lifecycle
         timeout-minutes: 2
         shell: bash
         env:
@@ -284,6 +302,7 @@ jobs:
           bun test js/tests/terminal-capture.test.mjs js/tests/terminal-changes.test.mjs --timeout 10000 2>&1 | tee ci-test-logs/lifecycle.log
 
       - name: Run tests (Bun)
+        id: bun-tests
         if: matrix.runtime == 'bun'
         timeout-minutes: 15
         shell: bash
@@ -297,11 +316,15 @@ jobs:
             --reporter-outfile="$GITHUB_WORKSPACE/ci-test-logs/junit.xml" 2>&1 | tee ci-test-logs/bun.log
 
       - name: Preserve Bun test diagnostics
-        if: ${{ always() && matrix.runtime == 'bun' }}
+        if: >-
+          always() && matrix.runtime == 'bun' &&
+          ((steps.bun-lifecycle.outcome != '' && steps.bun-lifecycle.outcome != 'skipped') ||
+           (steps.bun-tests.outcome != '' && steps.bun-tests.outcome != 'skipped'))
         uses: actions/upload-artifact@v7.0.1
         with:
           name: bun-tests-${{ matrix.os }}
           path: ci-test-logs/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Verify interactive shells, multiplexers and SSH
@@ -377,8 +400,8 @@ jobs:
     needs: [lint]
     if: ${{ !cancelled() && needs.lint.result == 'success' }}
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-production-install-${{ matrix.node-version }}-${{ matrix.mode }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-production-install-${{ matrix.node-version }}-${{ matrix.mode }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     strategy:
       fail-fast: false
       matrix:
@@ -435,8 +458,8 @@ jobs:
     needs: [lint]
     if: ${{ !cancelled() && needs.lint.result == 'success' }}
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-deno-cdn
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-deno-cdn
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -495,8 +518,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     concurrency:
-      group: check-${{ github.workflow }}-${{ github.ref }}-process-tree-${{ matrix.os }}-${{ matrix.node-version }}
-      cancel-in-progress: true
+      group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-process-tree-${{ matrix.os }}-${{ matrix.node-version }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     strategy:
       fail-fast: false
       matrix:
@@ -557,6 +580,7 @@ jobs:
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in
@@ -710,6 +734,7 @@ jobs:
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in
@@ -792,6 +817,7 @@ jobs:
     concurrency:
       group: main-writer-${{ github.repository }}-main
       cancel-in-progress: false
+      queue: max
     steps:
       # This job pushes to main and creates the release, so it needs the
       # credential actions/checkout persists in .git/config. Everything else in

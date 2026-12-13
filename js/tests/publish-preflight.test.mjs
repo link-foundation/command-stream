@@ -63,7 +63,7 @@ test('crates rejects credentials denied by the publish endpoint', async () => {
   await expect(
     checkCratePublisher({
       packageName: 'command-stream',
-      env: { ...env, CARGO_TOKEN: 'token' },
+      env: { CARGO_REGISTRY_TOKEN: 'token' },
       fetchFn: async () => response({}, 403),
     })
   ).rejects.toThrow('HTTP 403');
@@ -72,7 +72,7 @@ test('crates verifies publish scope using a body that cannot publish an archive'
   let calls = 0;
   await checkCratePublisher({
     packageName: 'command-stream',
-    env: { ...env, CARGO_REGISTRY_TOKEN: 'token' },
+    env: { CARGO_REGISTRY_TOKEN: 'token' },
     fetchFn: async (url, options) => {
       calls++;
       expect(url).toBe('https://crates.io/api/v1/crates/new');
@@ -92,7 +92,7 @@ test('crates rejects unrelated client errors and unexpected success', async () =
     await expect(
       checkCratePublisher({
         packageName: 'command-stream',
-        env: { ...env, CARGO_TOKEN: 'token' },
+        env: { CARGO_REGISTRY_TOKEN: 'token' },
         fetchFn: async () =>
           response({ errors: [{ detail: 'unexpected error' }] }, status),
       })
@@ -100,35 +100,39 @@ test('crates rejects unrelated client errors and unexpected success', async () =
   }
 });
 
-test('crates requires GitHub OIDC so trusted publishing can run (issue #226)', async () => {
+test('crates trusted publishing never silently uses a legacy token', async () => {
   await expect(
     checkCratePublisher({
       packageName: 'command-stream',
-      env: { CARGO_REGISTRY_TOKEN: 'token' },
+      env: { LEGACY_CARGO_TOKEN: 'legacy' },
       fetchFn: async () => {
         throw new Error('must not reach crates.io');
       },
     })
-  ).rejects.toThrow('id-token: write');
+  ).rejects.toThrow('Register this repository and rust.yml');
 });
 
-test('crates reports whether the trusted publishing token was checked', async () => {
-  const accepted = async () =>
-    response({ errors: [{ detail: 'invalid tarball length' }] }, 400);
+test('crates validates whichever credential the workflow explicitly selected', async () => {
+  const tokens = [];
+  const accepted = async (_url, options) => {
+    tokens.push(options.headers.Authorization);
+    return response({ errors: [{ detail: 'invalid tarball length' }] }, 400);
+  };
+  const credentials = {
+    CARGO_REGISTRY_TOKEN: 'trusted',
+    LEGACY_CARGO_TOKEN: 'legacy',
+  };
   const oidc = await checkCratePublisher({
     packageName: 'command-stream',
-    env: {
-      ...env,
-      CARGO_REGISTRY_TOKEN: 'cio_trusted',
-      CRATES_IO_AUTH_OUTCOME: 'success',
-    },
+    env: credentials,
     fetchFn: accepted,
   });
-  expect(oidc.source).toBe('trusted-publishing');
-  const fallback = await checkCratePublisher({
+  const legacy = await checkCratePublisher({
     packageName: 'command-stream',
-    env: { ...env, CARGO_TOKEN: 'token', CRATES_IO_AUTH_OUTCOME: 'failure' },
+    env: { ...credentials, CRATES_IO_TRUSTED_PUBLISHING: 'false' },
     fetchFn: accepted,
   });
-  expect(fallback.source).toBe('token');
+  expect(oidc.source).toBe('trusted publishing');
+  expect(legacy.source).toBe('legacy token');
+  expect(tokens).toEqual(['trusted', 'legacy']);
 });

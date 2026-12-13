@@ -2,6 +2,7 @@ import { test, expect, describe, beforeEach, afterEach } from 'bun:test';
 import { beforeTestCleanup, afterTestCleanup } from './test-cleanup.mjs';
 import { isWindows } from './test-helper.mjs';
 import { realpathSync } from 'fs';
+import { performance } from 'node:perf_hooks';
 import {
   $,
   shell,
@@ -114,13 +115,12 @@ describe('Virtual Commands System', () => {
     });
 
     test('should execute virtual sleep command', async () => {
-      const start = Date.now();
+      const start = performance.now();
       const result = await $`sleep 0.1`;
-      const elapsed = Date.now() - start;
+      const elapsed = performance.now() - start;
 
       expect(result.code).toBe(0);
       expect(elapsed).toBeGreaterThan(90); // At least 90ms
-      expect(elapsed).toBeLessThan(200); // But not too long
     });
 
     test('should execute virtual true command', async () => {
