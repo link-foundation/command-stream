@@ -1,26 +1,27 @@
 # CI/CD
 
-Seven workflows guard this repository. Everything below is enforced by
-`js/tests/workflow-hygiene.test.mjs` and `js/tests/repository-layout.test.mjs`,
-which parse the workflow files themselves — if a job drifts from what this
-document describes, those tests fail.
+The workflow policy tests in `js/tests/workflow-hygiene.test.mjs` and
+`js/tests/repository-layout.test.mjs` check the repository's CI invariants.
 
 ## Workflows
 
-| Workflow        | Runs on                                            | Jobs                                                                                                                                   |
-| --------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `js.yml`        | push to `main`, pull request, dispatch             | changeset check, lint and format, test (bun + node 20/22/24 × ubuntu/macos/windows), release, instant release, changeset PR            |
-| `rust.yml`      | push to `main`, pull request, dispatch             | changelog fragment check, lint and format, test (ubuntu/macos/windows), release scripts, build, release, instant release, changelog PR |
-| `parity.yml`    | pull request                                       | JS/Rust source parity                                                                                                                  |
-| `workflows.yml` | push to `main`, pull request, dispatch             | actionlint, zizmor                                                                                                                     |
-| `security.yml`  | push to `main`, pull request, **weekly**, dispatch | CodeQL, dependency review, npm/bun/cargo audit, secret scan                                                                            |
-| `quality.yml`   | push to `main`, pull request, dispatch             | formatting of every tracked file, documentation validation, workflow invariants                                                        |
-| `links.yml`     | **weekly**, dispatch                               | external link check (lychee)                                                                                                           |
+| Workflow           | Runs on                                            | Jobs                                                                                                                    |
+| ------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `js.yml`           | push to `main`, pull request, dispatch             | npm preflight, changesets, lint, Bun/Node tests, process trees, production installs, Deno CDN, release and changeset PR |
+| `rust.yml`         | push to `main`, pull request, dispatch             | crates.io preflight, changelog fragments, lint, test, release scripts, package build, release and changelog PR          |
+| `parity.yml`       | pull request                                       | JS/Rust source parity, executable feature parity, generated documentation                                               |
+| `workflows.yml`    | push to `main`, pull request, dispatch             | actionlint, zizmor                                                                                                      |
+| `security.yml`     | push to `main`, pull request, **weekly**, dispatch | CodeQL, dependency review, npm/bun/cargo audit, secret scan                                                             |
+| `quality.yml`      | push to `main`, pull request, dispatch             | formatting of every tracked file, documentation validation, workflow invariants                                         |
+| `links.yml`        | **weekly**, dispatch                               | external link check (lychee)                                                                                            |
+| `benchmarks.yml`   | push to `main`, pull request, dispatch             | JavaScript and Rust benchmark smoke checks and artifacts                                                                |
+| `bun-shell.yml`    | push to `main`, pull request, dispatch             | Bun Shell reference and cross-runtime port conformance                                                                  |
+| `dependencies.yml` | push to `main`, pull request, weekly, dispatch     | direct dependency freshness                                                                                             |
+| `docs.yml`         | push to `main`, dispatch                           | verify and deploy the feature documentation website                                                                     |
 
-Every workflow except `quality.yml` and `links.yml` is scoped by a `paths:`
-filter. The union of those filters is not the repository, which is why
-`quality.yml` has no filter at all: a pull request that only touches `docs/**`
-still runs the three checks that read the whole tree.
+Package and feature workflows filter paths to the files they read. Repository
+quality and parity checks cover every pull request. External link checks run
+separately so third-party availability cannot block unrelated pull requests.
 
 ## Invariants
 
@@ -43,9 +44,15 @@ still runs the three checks that read the whole tree.
 - **No secret is declared in a workflow-level `env:`.** That block is inherited
   by every job in the file, including the ones that compile pull-request code.
   Publishing credentials belong on the publishing job.
-- **Only jobs that write hold a non-cancellable concurrency group.** Read-only
-  checks use a cancellable `check-*` group; jobs with `contents: write` share
-  `main-writer-${{ github.repository }}-main` and are never cancelled halfway.
+- **PR synchronize events can cancel superseded checks.** Ready-for-review,
+  pushes and dispatches have separate groups. Release writers and Pages share
+  `main-writer-${{ github.repository }}-main` with `queue: max` so a third writer
+  can wait behind two others.
+- **A release starts from tested package inputs.** Before fetching newer inputs
+  into the checkout, both package writers compare the candidate against the SHA
+  tested by the workflow. If source or dependencies changed, use the workflow for
+  the newer `main` commit. A retry allows the metadata-only version commit
+  produced by release automation, and npm publishes from the verified checkout.
 - **Release jobs gate on `!cancelled()`, not `always()`.** A job with `needs:`
   is skipped when a dependency is skipped, and _any_ non-`success()` condition
   lifts that — so `always()` adds nothing except the risk of running after a

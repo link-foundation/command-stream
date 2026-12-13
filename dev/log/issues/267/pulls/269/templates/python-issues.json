@@ -1,0 +1,1788 @@
+[
+  {
+    "number": 202,
+    "title": "chore(deps): bump the actions group across 1 directory with 4 updates",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/202",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/202",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/202",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/202.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/202.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 201,
+    "title": "[WIP] Address all 7 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/201",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/201",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/201",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/201.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/201.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 200,
+    "title": "Address all 7 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/200",
+    "pull_request": null
+  },
+  {
+    "number": 199,
+    "title": "Retry transient npm registry failures in CI installs",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/199",
+    "pull_request": null
+  },
+  {
+    "number": 198,
+    "title": "Fail release preflight when Docker Hub rejects configured credentials with HTTP 401",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/198",
+    "pull_request": null
+  },
+  {
+    "number": 197,
+    "title": "Isolate pipx storage for the pedantic zizmor audit",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/197",
+    "pull_request": null
+  },
+  {
+    "number": 196,
+    "title": "A GitHub prerelease can skip stable release recovery",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/196",
+    "pull_request": null
+  },
+  {
+    "number": 195,
+    "title": "Catch-all Actions group can hide new Dependabot updates while a group PR is open",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/195",
+    "pull_request": null
+  },
+  {
+    "number": 194,
+    "title": "Fail CodeQL coverage checks on interpreter errors outside SARIF",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/194",
+    "pull_request": null
+  },
+  {
+    "number": 193,
+    "title": "chore(deps): bump the python-lock group across 1 directory with 6 updates",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/193",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/193",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/193",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/193.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/193.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 192,
+    "title": "Update minimatch in the artifact transport action",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/192",
+    "pull_request": null
+  },
+  {
+    "number": 191,
+    "title": "fix(ci): harden dependency checks and CodeQL runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/191",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/191",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/191",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/191.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/191.patch",
+      "merged_at": "2026-12-04T22:01:32Z"
+    }
+  },
+  {
+    "number": 190,
+    "title": "Address all 4 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/190",
+    "pull_request": null
+  },
+  {
+    "number": 189,
+    "title": "Dependency graph probe can skip security review after an inconclusive API response",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/189",
+    "pull_request": null
+  },
+  {
+    "number": 188,
+    "title": "CodeQL TRAP cache still has multiple writers on repeated nonscheduled runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/188",
+    "pull_request": null
+  },
+  {
+    "number": 187,
+    "title": "uv.lock-only dependency changes bypass the any-code classifier",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/187",
+    "pull_request": null
+  },
+  {
+    "number": 186,
+    "title": "Avoid building the editable package in the dependency-audit bootstrap",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/186",
+    "pull_request": null
+  },
+  {
+    "number": 185,
+    "title": "chore(deps): bump the actions group across 1 directory with 3 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/185",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/185",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/185",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/185.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/185.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 184,
+    "title": "fix(ci): harden pipeline validation, release gates, and link recovery",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/184",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/184",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/184",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/184.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/184.patch",
+      "merged_at": "2026-12-02T23:20:50Z"
+    }
+  },
+  {
+    "number": 183,
+    "title": "Address all 11 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/183",
+    "pull_request": null
+  },
+  {
+    "number": 182,
+    "title": "Pre-commit hooks never run in CI, and Markdown-only pushes skip lint, so hygiene violations land on main green",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/182",
+    "pull_request": null
+  },
+  {
+    "number": 181,
+    "title": "Scheduled CodeQL writes the TRAP cache for an unchanged main SHA; the save collides with the push run's key",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/181",
+    "pull_request": null
+  },
+  {
+    "number": 180,
+    "title": "No automatic rerun for jobs GitHub never assigned a runner (\"not acquired\"); JS and Rust templates have one",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/180",
+    "pull_request": null
+  },
+  {
+    "number": 179,
+    "title": "A failed dependency audit must block release creation and publication",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/179",
+    "pull_request": null
+  },
+  {
+    "number": 178,
+    "title": "Use a supported Python build for CodeQL on Ubuntu 26.04",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/178",
+    "pull_request": null
+  },
+  {
+    "number": 177,
+    "title": "Docs-only main push can report green while the preceding failed test remains",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/177",
+    "pull_request": null
+  },
+  {
+    "number": 176,
+    "title": "chore(deps): bump the python-lock group with 4 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/176",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/176",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/176",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/176.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/176.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 175,
+    "title": "chore(deps): bump the actions group with 2 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/175",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/175",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/175",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/175.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/175.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 174,
+    "title": "chore(deps): bump https://github.com/astral-sh/ruff-pre-commit from v0.17.5 to 0.17.6 in the hooks group across 1 directory",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/174",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/174",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/174",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/174.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/174.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 173,
+    "title": "Keep default-branch checks for each commit and preserve manual runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/173",
+    "pull_request": null
+  },
+  {
+    "number": 172,
+    "title": "Preserve Lychee URLs verbatim in Wayback lookups",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/172",
+    "pull_request": null
+  },
+  {
+    "number": 171,
+    "title": "Wayback API outages are reported as missing snapshots",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/171",
+    "pull_request": null
+  },
+  {
+    "number": 170,
+    "title": "Link recovery marks a GET 404 healthy when HEAD returns 200",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/170",
+    "pull_request": null
+  },
+  {
+    "number": 169,
+    "title": "One transient GitHub API failure fails CI jobs: gh helpers do not retry (5xx, connection reset, \"unexpected end of JSON input\")",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/169",
+    "pull_request": null
+  },
+  {
+    "number": 168,
+    "title": "fix(ci): protect changelog fragments and run JavaScript checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/168",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/168",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/168",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/168.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/168.patch",
+      "merged_at": "2026-11-22T00:08:33Z"
+    }
+  },
+  {
+    "number": 167,
+    "title": "Address all 2 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/167",
+    "pull_request": null
+  },
+  {
+    "number": 166,
+    "title": "JavaScript-only CI helper changes produce no-code outputs and skip release checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/166",
+    "pull_request": null
+  },
+  {
+    "number": 165,
+    "title": "Scriv changelog creator overwrites unrelated fragments by selecting the newest mtime",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/165",
+    "pull_request": null
+  },
+  {
+    "number": 164,
+    "title": "fix(ci): scope Pages deployment recovery to the uploaded artifact",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/164",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/164",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/164",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/164.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/164.patch",
+      "merged_at": "2026-11-21T02:46:14Z"
+    }
+  },
+  {
+    "number": 163,
+    "title": "Pages retry can adopt an earlier upload from the same source commit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/163",
+    "pull_request": null
+  },
+  {
+    "number": 162,
+    "title": "fix(ci): harden execution budgets, dependency checks, and release tooling",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/162",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/162",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/162",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/162.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/162.patch",
+      "merged_at": "2026-11-20T04:53:39Z"
+    }
+  },
+  {
+    "number": 161,
+    "title": "Address all 8 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/161",
+    "pull_request": null
+  },
+  {
+    "number": 160,
+    "title": "Artifact-action development lock fails npm audit for picomatch single-branch ReDoS",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/160",
+    "pull_request": null
+  },
+  {
+    "number": 159,
+    "title": "Release formatter corrupts literal escapes in code examples before updating notes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/159",
+    "pull_request": null
+  },
+  {
+    "number": 158,
+    "title": "npm audit succeeds after Git fails to enumerate lockfiles",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/158",
+    "pull_request": null
+  },
+  {
+    "number": 157,
+    "title": "Manual changelog fragment creation silently overwrites an earlier entry in the same second",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/157",
+    "pull_request": null
+  },
+  {
+    "number": 156,
+    "title": "CI: failed Git comparisons become successful no-code change outputs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/156",
+    "pull_request": null
+  },
+  {
+    "number": 155,
+    "title": "Four networked npm installs run without a step budget, and the budget invariant counts only *_BUDGET_SECONDS env lines",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/155",
+    "pull_request": null
+  },
+  {
+    "number": 154,
+    "title": "Secrets scan installs the deprecated @secretlint/secretlint-rule-preset-recommend 13.1.0, and the lockfile hides the deprecation: move to secretlint 14",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/154",
+    "pull_request": null
+  },
+  {
+    "number": 153,
+    "title": "run-with-budget-warning.sh loses its ::warning/::error annotations when the command's stderr ends without a newline",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/153",
+    "pull_request": null
+  },
+  {
+    "number": 152,
+    "title": "chore(deps): update and lock all dependency ecosystems",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/152",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/152",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/152",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/152.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/152.patch",
+      "merged_at": "2026-11-14T09:42:08Z"
+    }
+  },
+  {
+    "number": 151,
+    "title": "Update all dependencies in all languages to their latest versions",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/151",
+    "pull_request": null
+  },
+  {
+    "number": 150,
+    "title": "fix(ci): allow Dependabot action updates and report stuck bot PRs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/150",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/150",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/150",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/150.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/150.patch",
+      "merged_at": "2026-11-14T01:31:13Z"
+    }
+  },
+  {
+    "number": 149,
+    "title": "Dependabot pull requests cannot pass: tests hard-code the action versions Dependabot updates (#135 stuck)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/149",
+    "pull_request": null
+  },
+  {
+    "number": 148,
+    "title": "fix(ci): harden release recovery, caches and distribution gates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/148",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/148",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/148",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/148.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/148.patch",
+      "merged_at": "2026-11-13T09:10:59Z"
+    }
+  },
+  {
+    "number": 147,
+    "title": "Address all 3 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/147",
+    "pull_request": null
+  },
+  {
+    "number": 146,
+    "title": "No distribution size gate before PyPI upload: an oversized wheel or sdist fails with `400 File too large` only at the end of a release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/146",
+    "pull_request": null
+  },
+  {
+    "number": 145,
+    "title": "CI gates: the release push's rebase retry is unreachable, PR-only jobs write caches that evict main's, non-Python helpers skip the size check, and lychee is verified only against its own release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/145",
+    "pull_request": null
+  },
+  {
+    "number": 144,
+    "title": "ShellCheck job prints a pipx \"already on your PATH\" warning on every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/144",
+    "pull_request": null
+  },
+  {
+    "number": 143,
+    "title": "fix(ci): cancel superseded checks and retry verified lychee installs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/143",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/143",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/143",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/143.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/143.patch",
+      "merged_at": "2026-11-09T14:59:36Z"
+    }
+  },
+  {
+    "number": 142,
+    "title": "Address all 2 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/142",
+    "pull_request": null
+  },
+  {
+    "number": 141,
+    "title": "Broken Link Checker fails without a broken link when the lychee download hits one transient error (lychee-action has no retry)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/141",
+    "pull_request": null
+  },
+  {
+    "number": 140,
+    "title": "Cancel superseded read-only checks on main while preserving active writers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/140",
+    "pull_request": null
+  },
+  {
+    "number": 139,
+    "title": "fix(ci): attest release recovery and reject CodeQL extraction failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/139",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/139",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/139",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/139.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/139.patch",
+      "merged_at": "2026-11-06T06:31:02Z"
+    }
+  },
+  {
+    "number": 138,
+    "title": "Address all 2 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/138",
+    "pull_request": null
+  },
+  {
+    "number": 137,
+    "title": "SARIF gate accepts CodeQL extraction errors with successful invocation",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/137",
+    "pull_request": null
+  },
+  {
+    "number": 136,
+    "title": "Classify internal commit_refs_rules push errors as bounded transient failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/136",
+    "pull_request": null
+  },
+  {
+    "number": 135,
+    "title": "chore(deps): bump the actions group across 1 directory with 3 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/135",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/135",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/135",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/135.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/135.patch",
+      "merged_at": "2026-11-14T08:26:06Z"
+    }
+  },
+  {
+    "number": 134,
+    "title": "fix(ci): retry Pages deploys, schedule the link checker, audit npm locks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/134",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/134",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/134",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/134.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/134.patch",
+      "merged_at": "2026-11-02T22:14:04Z"
+    }
+  },
+  {
+    "number": 133,
+    "title": "Address all 3 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/133",
+    "pull_request": null
+  },
+  {
+    "number": 132,
+    "title": "The npm lock of `.github/actions/artifact` is never audited; two open advisories ship in the action bundle",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/132",
+    "pull_request": null
+  },
+  {
+    "number": 131,
+    "title": "Broken Link Checker never runs on a schedule, and its lychee cache is discarded as \"too old\" on almost every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/131",
+    "pull_request": null
+  },
+  {
+    "number": 130,
+    "title": "Pages deployment fails on a single transient HTTP 500: actions/deploy-pages@v5 never retries creating the deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/130",
+    "pull_request": null
+  },
+  {
+    "number": 129,
+    "title": "fix(artifact): replace deprecated glob 10 under archiver-utils",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/129",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/129",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/129",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/129.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/129.patch",
+      "merged_at": "2026-11-01T21:21:46Z"
+    }
+  },
+  {
+    "number": 128,
+    "title": "Artifact SDK build still installs deprecated glob 10 through archiver-utils",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/128",
+    "pull_request": null
+  },
+  {
+    "number": 127,
+    "title": "fix(ci): enforce security evidence and resilient artifact transfers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/127",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/127",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/127",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/127.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/127.patch",
+      "merged_at": "2026-10-29T22:15:14Z"
+    }
+  },
+  {
+    "number": 126,
+    "title": "Address all 6 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/126",
+    "pull_request": null
+  },
+  {
+    "number": 125,
+    "title": "Artifact downloads emit DEP0005 through the v8 ZIP extractor",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/125",
+    "pull_request": null
+  },
+  {
+    "number": 124,
+    "title": "Release changelog extraction treats version headings inside fenced examples as release boundaries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/124",
+    "pull_request": null
+  },
+  {
+    "number": 123,
+    "title": "Missing lychee report is reported as all_archived=true and exit 0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/123",
+    "pull_request": null
+  },
+  {
+    "number": 122,
+    "title": "Security terminal gate can pass while the separate CodeQL check reports findings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/122",
+    "pull_request": null
+  },
+  {
+    "number": 121,
+    "title": "CodeQL emits diff-limit warnings for PRs touching 300 or more files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/121",
+    "pull_request": null
+  },
+  {
+    "number": 120,
+    "title": "Retry transient artifact transport failures without rerunning validated tests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/120",
+    "pull_request": null
+  },
+  {
+    "number": 119,
+    "title": "fix(ci): complete pipeline safeguards for issues 104–117",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/119",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/119",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/119",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/119.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/119.patch",
+      "merged_at": "2026-10-24T06:31:45Z"
+    }
+  },
+  {
+    "number": 118,
+    "title": "Address all 14 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/118",
+    "pull_request": null
+  },
+  {
+    "number": 117,
+    "title": "check-pipeline-status.sh resolves fork PR heads via refs/heads/<head_ref>: a fork's main excuses unexplained cancellations, other fork branches fail closed",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/117",
+    "pull_request": null
+  },
+  {
+    "number": 116,
+    "title": "run-with-budget-warning.sh terminates commands up to a second before their budget: bash SECONDS is compared with -ge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/116",
+    "pull_request": null
+  },
+  {
+    "number": 115,
+    "title": "Standalone shell scripts are never shellchecked: append_summary drops the release-preflight verdict (SC2034)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/115",
+    "pull_request": null
+  },
+  {
+    "number": 114,
+    "title": "actions/deploy-pages@v5 prints the punycode DEP0040 deprecation on every Pages deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/114",
+    "pull_request": null
+  },
+  {
+    "number": 113,
+    "title": "auto-release does not wait for validate-docs/changelog/docker-build; bump_type has no default (HTTP 422); lychee cache never persisted",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/113",
+    "pull_request": null
+  },
+  {
+    "number": 112,
+    "title": "Dependency Review fails every PR when the Dependency graph is disabled: a repository setting no commit can fix",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/112",
+    "pull_request": null
+  },
+  {
+    "number": 111,
+    "title": "release.yml dist upload uses if-no-files-found: warn, so an empty dist/ passes the build and fails later in publish",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/111",
+    "pull_request": null
+  },
+  {
+    "number": 110,
+    "title": "Pedantic zizmor pass runs without a token: \"running in offline mode by default\" on every run, and the online audits are skipped",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/110",
+    "pull_request": null
+  },
+  {
+    "number": 109,
+    "title": "mypy warns \"--strict-concatenate is deprecated\" on every lint run: replace strict_concatenate with extra_checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/109",
+    "pull_request": null
+  },
+  {
+    "number": 108,
+    "title": "Release preflight reports PyPI 422 as \"no verdict\", so main fails with \"verified nothing (1 unknown)\" instead of naming the missing trusted publisher",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/108",
+    "pull_request": null
+  },
+  {
+    "number": 107,
+    "title": "detect-code-changes does not count shell scripts (.sh) as code, so a script-only PR skips the checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/107",
+    "pull_request": null
+  },
+  {
+    "number": 106,
+    "title": "links.yml './**/*.html' glob makes lychee warn \"No files found for this input source\" on every run; checkout and setup-python are a major behind",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/106",
+    "pull_request": null
+  },
+  {
+    "number": 105,
+    "title": "queue: max was removed as unsupported, but GitHub documents it: restore it on writer jobs and ignore the actionlint message until rhysd/actionlint#654",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/105",
+    "pull_request": null
+  },
+  {
+    "number": 104,
+    "title": "Changeset check fails every Dependabot PR: exempt PRs authored by dependabot[bot]",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/104",
+    "pull_request": null
+  },
+  {
+    "number": 103,
+    "title": "fix(ci): include Dependabot in local zizmor reproduction",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/103",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/103",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/103",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/103.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/103.patch",
+      "merged_at": "2026-10-10T09:25:58Z"
+    }
+  },
+  {
+    "number": 102,
+    "title": "zizmor reproduce command misses .github/dependabot.yml that the action audits",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/102",
+    "pull_request": null
+  },
+  {
+    "number": 101,
+    "title": "fix: count replacement changelog fragments as additions",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/101",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/101",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/101",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/101.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/101.patch",
+      "merged_at": "2026-10-07T17:55:59Z"
+    }
+  },
+  {
+    "number": 100,
+    "title": "validate_changeset.py misses a new fragment that replaces a pending one: --find-renames pairs them as a rename",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/100",
+    "pull_request": null
+  },
+  {
+    "number": 99,
+    "title": "fix(ci): harden workflow audits and recover partial releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/99",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/99",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/99",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/99.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/99.patch",
+      "merged_at": "2026-10-07T07:11:50Z"
+    }
+  },
+  {
+    "number": 98,
+    "title": "Address all 3 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/98",
+    "pull_request": null
+  },
+  {
+    "number": 97,
+    "title": "fix: enforce new changelog fragments against the PR merge base",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/97",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/97",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/97",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/97.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/97.patch",
+      "merged_at": "2026-10-07T01:27:47Z"
+    }
+  },
+  {
+    "number": 96,
+    "title": "A PyPI lag over ~100 s leaves the release permanently red: the smoke test is the only wait, the gate checks the tag, and the publish has no skip-existing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/96",
+    "pull_request": null
+  },
+  {
+    "number": 95,
+    "title": "min-confidence: medium hides 22 template-injection findings in release.yml, and secretlint is installed unpinned",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/95",
+    "pull_request": null
+  },
+  {
+    "number": 94,
+    "title": "Git default-branch hint still printed in docs.yml, security.yml and workflows.yml",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/94",
+    "pull_request": null
+  },
+  {
+    "number": 93,
+    "title": "Changelog validator returns success with source changes and no fragment, contrary to its documented exit contract",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/93",
+    "pull_request": null
+  },
+  {
+    "number": 92,
+    "title": "fix(ci): pin Ubuntu 24.04 and recover transient link failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/92",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/92",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/92",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/92.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/92.patch",
+      "merged_at": "2026-10-05T10:07:58Z"
+    }
+  },
+  {
+    "number": 91,
+    "title": "Address all 2 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/91",
+    "pull_request": null
+  },
+  {
+    "number": 90,
+    "title": "Broken Link Checker: github.com 503 throttling is treated as a final broken link (false positive)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/90",
+    "pull_request": null
+  },
+  {
+    "number": 89,
+    "title": "CI: pin Ubuntu 24.04 before ubuntu-latest migrates to Ubuntu 26 (26 uses; js#193 equivalent)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/89",
+    "pull_request": null
+  },
+  {
+    "number": 88,
+    "title": "fix(ci): correct manual release notes and upgrade artifact downloads",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/88",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/88",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/88",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/88.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/88.patch",
+      "merged_at": "2026-10-05T09:46:11Z"
+    }
+  },
+  {
+    "number": 87,
+    "title": "Address all 2 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/87",
+    "pull_request": null
+  },
+  {
+    "number": 86,
+    "title": "Update download-artifact v7 to eliminate Node DEP0005 release warning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/86",
+    "pull_request": null
+  },
+  {
+    "number": 85,
+    "title": "Manual release writes changelog heading `patch`/`minor`/`major` instead of the released version",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/85",
+    "pull_request": null
+  },
+  {
+    "number": 84,
+    "title": "Prevent CI false negatives in cancellation, budgets, and release logs (#80-#82)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/84",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/84",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/84",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/84.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/84.patch",
+      "merged_at": "2026-09-15T16:23:25Z"
+    }
+  },
+  {
+    "number": 83,
+    "title": "Address all 3 open issues in link-foundation/python-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/83",
+    "pull_request": null
+  },
+  {
+    "number": 82,
+    "title": "Text a pull request wrote is printed to the CI log unbracketed, so a changeset quoting `##[error]` annotates the run — and can also switch off command processing or mask arbitrary text",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/82",
+    "pull_request": null
+  },
+  {
+    "number": 81,
+    "title": "`run-with-budget-warning.sh` reports a command as finished while its own children keep running, and the survivors hold the step open until `timeout-minutes` cancels the job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/81",
+    "pull_request": null
+  },
+  {
+    "number": 80,
+    "title": "`check-pipeline-status.sh` excuses every cancellation in a superseded run, including jobs whose `cancel-in-progress` is `false` and which no supersede could have reached",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/80",
+    "pull_request": null
+  },
+  {
+    "number": 79,
+    "title": "Deliver all open pipeline issues (#66-#78)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/79",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/79",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/79",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/79.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/79.patch",
+      "merged_at": "2026-09-09T11:35:49Z"
+    }
+  },
+  {
+    "number": 78,
+    "title": "Link checker relies on --max-retries, which cannot cover a connection reset during connect: a healthy URL fails the run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/78",
+    "pull_request": null
+  },
+  {
+    "number": 77,
+    "title": "`release.yml` first exercises PyPI trusted publishing and `DOCKERHUB_TOKEN` at publish time, up to 85 capped minutes into the run, so a misconfigured publisher costs the whole build (no `release-preflight` job)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/77",
+    "pull_request": null
+  },
+  {
+    "number": 76,
+    "title": "The zizmor job leaves `version:` at its default and documents a version the action cannot install; `zizmor-action@v0.6.2`'s `latest` is frozen at 1.29.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/76",
+    "pull_request": null
+  },
+  {
+    "number": 75,
+    "title": "`.github/zizmor.yml` declares `'*': hash-pin`, but the actionlint container is pinned by tag; `unpinned-uses` only covers *action* references and the `unpinned-images` audit that covers container references is Pedantic-persona",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/75",
+    "pull_request": null
+  },
+  {
+    "number": 74,
+    "title": "CI/CD: prove the release can be published before building it (preflight credentials on main)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/74",
+    "pull_request": null
+  },
+  {
+    "number": 73,
+    "title": "version_and_commit.py: git push to main has no rebase-retry, so any concurrent write ends the release after the version bump is committed",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/73",
+    "pull_request": null
+  },
+  {
+    "number": 72,
+    "title": "Principle 12 is unimplemented: no job reads any documentation file, and check_file_size.py skips .md entirely",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/72",
+    "pull_request": null
+  },
+  {
+    "number": 71,
+    "title": "actionlint is pinned to 1.7.7: it cannot report a `paths:` filter that silently matches nothing, and rejects runner labels GitHub already provides",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/71",
+    "pull_request": null
+  },
+  {
+    "number": 70,
+    "title": "simulate-fresh-merge.sh: one transient git fetch failure fails the whole job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/70",
+    "pull_request": null
+  },
+  {
+    "number": 69,
+    "title": "check-pipeline-status.sh is wired into release.yml only, and cannot tell a superseded run from a timeout on main",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/69",
+    "pull_request": null
+  },
+  {
+    "number": 68,
+    "title": "audit_dependencies.py audits pip itself (false positive) and swallows the advisory table on the run that finds something",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/68",
+    "pull_request": null
+  },
+  {
+    "number": 67,
+    "title": "release.yml reads the version with a table-blind grep: a `version` key in any other pyproject.toml table breaks the release step",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/67",
+    "pull_request": null
+  },
+  {
+    "number": 66,
+    "title": "docker/build-push-action writes to the default GitHub Actions cache scope, so separate builds overwrite each other and crowd out actions/cache entries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/66",
+    "pull_request": null
+  },
+  {
+    "number": 65,
+    "title": "ci: audit workflows with zizmor, harden checkouts and action pins",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/65",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/65",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/65",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/65.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/65.patch",
+      "merged_at": "2026-09-03T19:55:53Z"
+    }
+  },
+  {
+    "number": 64,
+    "title": "workflows.yml runs actionlint but not zizmor: 17 checkouts persist credentials and pypa/gh-action-pypi-publish@release/v1 is unpinned",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/64",
+    "pull_request": null
+  },
+  {
+    "number": 63,
+    "title": "fix(ci): remove unsupported concurrency queue key and lint workflows",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/63",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/63",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/63",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/63.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/63.patch",
+      "merged_at": "2026-08-28T10:58:44Z"
+    }
+  },
+  {
+    "number": 62,
+    "title": "release.yml still has the unsupported queue: max concurrency key (fixed in rust#113 and js#117)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/62",
+    "pull_request": null
+  },
+  {
+    "number": 61,
+    "title": "Give long pipeline steps their own execution budget so a timeout reports `failure`, not `cancelled`",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/61",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/61",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/61",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/61.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/61.patch",
+      "merged_at": "2026-08-20T05:11:39Z"
+    }
+  },
+  {
+    "number": 60,
+    "title": "`timeout-minutes` alone lets a slow job report `cancelled` instead of `failed`, and no step in the pipeline owns a deadline",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/60",
+    "pull_request": null
+  },
+  {
+    "number": 59,
+    "title": "Add continuous vulnerability auditing for Python dependencies",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/59",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/59",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/59",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/59.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/59.patch",
+      "merged_at": "2026-08-16T00:22:32Z"
+    }
+  },
+  {
+    "number": 58,
+    "title": "Add continuous vulnerability auditing for resolved Python dependencies",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/58",
+    "pull_request": null
+  },
+  {
+    "number": 57,
+    "title": "fix(ci): fail archived broken live links",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/57",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/57",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/57",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/57.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/57.patch",
+      "merged_at": "2026-08-12T08:36:23Z"
+    }
+  },
+  {
+    "number": 56,
+    "title": "feat(ci): publish multi-architecture Docker images",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/56",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/56",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/56",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/56.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/56.patch",
+      "merged_at": "2026-08-12T08:33:44Z"
+    }
+  },
+  {
+    "number": 55,
+    "title": "Template publishes single-architecture Docker images (no linux/arm64)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/55",
+    "pull_request": null
+  },
+  {
+    "number": 54,
+    "title": "Broken link workflow passes when dead URLs have archives",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/54",
+    "pull_request": null
+  },
+  {
+    "number": 53,
+    "title": "fix(ci): expose jobs cancelled by timeouts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/53",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/53",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/53",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/53.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/53.patch",
+      "merged_at": "2026-08-09T03:46:00Z"
+    }
+  },
+  {
+    "number": 52,
+    "title": "Add broken-link validation with Web Archive fallback",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/52",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/52",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/52",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/52.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/52.patch",
+      "merged_at": "2026-08-09T02:40:04Z"
+    }
+  },
+  {
+    "number": 51,
+    "title": "Add CodeQL and dependency review security scanning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/51",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/51",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/51",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/51.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/51.patch",
+      "merged_at": "2026-08-09T01:43:51Z"
+    }
+  },
+  {
+    "number": 50,
+    "title": "release.yml: a job killed by timeout-minutes is reported as 'cancelled', so timeouts silently pass CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/50",
+    "pull_request": null
+  },
+  {
+    "number": 49,
+    "title": "Port the links.yml broken-link checker from the JS template (no link validation in CI)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/49",
+    "pull_request": null
+  },
+  {
+    "number": 48,
+    "title": "Add CI security scanning: CodeQL (code + GitHub Actions workflows) and dependency-review",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/48",
+    "pull_request": null
+  },
+  {
+    "number": 47,
+    "title": "fix: pin mypy below 2.0 for Python 3.9",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/47",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/47",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/47",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/47.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/47.patch",
+      "merged_at": "2026-08-02T20:47:10Z"
+    }
+  },
+  {
+    "number": 46,
+    "title": "Fix changelog check injection and enforce fragments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/46",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/46",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/46",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/46.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/46.patch",
+      "merged_at": "2026-08-02T20:38:59Z"
+    }
+  },
+  {
+    "number": 45,
+    "title": "Changelog check interpolates `github.base_ref` into a shell body, and can never fail",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/45",
+    "pull_request": null
+  },
+  {
+    "number": 44,
+    "title": "Pin mypy below 2.0 while the template targets Python 3.9",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/44",
+    "pull_request": null
+  },
+  {
+    "number": 43,
+    "title": "fix(ci): harden release inputs and serialize writes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/43",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/43",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/43",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/43.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/43.patch",
+      "merged_at": "2026-08-01T16:48:46Z"
+    }
+  },
+  {
+    "number": 42,
+    "title": "Harden workflow_dispatch inputs and separate check/write concurrency",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/42",
+    "pull_request": null
+  },
+  {
+    "number": 41,
+    "title": "Fix excluded-path change detection for pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/41",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/41",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/41",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/41.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/41.patch",
+      "merged_at": "2026-07-27T04:33:46Z"
+    }
+  },
+  {
+    "number": 40,
+    "title": "CI: excluded paths bypass change detection on direct pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/40",
+    "pull_request": null
+  },
+  {
+    "number": 39,
+    "title": "Harden pull request CI validation",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/39",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/39",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/39",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/39.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/39.patch",
+      "merged_at": "2026-07-22T21:44:13Z"
+    }
+  },
+  {
+    "number": 38,
+    "title": "Fix Codecov v7 coverage file input",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/38",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/38",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/38",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/38.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/38.patch",
+      "merged_at": "2026-07-22T21:31:07Z"
+    }
+  },
+  {
+    "number": 37,
+    "title": "Restrict release workflow token permissions",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/37",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/37",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/37",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/37.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/37.patch",
+      "merged_at": "2026-07-22T21:20:24Z"
+    }
+  },
+  {
+    "number": 36,
+    "title": "Upgrade setup-python and Codecov actions for Node 24 runners",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/36",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/36",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/36",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/36.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/36.patch",
+      "merged_at": "2026-07-22T21:08:12Z"
+    }
+  },
+  {
+    "number": 35,
+    "title": "CI: contradictory always() && !cancelled() guards, no Docker PR gate, missing fresh-merge simulation and secrets scan",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/35",
+    "pull_request": null
+  },
+  {
+    "number": 34,
+    "title": "codecov/codecov-action pinned to deprecated @v4 (current is v7)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/34",
+    "pull_request": null
+  },
+  {
+    "number": 33,
+    "title": "release.yml has no top-level permissions: block, so jobs inherit the default GITHUB_TOKEN scope",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/33",
+    "pull_request": null
+  },
+  {
+    "number": 32,
+    "title": "Upgrade setup-python and Codecov actions for Node 24 runners",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/32",
+    "pull_request": null
+  },
+  {
+    "number": 31,
+    "title": "Suppress Git default-branch checkout warning in release workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/31",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/31",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/31",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/31.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/31.patch",
+      "merged_at": "2026-07-03T16:58:25Z"
+    }
+  },
+  {
+    "number": 30,
+    "title": "fix(docs): gate GitHub Pages deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/30",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/30",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/30",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/30.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/30.patch",
+      "merged_at": "2026-07-03T16:15:55Z"
+    }
+  },
+  {
+    "number": 29,
+    "title": "fix(ci): gate Codecov upload on token",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/29",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/29",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/29",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/29.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/29.patch",
+      "merged_at": "2026-07-03T15:52:58Z"
+    }
+  },
+  {
+    "number": 28,
+    "title": "Suppress Git default-branch checkout warning in release workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/28",
+    "pull_request": null
+  },
+  {
+    "number": 27,
+    "title": "Gate Codecov upload to avoid hidden coverage failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/27",
+    "pull_request": null
+  },
+  {
+    "number": 26,
+    "title": "Make GitHub Pages deployment opt-in until Pages is configured",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/26",
+    "pull_request": null
+  },
+  {
+    "number": 25,
+    "title": "Add warning annotations to Python file-size check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/25",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/25",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/25",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/25.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/25.patch",
+      "merged_at": "2026-06-28T19:25:08Z"
+    }
+  },
+  {
+    "number": 24,
+    "title": "Add warning threshold annotations to file size check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/24",
+    "pull_request": null
+  },
+  {
+    "number": 23,
+    "title": "Support Python releases in multi-language monorepos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/23",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/23",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/23",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/23.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/23.patch",
+      "merged_at": "2026-06-14T10:53:11Z"
+    }
+  },
+  {
+    "number": 22,
+    "title": "fix(ci): smoke test published PyPI package before release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/22",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/22",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/22",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/22.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/22.patch",
+      "merged_at": "2026-06-14T10:50:03Z"
+    }
+  },
+  {
+    "number": 21,
+    "title": "Support multi-language monorepos: auto-detect layout, namespace release tags/titles, badge the artifact",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/21",
+    "pull_request": null
+  },
+  {
+    "number": 20,
+    "title": "Release pipeline lacks an install-from-package smoke test (indexing check is not enough)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/20",
+    "pull_request": null
+  },
+  {
+    "number": 19,
+    "title": "fix: prevent manual release skip when detect-changes is skipped",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/19",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/19",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/19",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/19.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/19.patch",
+      "merged_at": "2026-06-09T11:37:44Z"
+    }
+  },
+  {
+    "number": 18,
+    "title": "Manual release can be skipped after workflow_dispatch skips detect-changes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/18",
+    "pull_request": null
+  },
+  {
+    "number": 17,
+    "title": "fix(ci): cap GitHub release notes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/17",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/17",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/17",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/17.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/17.patch",
+      "merged_at": "2026-06-04T18:11:51Z"
+    }
+  },
+  {
+    "number": 16,
+    "title": "Cap generated GitHub release notes before release creation",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/16",
+    "pull_request": null
+  },
+  {
+    "number": 15,
+    "title": "Docs: guard current GitHub Actions pins",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/15",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/15",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/15",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/15.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/15.patch",
+      "merged_at": "2026-05-29T23:10:51Z"
+    }
+  },
+  {
+    "number": 14,
+    "title": "CI: harden release and docs workflows",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/14",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/14",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/14",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/14.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/14.patch",
+      "merged_at": "2026-05-29T22:38:43Z"
+    }
+  },
+  {
+    "number": 13,
+    "title": "docs: track preview regeneration parity",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/13",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/13",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/13",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/13.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/13.patch",
+      "merged_at": "2026-05-29T22:37:06Z"
+    }
+  },
+  {
+    "number": 12,
+    "title": "docs.yml: bump outdated GitHub Actions (checkout@v4, upload-pages-artifact@v3, deploy-pages@v4) to match the rest of the template fleet",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/12",
+    "pull_request": null
+  },
+  {
+    "number": 11,
+    "title": "CI: release.yml uses outdated action versions, lacks timeout-minutes on every job, and uses literal cancel-in-progress: true",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/11",
+    "pull_request": null
+  },
+  {
+    "number": 10,
+    "title": "feat(docs): add Sphinx + GitHub Pages deploy workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/10",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/10",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/10",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/10.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/10.patch",
+      "merged_at": "2026-05-15T23:09:25Z"
+    }
+  },
+  {
+    "number": 9,
+    "title": "Track parity for browser-commander preview-regeneration pattern",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/9",
+    "pull_request": null
+  },
+  {
+    "number": 8,
+    "title": "Add GitHub Pages docs deployment workflow (parity with JS/Rust templates)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/8",
+    "pull_request": null
+  },
+  {
+    "number": 7,
+    "title": "fix(ci): improve GitHub release metadata",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/7",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/7",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/7",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/7.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/7.patch",
+      "merged_at": "2026-05-09T20:45:06Z"
+    }
+  },
+  {
+    "number": 6,
+    "title": "create_github_release.py sets release title to bare \"v${version}\" and never adds a PyPI badge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/6",
+    "pull_request": null
+  },
+  {
+    "number": 5,
+    "title": "fix(ci): Remove CI/CD check differences between PR and push events",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/5",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/5",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/5",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/5.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/5.patch",
+      "merged_at": "2025-12-29T14:04:40Z"
+    }
+  },
+  {
+    "number": 4,
+    "title": "Apply best practices from https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/4",
+    "pull_request": null
+  },
+  {
+    "number": 3,
+    "title": "Переписать схему, которая в корне schemas.py с учетом pydantic",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/3",
+    "pull_request": null
+  },
+  {
+    "number": 2,
+    "title": "feat: Create Python AI-driven development pipeline template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/2",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/python-ai-driven-development-pipeline-template/pulls/2",
+      "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/2",
+      "diff_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/2.diff",
+      "patch_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/pull/2.patch",
+      "merged_at": "2025-12-18T22:22:03Z"
+    }
+  },
+  {
+    "number": 1,
+    "title": "Make similar template to https://github.com/link-foundation/js-ai-driven-development-pipeline-template by for Python",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/1",
+    "pull_request": null
+  }
+]

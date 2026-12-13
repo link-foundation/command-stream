@@ -1,0 +1,2956 @@
+[
+  {
+    "number": 320,
+    "title": "Cargo.lock pins yanked serde 1.0.229; cargo-audit denies the Security runs",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/320",
+    "pull_request": null
+  },
+  {
+    "number": 319,
+    "title": "chore(deps): bump the actions group across 1 directory with 4 updates",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/319",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/319",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/319",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/319.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/319.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 318,
+    "title": "chore(deps-dev): bump uv from 0.13.8 to 0.13.13",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/318",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/318",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/318",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/318.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/318.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 317,
+    "title": "chore(deps): bump rust from 1.100.0-slim to 1.100.1-slim in /examples/javascript-first",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/317",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/317",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/317",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/317.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/317.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 316,
+    "title": "[WIP] Address all 8 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/316",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/316",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/316",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/316.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/316.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 315,
+    "title": "Address all 8 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/315",
+    "pull_request": null
+  },
+  {
+    "number": 314,
+    "title": "Retry transient npm registry failures in CI installs",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/314",
+    "pull_request": null
+  },
+  {
+    "number": 313,
+    "title": "Report Docker Hub token endpoint HTTP 401 as a credential rejection",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/313",
+    "pull_request": null
+  },
+  {
+    "number": 312,
+    "title": "Update locked serde_json to clear RUSTSEC-2026-0649 and RUSTSEC-2026-0650",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/312",
+    "pull_request": null
+  },
+  {
+    "number": 311,
+    "title": "Isolate pipx storage for the pedantic zizmor audit",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/311",
+    "pull_request": null
+  },
+  {
+    "number": 310,
+    "title": "Retry transient GitHub artifact lookup failures in CI",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/310",
+    "pull_request": null
+  },
+  {
+    "number": 309,
+    "title": "A staged GitHub release can satisfy stable release completion",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/309",
+    "pull_request": null
+  },
+  {
+    "number": 308,
+    "title": "Catch-all Actions group can hide new Dependabot updates while a group PR is open",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/308",
+    "pull_request": null
+  },
+  {
+    "number": 307,
+    "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/307",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/307",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/307",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/307.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/307.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 306,
+    "title": "chore(deps-dev): bump uv from 0.13.8 to 0.13.10",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/306",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/306",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/306",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/306.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/306.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 305,
+    "title": "chore(deps): bump toml from 1.2.1+spec-1.1.0 to 1.2.3+spec-1.1.0",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/305",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/305",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/305",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/305.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/305.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 304,
+    "title": "chore(deps): bump clap from 4.6.7 to 4.6.10",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/304",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/304",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/304",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/304.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/304.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 303,
+    "title": "chore(deps): bump rust from `e9d95b7` to `24516ae` in /examples/javascript-first",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/303",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/303",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/303",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/303.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/303.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 302,
+    "title": "Select full CodeQL analysis when a pull request reaches the compare API file limit",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/302",
+    "pull_request": null
+  },
+  {
+    "number": 301,
+    "title": "fix(ci): require verified change and security scan evidence",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/301",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/301",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/301",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/301.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/301.patch",
+      "merged_at": "2026-12-04T22:23:16Z"
+    }
+  },
+  {
+    "number": 300,
+    "title": "Address all 5 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/300",
+    "pull_request": null
+  },
+  {
+    "number": 299,
+    "title": "Dependency graph probe can skip security review after an inconclusive API response",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/299",
+    "pull_request": null
+  },
+  {
+    "number": 298,
+    "title": "Security scans start on archive placeholder-only changes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/298",
+    "pull_request": null
+  },
+  {
+    "number": 297,
+    "title": "SARIF-only CodeQL gate misses path-export errors and omitted findings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/297",
+    "pull_request": null
+  },
+  {
+    "number": 296,
+    "title": "CodeQL TRAP caching has no single-writer boundary for schedules and reruns",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/296",
+    "pull_request": null
+  },
+  {
+    "number": 295,
+    "title": "Incremental change detection accepts workflow success without successful code jobs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/295",
+    "pull_request": null
+  },
+  {
+    "number": 294,
+    "title": "fix(ci): harden release preflight, Git pushes, and Cargo caches",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/294",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/294",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/294",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/294.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/294.patch",
+      "merged_at": "2026-12-04T04:31:08Z"
+    }
+  },
+  {
+    "number": 293,
+    "title": "Address all 3 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/293",
+    "pull_request": null
+  },
+  {
+    "number": 292,
+    "title": "chore(deps): bump the actions group across 1 directory with 2 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/292",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/292",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/292",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/292.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/292.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 291,
+    "title": "Avoid archiving full debug targets when sccache already holds the compiler output",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/291",
+    "pull_request": null
+  },
+  {
+    "number": 290,
+    "title": "Publish the verified version commit and its tag in one atomic Git update",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/290",
+    "pull_request": null
+  },
+  {
+    "number": 289,
+    "title": "Report registry upload cancellation separately from Docker Hub write access",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/289",
+    "pull_request": null
+  },
+  {
+    "number": 288,
+    "title": "fix(ci): harden validation and release gates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/288",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/288",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/288",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/288.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/288.patch",
+      "merged_at": "2026-12-03T23:32:18Z"
+    }
+  },
+  {
+    "number": 287,
+    "title": "Address all 13 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/287",
+    "pull_request": null
+  },
+  {
+    "number": 286,
+    "title": "Pre-commit hooks run only locally; CI never runs them, so web edits on main bypass them",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/286",
+    "pull_request": null
+  },
+  {
+    "number": 285,
+    "title": "npm and pip lockfiles are never audited on a schedule, so newly published advisories go unnoticed",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/285",
+    "pull_request": null
+  },
+  {
+    "number": 284,
+    "title": "Stale taiki-e/install-action pin warns on every Security run (cargo-audit 0.23.0 unknown; #258 unmerged)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/284",
+    "pull_request": null
+  },
+  {
+    "number": 283,
+    "title": "Handled crates.io trusted-publishing fallback raises a failure annotation on every release run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/283",
+    "pull_request": null
+  },
+  {
+    "number": 282,
+    "title": "A failed dependency audit must block release creation and publication",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/282",
+    "pull_request": null
+  },
+  {
+    "number": 281,
+    "title": "chore(deps-dev): bump uv from 0.13.8 to 0.13.9",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/281",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/281",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/281",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/281.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/281.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 280,
+    "title": "chore(deps): bump walkdir from 2.5.0 to 2.5.1",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/280",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/280",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/280",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/280.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/280.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 279,
+    "title": "chore(deps): bump toml from 1.2.1+spec-1.1.0 to 1.2.2+spec-1.1.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/279",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/279",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/279",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/279.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/279.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 278,
+    "title": "chore(deps): bump regex from 1.13.1 to 1.13.2",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/278",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/278",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/278",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/278.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/278.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 277,
+    "title": "chore(deps): bump clap from 4.6.7 to 4.6.10",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/277",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/277",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/277",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/277.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/277.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 276,
+    "title": "chore(deps): bump rust-toolchain from 1.100.0 to 1.100.1",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/276",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/276",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/276",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/276.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/276.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 275,
+    "title": "Keep default-branch checks for each commit and preserve manual runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/275",
+    "pull_request": null
+  },
+  {
+    "number": 274,
+    "title": "download-artifact adapter: a pattern that matches exactly one artifact is extracted flat, without its <name>/ folder",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/274",
+    "pull_request": null
+  },
+  {
+    "number": 273,
+    "title": "One transient GitHub API failure fails CI jobs: gh helpers do not retry (5xx, connection reset, \"unexpected end of JSON input\")",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/273",
+    "pull_request": null
+  },
+  {
+    "number": 272,
+    "title": "detect-code-changes: re-runs every PR job after a .gitkeep or docs-only push; port the JS template's verified push range",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/272",
+    "pull_request": null
+  },
+  {
+    "number": 271,
+    "title": "[rust template] MSRV test leg runs Rust 1.100.0, not 1.85.0 — `rust-toolchain.toml` overrides the matrix toolchain",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/271",
+    "pull_request": null
+  },
+  {
+    "number": 270,
+    "title": "[rust template] Release scripts declare unused dependencies — cargo 1.100 `unused_dependencies` warnings in Release Script Tests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/270",
+    "pull_request": null
+  },
+  {
+    "number": 269,
+    "title": "Resolve Secretlint dependency scores below the Dependency Review threshold",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/269",
+    "pull_request": null
+  },
+  {
+    "number": 268,
+    "title": "Package-size guard ignores Cargo target-directory configuration and workspace roots",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/268",
+    "pull_request": null
+  },
+  {
+    "number": 267,
+    "title": "fix: require complete release validation and prevent GitHub CLI deadlocks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/267",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/267",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/267",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/267.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/267.patch",
+      "merged_at": "2026-11-23T00:48:32Z"
+    }
+  },
+  {
+    "number": 266,
+    "title": "Address all 5 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/266",
+    "pull_request": null
+  },
+  {
+    "number": 265,
+    "title": "Release creator can deadlock while writing stdin before draining child output",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/265",
+    "pull_request": null
+  },
+  {
+    "number": 264,
+    "title": "Crate waiter accepts malformed or unrelated HTTP 200 responses as confirmed availability",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/264",
+    "pull_request": null
+  },
+  {
+    "number": 263,
+    "title": "Reject non-ASCII whitespace when closing changelog code fences",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/263",
+    "pull_request": null
+  },
+  {
+    "number": 262,
+    "title": "File-size gate exits successfully after unreadable files or traversal errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/262",
+    "pull_request": null
+  },
+  {
+    "number": 261,
+    "title": "Workspace discovery silently skips unreadable member manifests and can choose the wrong release package",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/261",
+    "pull_request": null
+  },
+  {
+    "number": 260,
+    "title": "fix(ci): align test timeout docs and paginate runner annotations",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/260",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/260",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/260",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/260.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/260.patch",
+      "merged_at": "2026-11-21T23:51:09Z"
+    }
+  },
+  {
+    "number": 259,
+    "title": "Address all 2 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/259",
+    "pull_request": null
+  },
+  {
+    "number": 258,
+    "title": "chore(deps): bump taiki-e/install-action from 2.90.3 to 2.90.7 in the actions group across 1 directory",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/258",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/258",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/258",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/258.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/258.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 257,
+    "title": "Runner recovery misses acquisition annotations beyond the first API page",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/257",
+    "pull_request": null
+  },
+  {
+    "number": 256,
+    "title": "README test-matrix timeout guarantee disagrees with 30-minute job and 900-second budget",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/256",
+    "pull_request": null
+  },
+  {
+    "number": 255,
+    "title": "fix: preserve existing manual changelog fragments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/255",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/255",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/255",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/255.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/255.patch",
+      "merged_at": "2026-11-21T02:35:44Z"
+    }
+  },
+  {
+    "number": 254,
+    "title": "Manual fragment creation can overwrite an existing fragment or symlink target",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/254",
+    "pull_request": null
+  },
+  {
+    "number": 253,
+    "title": "fix(ci): make Pages opt-in and repair Cargo audits and desktop checksums",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/253",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/253",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/253",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/253.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/253.patch",
+      "merged_at": "2026-11-20T06:16:56Z"
+    }
+  },
+  {
+    "number": 252,
+    "title": "Address all 3 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/252",
+    "pull_request": null
+  },
+  {
+    "number": 251,
+    "title": "Desktop checksum step hashes its own incomplete output and stale fragments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/251",
+    "pull_request": null
+  },
+  {
+    "number": 250,
+    "title": "Cargo audit reads only the root Cargo.lock; examples/javascript-first/Cargo.lock (and any nested lockfile) is never audited",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/250",
+    "pull_request": null
+  },
+  {
+    "number": 249,
+    "title": "CI: Deploy Rust Documentation fails on every push to main when Pages is not enabled, while pull requests pass",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/249",
+    "pull_request": null
+  },
+  {
+    "number": 248,
+    "title": "chore(deps): update all ecosystems and repair dependency CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/248",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/248",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/248",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/248.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/248.patch",
+      "merged_at": "2026-11-14T06:24:51Z"
+    }
+  },
+  {
+    "number": 247,
+    "title": "Update all dependencies in all languages to their latest versions",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/247",
+    "pull_request": null
+  },
+  {
+    "number": 246,
+    "title": "chore(deps): bump the actions group with 6 updates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/246",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/246",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/246",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/246.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/246.patch",
+      "merged_at": "2026-11-14T04:29:15Z"
+    }
+  },
+  {
+    "number": 245,
+    "title": "chore(deps): bump clap from 4.5.60 to 4.6.7",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/245",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/245",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/245",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/245.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/245.patch",
+      "merged_at": "2026-11-14T04:29:12Z"
+    }
+  },
+  {
+    "number": 244,
+    "title": "chore(deps): bump lino-arguments from 0.3.0 to 0.5.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/244",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/244",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/244",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/244.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/244.patch",
+      "merged_at": "2026-11-14T04:29:08Z"
+    }
+  },
+  {
+    "number": 243,
+    "title": "chore(deps): bump serde_json from 1.0.150 to 1.0.154",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/243",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/243",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/243",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/243.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/243.patch",
+      "merged_at": "2026-11-14T04:29:05Z"
+    }
+  },
+  {
+    "number": 242,
+    "title": "chore(deps): bump toml from 0.8.23 to 1.2.1+spec-1.1.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/242",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/242",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/242",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/242.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/242.patch",
+      "merged_at": "2026-11-14T04:29:02Z"
+    }
+  },
+  {
+    "number": 241,
+    "title": "chore(deps): bump regex from 1.12.3 to 1.13.1",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/241",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/241",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/241",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/241.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/241.patch",
+      "merged_at": "2026-11-14T04:28:58Z"
+    }
+  },
+  {
+    "number": 240,
+    "title": "fix(ci): maintain Docker pins and enforce Dependabot coverage",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/240",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/240",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/240",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/240.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/240.patch",
+      "merged_at": "2026-11-14T02:01:14Z"
+    }
+  },
+  {
+    "number": 239,
+    "title": "examples/javascript-first/Dockerfile pins rust:1.96.0 and nothing reports the stale base image",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/239",
+    "pull_request": null
+  },
+  {
+    "number": 238,
+    "title": "fix(ci): preserve complete validation and independent sibling releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/238",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/238",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/238",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/238.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/238.patch",
+      "merged_at": "2026-11-13T09:30:28Z"
+    }
+  },
+  {
+    "number": 237,
+    "title": "Address all 3 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/237",
+    "pull_request": null
+  },
+  {
+    "number": 236,
+    "title": "CI gates: lychee timeouts pass, CodeQL output is unquoted, PR runs evict main's caches, .mjs files skip the size check, and release sync rejects sibling-language releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/236",
+    "pull_request": null
+  },
+  {
+    "number": 235,
+    "title": "detect-code-changes.rs classifies a PR by its last commit only, so code jobs skip after a docs-only last commit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/235",
+    "pull_request": null
+  },
+  {
+    "number": 234,
+    "title": "ShellCheck job prints a pipx \"already on your PATH\" warning on every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/234",
+    "pull_request": null
+  },
+  {
+    "number": 233,
+    "title": "fix(ci): cancel superseded checks and preserve validated release source",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/233",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/233",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/233",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/233.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/233.patch",
+      "merged_at": "2026-11-09T15:39:56Z"
+    }
+  },
+  {
+    "number": 232,
+    "title": "Address all 2 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/232",
+    "pull_request": null
+  },
+  {
+    "number": 231,
+    "title": "Release synchronization can adopt source that its CI run never validated",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/231",
+    "pull_request": null
+  },
+  {
+    "number": 230,
+    "title": "Cancel superseded read-only checks on main while preserving active writers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/230",
+    "pull_request": null
+  },
+  {
+    "number": 229,
+    "title": "fix(ci): require complete link, CodeQL, secrets and Git evidence",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/229",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/229",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/229",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/229.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/229.patch",
+      "merged_at": "2026-11-06T22:02:37Z"
+    }
+  },
+  {
+    "number": 228,
+    "title": "CI gates drop adjacent lychee failures and accept CodeQL extraction errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/228",
+    "pull_request": null
+  },
+  {
+    "number": 227,
+    "title": "fix(ci): rerun jobs that never got a hosted runner and name them in the status gate",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/227",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/227",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/227",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/227.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/227.patch",
+      "merged_at": "2026-11-02T22:44:38Z"
+    }
+  },
+  {
+    "number": 226,
+    "title": "A macOS job that never gets a hosted runner fails the release gate and is never retried",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/226",
+    "pull_request": null
+  },
+  {
+    "number": 225,
+    "title": "fix(ci): make release and security checks require reliable evidence",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/225",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/225",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/225",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/225.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/225.patch",
+      "merged_at": "2026-10-30T00:05:50Z"
+    }
+  },
+  {
+    "number": 224,
+    "title": "Address all 7 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/224",
+    "pull_request": null
+  },
+  {
+    "number": 223,
+    "title": "Artifact downloads emit DEP0005 through the v8 ZIP extractor",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/223",
+    "pull_request": null
+  },
+  {
+    "number": 222,
+    "title": "Release changelog extraction treats version headings inside fenced examples as release boundaries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/222",
+    "pull_request": null
+  },
+  {
+    "number": 221,
+    "title": "Security workflow can pass while CodeQL reports unresolved findings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/221",
+    "pull_request": null
+  },
+  {
+    "number": 220,
+    "title": "Missing lychee report is reported as all_archived=true and exit 0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/220",
+    "pull_request": null
+  },
+  {
+    "number": 219,
+    "title": "check-web-archive.mjs reads a failed Wayback lookup (429, 5xx, dropped connection) as \"No archived version\" and tells the author to replace the link",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/219",
+    "pull_request": null
+  },
+  {
+    "number": 218,
+    "title": "check-release-needed.rs and version-and-commit.rs read a failed crates.io/GitHub lookup as \"not published\", so one dropped connection re-releases a published version",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/218",
+    "pull_request": null
+  },
+  {
+    "number": 217,
+    "title": "check-file-size.rs excludes files whose absolute path merely contains target or .git (src/retarget.rs, .github/**, any checkout named *target*)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/217",
+    "pull_request": null
+  },
+  {
+    "number": 216,
+    "title": "Repair release safety and add JavaScript-first validation",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/216",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/216",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/216",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/216.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/216.patch",
+      "merged_at": "2026-10-26T22:18:35Z"
+    }
+  },
+  {
+    "number": 215,
+    "title": "Address all 18 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/215",
+    "pull_request": null
+  },
+  {
+    "number": 214,
+    "title": "check-pipeline-status.sh cannot evaluate the github.ref cancel-in-progress expressions release.yml uses, so superseded PR runs still fail closed after #200",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/214",
+    "pull_request": null
+  },
+  {
+    "number": 213,
+    "title": "run-with-budget-warning.sh terminates commands up to a second before their budget: bash SECONDS is compared with -ge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/213",
+    "pull_request": null
+  },
+  {
+    "number": 212,
+    "title": "Standalone shell scripts are never shellchecked: 10 findings on main, including a trap that expands too early",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/212",
+    "pull_request": null
+  },
+  {
+    "number": 211,
+    "title": "LEGACY_SOURCE_LIMITS keep two files permanently inside the file-size warning band: two warnings on every CI run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/211",
+    "pull_request": null
+  },
+  {
+    "number": 210,
+    "title": "Git default-branch hint still printed in security.yml and workflows.yml",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/210",
+    "pull_request": null
+  },
+  {
+    "number": 209,
+    "title": "Pedantic zizmor pass runs without a token: offline mode on every run, online audits skipped",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/209",
+    "pull_request": null
+  },
+  {
+    "number": 208,
+    "title": "actions/deploy-pages@v5 prints the punycode DEP0040 deprecation on every Pages deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/208",
+    "pull_request": null
+  },
+  {
+    "number": 207,
+    "title": "Dependency Review fails every PR when the Dependency graph is disabled, and a naive probe mistakes rate limits and 5xx for a disabled graph",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/207",
+    "pull_request": null
+  },
+  {
+    "number": 206,
+    "title": "auto-release does not wait for coverage/docker-build/secrets-scan; bump_type has no default (HTTP 422); lychee cache never persisted; windows-latest unpinned",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/206",
+    "pull_request": null
+  },
+  {
+    "number": 205,
+    "title": "Publish the template crate (every repository created from it) to crates.io through trusted publishing (remove CARGO_TOKEN)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/205",
+    "pull_request": null
+  },
+  {
+    "number": 204,
+    "title": "detect-code-changes does not count shell scripts (.sh) as code, so a script-only PR skips the checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/204",
+    "pull_request": null
+  },
+  {
+    "number": 203,
+    "title": "simulate-fresh-merge.sh splits FRESH_MERGE_CHECKS on spaces, so a check like 'cargo test' runs 'cargo' and 'test' and reports a false semantic merge conflict",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/203",
+    "pull_request": null
+  },
+  {
+    "number": 202,
+    "title": "dtolnay/rust-toolchain is pinned before its input-handling fix (#187), and actions/checkout, cache, upload-artifact and download-artifact are a major behind or mixed",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/202",
+    "pull_request": null
+  },
+  {
+    "number": 201,
+    "title": "changelog-pr opens the release PR with GITHUB_TOKEN, so its pull_request run waits for approval and turns into a zero-job failure at merge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/201",
+    "pull_request": null
+  },
+  {
+    "number": 200,
+    "title": "pipeline-status gates pass github.sha and ref_name on pull_request, so every superseded PR run fails closed on refs/heads/<n>/merge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/200",
+    "pull_request": null
+  },
+  {
+    "number": 199,
+    "title": "queue: max was removed as unsupported, but GitHub documents it: restore it on writer jobs and ignore the actionlint message until rhysd/actionlint#654",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/199",
+    "pull_request": null
+  },
+  {
+    "number": 198,
+    "title": "Changeset check fails every Dependabot PR: exempt PRs authored by dependabot[bot]",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/198",
+    "pull_request": null
+  },
+  {
+    "number": 197,
+    "title": "Auto-detect native JavaScript counterparts and gate Rust workflows",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/197",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/197",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/197",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/197.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/197.patch",
+      "merged_at": "2026-11-02T21:34:30Z"
+    }
+  },
+  {
+    "number": 196,
+    "title": "Add reusable native JavaScript-first gate and single push gate policy",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/196",
+    "pull_request": null
+  },
+  {
+    "number": 195,
+    "title": "fix(ci): propagate release I/O failures and align zizmor inputs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/195",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/195",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/195",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/195.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/195.patch",
+      "merged_at": "2026-10-10T10:09:57Z"
+    }
+  },
+  {
+    "number": 194,
+    "title": "Address all 2 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/194",
+    "pull_request": null
+  },
+  {
+    "number": 193,
+    "title": "zizmor reproduce command misses .github/dependabot.yml that the action audits",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/193",
+    "pull_request": null
+  },
+  {
+    "number": 192,
+    "title": "Release helpers succeed when required GITHUB_OUTPUT writes fail",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/192",
+    "pull_request": null
+  },
+  {
+    "number": 191,
+    "title": "fix(ci): handle renames in changelog and code-change checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/191",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/191",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/191",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/191.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/191.patch",
+      "merged_at": "2026-10-07T18:08:46Z"
+    }
+  },
+  {
+    "number": 190,
+    "title": "Changelog fragment and code-change checks misread renames: a replaced fragment is missed and code moved out of src/ is not seen",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/190",
+    "pull_request": null
+  },
+  {
+    "number": 189,
+    "title": "fix: close all eleven CI and release defects",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/189",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/189",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/189",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/189.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/189.patch",
+      "merged_at": "2026-10-07T02:20:48Z"
+    }
+  },
+  {
+    "number": 188,
+    "title": "Address all 11 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/188",
+    "pull_request": null
+  },
+  {
+    "number": 187,
+    "title": "Link check fails on github.com 429 rate limits as if links were broken; CodeQL scans experiments/; crates.io wait leaves ~60 s margin",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/187",
+    "pull_request": null
+  },
+  {
+    "number": 186,
+    "title": "min-confidence: medium hides 12 zizmor findings in release.yml (2 implicit credential persistence), and secretlint is installed unpinned",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/186",
+    "pull_request": null
+  },
+  {
+    "number": 185,
+    "title": "release.yml runs the doc tests twice: cargo test --all-features already runs them, then cargo test --doc repeats them",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/185",
+    "pull_request": null
+  },
+  {
+    "number": 184,
+    "title": "Release writer can commit unrelated files already staged in the index",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/184",
+    "pull_request": null
+  },
+  {
+    "number": 183,
+    "title": "Cargo credential preflight uses the cookie-only /api/v1/me endpoint and rejects valid API tokens",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/183",
+    "pull_request": null
+  },
+  {
+    "number": 182,
+    "title": "PR guards accept manual version changes on release/* and edits to existing changelog fragments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/182",
+    "pull_request": null
+  },
+  {
+    "number": 181,
+    "title": "Cargo's own warnings never fail CI: RUSTFLAGS=-Dwarnings covers rustc lints only, so a manifest warning prints on every build behind a green check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/181",
+    "pull_request": null
+  },
+  {
+    "number": 180,
+    "title": "CI: pin Ubuntu 24.04 before ubuntu-latest migrates to Ubuntu 26 (34 uses; js#193 equivalent)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/180",
+    "pull_request": null
+  },
+  {
+    "number": 179,
+    "title": "install-rust-script.sh installs an unpinned rust-script: --locked pins its dependencies, not rust-script itself",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/179",
+    "pull_request": null
+  },
+  {
+    "number": 178,
+    "title": "No check that each job installs the tools it runs: deleting a job's rust-script install keeps every test green (shipped a release with no binaries downstream)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/178",
+    "pull_request": null
+  },
+  {
+    "number": 177,
+    "title": "publish-crate.rs uses deprecated `cargo publish --token` (also leaks token into argv)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/177",
+    "pull_request": null
+  },
+  {
+    "number": 176,
+    "title": "fix: close remaining CI false-negative paths",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/176",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/176",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/176",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/176.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/176.patch",
+      "merged_at": "2026-09-15T16:23:10Z"
+    }
+  },
+  {
+    "number": 175,
+    "title": "Address all 5 open issues in link-foundation/rust-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/175",
+    "pull_request": null
+  },
+  {
+    "number": 174,
+    "title": "Two PR checks read a failed `git diff` as \"nothing changed\" and exit 0, so a missing base ref turns both into a pass — and one of them says nothing at all",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/174",
+    "pull_request": null
+  },
+  {
+    "number": 173,
+    "title": "Text a pull request wrote is printed to the CI log unbracketed, so a changeset quoting `##[error]` annotates the run — and can also switch off command processing or mask arbitrary text",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/173",
+    "pull_request": null
+  },
+  {
+    "number": 172,
+    "title": "`run-with-budget-warning.sh` reports a command as finished while its own children keep running, and the survivors hold the step open until `timeout-minutes` cancels the job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/172",
+    "pull_request": null
+  },
+  {
+    "number": 171,
+    "title": "`check-pipeline-status.sh` excuses every cancellation in a superseded run, including jobs whose `cancel-in-progress` is `false` and which no supersede could have reached",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/171",
+    "pull_request": null
+  },
+  {
+    "number": 170,
+    "title": "`all_recovered` is computed from the re-asked subset alone, so a report holding one 404 and one connection reset ends the run green",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/170",
+    "pull_request": null
+  },
+  {
+    "number": 169,
+    "title": "Fix all open pipeline issues",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/169",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/169",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/169",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/169.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/169.patch",
+      "merged_at": "2026-09-09T07:57:43Z"
+    }
+  },
+  {
+    "number": 168,
+    "title": "Link checker relies on --max-retries, which cannot cover a connection reset during connect: a healthy URL fails the run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/168",
+    "pull_request": null
+  },
+  {
+    "number": 167,
+    "title": "`release.yml` first exercises `CARGO_TOKEN` and `DOCKERHUB_TOKEN` at publish time, 50 capped minutes into the run, so a revoked token costs the whole build (no `release-preflight` job)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/167",
+    "pull_request": null
+  },
+  {
+    "number": 166,
+    "title": "The zizmor job leaves `version:` at its default and documents a version the action cannot install; `zizmor-action@v0.6.2`'s `latest` is frozen at 1.29.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/166",
+    "pull_request": null
+  },
+  {
+    "number": 165,
+    "title": "`.github/zizmor.yml` declares `'*': hash-pin`, but the actionlint container is pinned by tag; `unpinned-uses` only covers *action* references and the `unpinned-images` audit that covers container references is Pedantic-persona",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/165",
+    "pull_request": null
+  },
+  {
+    "number": 164,
+    "title": "The `Audit committed Cargo.lock` step exits 0 on `unmaintained`, `unsound` and `yanked` findings; `--deny warnings` is what makes the gate a gate",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/164",
+    "pull_request": null
+  },
+  {
+    "number": 163,
+    "title": "CI/CD: prove the release can be published before building it (preflight credentials on main)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/163",
+    "pull_request": null
+  },
+  {
+    "number": 162,
+    "title": "version-and-commit.rs: push retry treats a GH006/GH013 ruleset rejection as a lost race, so it rebases three times and reports the wrong cause",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/162",
+    "pull_request": null
+  },
+  {
+    "number": 161,
+    "title": "Principle 12 is unimplemented: no job reads any documentation file, and check-file-size.rs skips .md entirely",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/161",
+    "pull_request": null
+  },
+  {
+    "number": 160,
+    "title": "actionlint is pinned to 1.7.7: `macos-15-intel` and `windows-11-arm` are reported as unknown labels, and a path filter that never matches is not reported at all",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/160",
+    "pull_request": null
+  },
+  {
+    "number": 159,
+    "title": "The version commit the release job pushes to `main` is never linted, formatted or tested — a broken release lands on the default branch and fails on the next contributor's PR",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/159",
+    "pull_request": null
+  },
+  {
+    "number": 158,
+    "title": "Remove the leaked hive-mind .gitkeep placeholder from the default branch",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/158",
+    "pull_request": null
+  },
+  {
+    "number": 157,
+    "title": "simulate-fresh-merge.sh: one transient git fetch failure fails the whole job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/157",
+    "pull_request": null
+  },
+  {
+    "number": 156,
+    "title": "check-pipeline-status.sh is wired into release.yml only, and cannot tell a superseded run from a timeout on main",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/156",
+    "pull_request": null
+  },
+  {
+    "number": 155,
+    "title": "rust-paths.rs reads Cargo.toml with a table-blind regex: a dependency's version can be published as the crate's version",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/155",
+    "pull_request": null
+  },
+  {
+    "number": 154,
+    "title": "docker/build-push-action writes to the default GitHub Actions cache scope, so separate builds overwrite each other and crowd out actions/cache entries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/154",
+    "pull_request": null
+  },
+  {
+    "number": 153,
+    "title": "run-with-budget-warning.sh counts poll iterations instead of elapsed time: a non-integer BUDGET_POLL_SECONDS disables enforcement entirely",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/153",
+    "pull_request": null
+  },
+  {
+    "number": 152,
+    "title": "fix(ci): run the release-script unit tests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/152",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/152",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/152",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/152.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/152.patch",
+      "merged_at": "2026-09-05T09:46:54Z"
+    }
+  },
+  {
+    "number": 151,
+    "title": "fix(ci): scope crates.io credentials to the publish steps",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/151",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/151",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/151",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/151.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/151.patch",
+      "merged_at": "2026-09-05T09:27:45Z"
+    }
+  },
+  {
+    "number": 150,
+    "title": "Release-script unit tests never run in CI; two of them do not compile",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/150",
+    "pull_request": null
+  },
+  {
+    "number": 149,
+    "title": "release.yml hands CARGO_REGISTRY_TOKEN to every job, including the pull-request jobs that run untrusted code",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/149",
+    "pull_request": null
+  },
+  {
+    "number": 148,
+    "title": "ci: audit workflows with zizmor and fix the defects it reports",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/148",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/148",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/148",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/148.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/148.patch",
+      "merged_at": "2026-09-03T19:50:57Z"
+    }
+  },
+  {
+    "number": 147,
+    "title": "workflows.yml runs actionlint but not zizmor: unpinned dtolnay/rust-toolchain@stable and persisted credentials go undetected",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/147",
+    "pull_request": null
+  },
+  {
+    "number": 146,
+    "title": "release.yml writer jobs use a workflow-scoped concurrency group, so main-writing jobs from another workflow are not serialized",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/146",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/146",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/146",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/146.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/146.patch",
+      "merged_at": "2026-09-02T07:53:17Z"
+    }
+  },
+  {
+    "number": 145,
+    "title": "release.yml writer jobs use a workflow-scoped concurrency group, so main-writing jobs from another workflow are not serialized",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/145",
+    "pull_request": null
+  },
+  {
+    "number": 144,
+    "title": "fix(release): stop reporting a throttled crates.io probe as a failed release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/144",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/144",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/144",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/144.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/144.patch",
+      "merged_at": "2026-08-28T21:17:47Z"
+    }
+  },
+  {
+    "number": 143,
+    "title": "wait-for-crate.rs reports a successful release as failed when crates.io returns 403, 429 or 5xx",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/143",
+    "pull_request": null
+  },
+  {
+    "number": 142,
+    "title": "fix(release): expand DOCKERHUB_IMAGE in multi-arch manifest digest list",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/142",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/142",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/142",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/142.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/142.patch",
+      "merged_at": "2026-08-28T10:49:07Z"
+    }
+  },
+  {
+    "number": 141,
+    "title": "release.yml: multi-arch manifest uses single quotes, so ${DOCKERHUB_IMAGE} is never expanded (SC2016)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/141",
+    "pull_request": null
+  },
+  {
+    "number": 140,
+    "title": "fix(ci): match code-change exclusions relative to the Rust package root",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/140",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/140",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/140",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/140.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/140.patch",
+      "merged_at": "2026-08-22T19:01:56Z"
+    }
+  },
+  {
+    "number": 139,
+    "title": "detect-code-changes.rs exclusion list never matches in the multi-language (rust/) layout",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/139",
+    "pull_request": null
+  },
+  {
+    "number": 138,
+    "title": "ci: give long steps an execution budget that expires before timeout-minutes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/138",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/138",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/138",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/138.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/138.patch",
+      "merged_at": "2026-08-20T05:30:54Z"
+    }
+  },
+  {
+    "number": 137,
+    "title": "fix(links): report non-HTTP lychee errors instead of claiming all archived",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/137",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/137",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/137",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/137.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/137.patch",
+      "merged_at": "2026-08-20T05:13:39Z"
+    }
+  },
+  {
+    "number": 136,
+    "title": "check-web-archive.mjs reports all_archived=true when lychee's only errors are non-HTTP links",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/136",
+    "pull_request": null
+  },
+  {
+    "number": 135,
+    "title": "`timeout-minutes` alone lets a slow job report `cancelled` instead of `failed`, and `check-pipeline-status.sh` only catches it on `main`",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/135",
+    "pull_request": null
+  },
+  {
+    "number": 134,
+    "title": "ci: audit committed Cargo.lock with RustSec",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/134",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/134",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/134",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/134.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/134.patch",
+      "merged_at": "2026-08-16T00:52:27Z"
+    }
+  },
+  {
+    "number": 133,
+    "title": "Suppress download-artifact DEP0005 warnings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/133",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/133",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/133",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/133.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/133.patch",
+      "merged_at": "2026-08-16T00:35:10Z"
+    }
+  },
+  {
+    "number": 132,
+    "title": "Audit the current Cargo.lock against newly published RustSec advisories",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/132",
+    "pull_request": null
+  },
+  {
+    "number": 131,
+    "title": "Suppress actions/download-artifact v8 DEP0005 warnings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/131",
+    "pull_request": null
+  },
+  {
+    "number": 130,
+    "title": "fix(ci): fail on archived broken links",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/130",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/130",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/130",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/130.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/130.patch",
+      "merged_at": "2026-08-12T08:30:10Z"
+    }
+  },
+  {
+    "number": 129,
+    "title": "fix(ci): ignore successful link redirects",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/129",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/129",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/129",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/129.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/129.patch",
+      "merged_at": "2026-08-12T08:28:13Z"
+    }
+  },
+  {
+    "number": 128,
+    "title": "fix(ci): publish native multi-arch Docker images",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/128",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/128",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/128",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/128.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/128.patch",
+      "merged_at": "2026-08-12T08:19:43Z"
+    }
+  },
+  {
+    "number": 127,
+    "title": "Template builds single-architecture images and publishes the GitHub Release after the image push",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/127",
+    "pull_request": null
+  },
+  {
+    "number": 126,
+    "title": "Web Archive helper reports successful redirects as broken",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/126",
+    "pull_request": null
+  },
+  {
+    "number": 125,
+    "title": "Broken link workflow passes when dead URLs have archives",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/125",
+    "pull_request": null
+  },
+  {
+    "number": 124,
+    "title": "fix(ci): cache release Docker builds",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/124",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/124",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/124",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/124.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/124.patch",
+      "merged_at": "2026-08-09T05:53:40Z"
+    }
+  },
+  {
+    "number": 123,
+    "title": "feat(ci): add optional desktop releases and download page",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/123",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/123",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/123",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/123.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/123.patch",
+      "merged_at": "2026-08-09T04:17:37Z"
+    }
+  },
+  {
+    "number": 122,
+    "title": "fix(ci): surface cancelled main jobs as failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/122",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/122",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/122",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/122.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/122.patch",
+      "merged_at": "2026-08-09T03:57:39Z"
+    }
+  },
+  {
+    "number": 121,
+    "title": "ci: add broken-link checking with archive fallback",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/121",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/121",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/121",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/121.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/121.patch",
+      "merged_at": "2026-08-09T01:06:07Z"
+    }
+  },
+  {
+    "number": 120,
+    "title": "ci: add CodeQL and dependency review scanning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/120",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/120",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/120",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/120.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/120.patch",
+      "merged_at": "2026-08-09T00:46:37Z"
+    }
+  },
+  {
+    "number": 119,
+    "title": "release.yml: release Docker builds have no GHA layer cache, so releases time out before creating the GitHub Release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/119",
+    "pull_request": null
+  },
+  {
+    "number": 118,
+    "title": "release.yml: a job killed by timeout-minutes is reported as 'cancelled', so timeouts silently pass CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/118",
+    "pull_request": null
+  },
+  {
+    "number": 117,
+    "title": "Provide an optional cross-platform desktop-release workflow and /download page",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/117",
+    "pull_request": null
+  },
+  {
+    "number": 116,
+    "title": "Port the links.yml broken-link checker from the JS template (no link validation in CI)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/116",
+    "pull_request": null
+  },
+  {
+    "number": 115,
+    "title": "Add CI security scanning: CodeQL (code + GitHub Actions workflows) and dependency-review",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/115",
+    "pull_request": null
+  },
+  {
+    "number": 114,
+    "title": "fix(ci): remove unsupported concurrency queue key",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/114",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/114",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/114",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/114.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/114.patch",
+      "merged_at": "2026-08-01T16:40:40Z"
+    }
+  },
+  {
+    "number": 113,
+    "title": "Remove unsupported queue key from workflow concurrency blocks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/113",
+    "pull_request": null
+  },
+  {
+    "number": 112,
+    "title": "fix(ci): harden workflow dispatch inputs and serialize writes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/112",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/112",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/112",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/112.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/112.patch",
+      "merged_at": "2026-08-01T09:44:41Z"
+    }
+  },
+  {
+    "number": 111,
+    "title": "release.yml interpolates the free-form workflow_dispatch description input into run: scripts (command injection in the publishing job)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/111",
+    "pull_request": null
+  },
+  {
+    "number": 110,
+    "title": "fix(ci): honor excluded paths on pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/110",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/110",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/110",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/110.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/110.patch",
+      "merged_at": "2026-07-27T04:10:35Z"
+    }
+  },
+  {
+    "number": 109,
+    "title": "CI: excluded paths bypass change detection on direct pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/109",
+    "pull_request": null
+  },
+  {
+    "number": 108,
+    "title": "Annotate file-size warnings only for changed files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/108",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/108",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/108",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/108.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/108.patch",
+      "merged_at": "2026-07-20T12:53:32Z"
+    }
+  },
+  {
+    "number": 107,
+    "title": "Validate rustdoc warnings before release and documentation deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/107",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/107",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/107",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/107.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/107.patch",
+      "merged_at": "2026-07-20T12:34:14Z"
+    }
+  },
+  {
+    "number": 106,
+    "title": "ci: fix contradictory cancellation guards, add Docker PR gate, fresh-merge simulation and secrets scan",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/106",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/106",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/106",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/106.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/106.patch",
+      "merged_at": "2026-07-20T12:44:19Z"
+    }
+  },
+  {
+    "number": 105,
+    "title": "ci: add least-privilege top-level permissions to release.yml",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/105",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/105",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/105",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/105.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/105.patch",
+      "merged_at": "2026-07-20T10:47:46Z"
+    }
+  },
+  {
+    "number": 104,
+    "title": "fix: install rust-script via retrying, --locked helper script",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/104",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/104",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/104",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/104.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/104.patch",
+      "merged_at": "2026-07-20T10:58:29Z"
+    }
+  },
+  {
+    "number": 103,
+    "title": "ci: bump codecov/codecov-action from v5 to v7",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/103",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/103",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/103",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/103.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/103.patch",
+      "merged_at": "2026-07-20T10:40:42Z"
+    }
+  },
+  {
+    "number": 102,
+    "title": "fix: only rebase when actually behind origin/<branch> (#95)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/102",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/102",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/102",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/102.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/102.patch",
+      "merged_at": "2026-07-20T09:35:19Z"
+    }
+  },
+  {
+    "number": 101,
+    "title": "fix: create release tag after push-retry loop to avoid orphaned tags",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/101",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/101",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/101",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/101.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/101.patch",
+      "merged_at": "2026-07-20T09:02:03Z"
+    }
+  },
+  {
+    "number": 100,
+    "title": "CI: contradictory always() && !cancelled() guards, no Docker PR gate, missing fresh-merge simulation and secrets scan",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/100",
+    "pull_request": null
+  },
+  {
+    "number": 99,
+    "title": "codecov/codecov-action is two majors behind (@v5, current is v7)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/99",
+    "pull_request": null
+  },
+  {
+    "number": 98,
+    "title": "cargo install rust-script is unretried and unlocked at three sites; a registry blip fails the release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/98",
+    "pull_request": null
+  },
+  {
+    "number": 97,
+    "title": "release.yml has no top-level permissions: block, so jobs inherit the default GITHUB_TOKEN scope",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/97",
+    "pull_request": null
+  },
+  {
+    "number": 96,
+    "title": "Validate rustdoc warnings before release and documentation deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/96",
+    "pull_request": null
+  },
+  {
+    "number": 95,
+    "title": "version-and-commit.rs: 'Local branch is behind remote' is printed whenever local != remote, including when ahead",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/95",
+    "pull_request": null
+  },
+  {
+    "number": 94,
+    "title": "version-and-commit.rs: release tag is created before the push-retry rebase, so it can point at an orphaned commit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/94",
+    "pull_request": null
+  },
+  {
+    "number": 93,
+    "title": "Stop repeating unchanged file-size warnings and upgrade Codecov to Node 24",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/93",
+    "pull_request": null
+  },
+  {
+    "number": 92,
+    "title": "fix(ci): suppress checkout default-branch warning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/92",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/92",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/92",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/92.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/92.patch",
+      "merged_at": "2026-07-03T17:12:33Z"
+    }
+  },
+  {
+    "number": 91,
+    "title": "fix(ci): avoid Rust workflow false positives",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/91",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/91",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/91",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/91.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/91.patch",
+      "merged_at": "2026-07-03T16:21:40Z"
+    }
+  },
+  {
+    "number": 90,
+    "title": "fix(ci): retry crate size cargo package",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/90",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/90",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/90",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/90.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/90.patch",
+      "merged_at": "2026-07-03T16:00:33Z"
+    }
+  },
+  {
+    "number": 89,
+    "title": "Suppress Git default-branch checkout warning in release workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/89",
+    "pull_request": null
+  },
+  {
+    "number": 88,
+    "title": "Retry crate-size cargo package after transient registry failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/88",
+    "pull_request": null
+  },
+  {
+    "number": 87,
+    "title": "Avoid false-positive Rust CI cache and Codecov failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/87",
+    "pull_request": null
+  },
+  {
+    "number": 86,
+    "title": "fix: use static docs.rs release badges",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/86",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/86",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/86",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/86.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/86.patch",
+      "merged_at": "2026-06-28T19:14:02Z"
+    }
+  },
+  {
+    "number": 85,
+    "title": "Use static docs.rs artifact badges in GitHub release notes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/85",
+    "pull_request": null
+  },
+  {
+    "number": 84,
+    "title": "fix: harden Cargo registry downloads",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/84",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/84",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/84",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/84.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/84.patch",
+      "merged_at": "2026-06-26T21:53:49Z"
+    }
+  },
+  {
+    "number": 83,
+    "title": "Harden Cargo registry downloads against transient HTTP/2 framing failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/83",
+    "pull_request": null
+  },
+  {
+    "number": 82,
+    "title": "fix: detect real push merge diffs from first parent",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/82",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/82",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/82",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/82.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/82.patch",
+      "merged_at": "2026-06-14T21:31:53Z"
+    }
+  },
+  {
+    "number": 81,
+    "title": "Detect real merge pushes with first-parent diff",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/81",
+    "pull_request": null
+  },
+  {
+    "number": 80,
+    "title": "fix: add docs pages root redirect",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/80",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/80",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/80",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/80.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/80.patch",
+      "merged_at": "2026-06-14T13:13:24Z"
+    }
+  },
+  {
+    "number": 79,
+    "title": "GitHub Pages root 404s: deploy-docs uploads cargo doc output with no root index.html",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/79",
+    "pull_request": null
+  },
+  {
+    "number": 78,
+    "title": "fix: guard binary crates with committed Cargo.lock",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/78",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/78",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/78",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/78.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/78.patch",
+      "merged_at": "2026-06-14T11:05:48Z"
+    }
+  },
+  {
+    "number": 77,
+    "title": "Support multi-language Rust release naming",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/77",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/77",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/77",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/77.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/77.patch",
+      "merged_at": "2026-06-14T11:20:30Z"
+    }
+  },
+  {
+    "number": 76,
+    "title": "Add published crate smoke test to release pipeline",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/76",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/76",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/76",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/76.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/76.patch",
+      "merged_at": "2026-06-14T10:51:56Z"
+    }
+  },
+  {
+    "number": 75,
+    "title": "Guard against an uncommitted Cargo.lock in release-producing (binary) crates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/75",
+    "pull_request": null
+  },
+  {
+    "number": 74,
+    "title": "Support multi-language monorepos: auto-detect layout, namespace release tags/titles, badge the artifact",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/74",
+    "pull_request": null
+  },
+  {
+    "number": 73,
+    "title": "Release pipeline lacks an install-from-package smoke test (indexing check is not enough)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/73",
+    "pull_request": null
+  },
+  {
+    "number": 72,
+    "title": "fix: skip test matrix for non-code PR changes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/72",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/72",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/72",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/72.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/72.patch",
+      "merged_at": "2026-06-13T11:52:36Z"
+    }
+  },
+  {
+    "number": 71,
+    "title": "CI: `test` job runs the full suite on non-code changes (skipped changelog/changeset-check is treated as 'run tests')",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/71",
+    "pull_request": null
+  },
+  {
+    "number": 70,
+    "title": "fix: resilient buildx boot with retry + mirror fallback (#69)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/70",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/70",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/70",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/70.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/70.patch",
+      "merged_at": "2026-06-13T09:01:32Z"
+    }
+  },
+  {
+    "number": 69,
+    "title": "CI: buildx boot pulls moby/buildkit from Docker Hub with no mirror fallback — transient registry outage fails the publish job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/69",
+    "pull_request": null
+  },
+  {
+    "number": 68,
+    "title": "fix: rebase before staging the version bump in version-and-commit.rs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/68",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/68",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/68",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/68.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/68.patch",
+      "merged_at": "2026-06-09T18:21:16Z"
+    }
+  },
+  {
+    "number": 67,
+    "title": "version-and-commit.rs: git rebase fails because the version bump is staged before rebasing (dirty index)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/67",
+    "pull_request": null
+  },
+  {
+    "number": 66,
+    "title": "fix: remove consumed changelog fragments from releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/66",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/66",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/66",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/66.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/66.patch",
+      "merged_at": "2026-06-08T14:57:59Z"
+    }
+  },
+  {
+    "number": 65,
+    "title": "Release script should remove consumed changelog fragments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/65",
+    "pull_request": null
+  },
+  {
+    "number": 64,
+    "title": "fix: classify GitHub release validation errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/64",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/64",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/64",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/64.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/64.patch",
+      "merged_at": "2026-06-04T17:32:40Z"
+    }
+  },
+  {
+    "number": 63,
+    "title": "GitHub release script hides validation failures as existing releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/63",
+    "pull_request": null
+  },
+  {
+    "number": 62,
+    "title": "fix(publish-crate): classify crates.io rate-limit (HTTP 429) failures as rate_limited",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/62",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/62",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/62",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/62.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/62.patch",
+      "merged_at": "2026-05-29T23:01:54Z"
+    }
+  },
+  {
+    "number": 61,
+    "title": "Add a crates.io package size guard",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/61",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/61",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/61",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/61.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/61.patch",
+      "merged_at": "2026-05-29T23:01:37Z"
+    }
+  },
+  {
+    "number": 60,
+    "title": "fix(ci): correct reversed cancel-in-progress condition in release.yml",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/60",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/60",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/60",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/60.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/60.patch",
+      "merged_at": "2026-05-29T23:02:10Z"
+    }
+  },
+  {
+    "number": 59,
+    "title": "Support Linux-only full Rust test CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/59",
+    "pull_request": null
+  },
+  {
+    "number": 58,
+    "title": "Add a crates.io package size guard",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/58",
+    "pull_request": null
+  },
+  {
+    "number": 57,
+    "title": "publish-crate.rs: classify crates.io HTTP 429 rate-limit responses as a dedicated outcome",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/57",
+    "pull_request": null
+  },
+  {
+    "number": 56,
+    "title": "CI: cancel-in-progress condition is reversed — cancels in-flight releases on main, never cancels PR runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/56",
+    "pull_request": null
+  },
+  {
+    "number": 55,
+    "title": "fix: sync Cargo.lock during release version bump",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/55",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/55",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/55",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/55.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/55.patch",
+      "merged_at": "2026-05-16T22:53:26Z"
+    }
+  },
+  {
+    "number": 54,
+    "title": "version-and-commit.rs leaves Cargo.lock stale on release, causing recurring PR conflicts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/54",
+    "pull_request": null
+  },
+  {
+    "number": 53,
+    "title": "docs: track browser-commander preview-regen pattern",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/53",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/53",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/53",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/53.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/53.patch",
+      "merged_at": "2026-05-15T22:26:01Z"
+    }
+  },
+  {
+    "number": 52,
+    "title": "Track parity for browser-commander preview-regeneration pattern",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/52",
+    "pull_request": null
+  },
+  {
+    "number": 51,
+    "title": "docs: document one-time GitHub Pages source prerequisite for deploy-docs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/51",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/51",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/51",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/51.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/51.patch",
+      "merged_at": "2026-05-12T23:06:22Z"
+    }
+  },
+  {
+    "number": 50,
+    "title": "Document the one-time \"Settings → Pages → Source = GitHub Actions\" prerequisite",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/50",
+    "pull_request": null
+  },
+  {
+    "number": 49,
+    "title": "fix: deploy docs with GitHub Pages artifacts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/49",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/49",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/49",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/49.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/49.patch",
+      "merged_at": "2026-05-12T17:43:41Z"
+    }
+  },
+  {
+    "number": 48,
+    "title": "GitHub Pages workflow-source repos can get false-positive docs deploys",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/48",
+    "pull_request": null
+  },
+  {
+    "number": 47,
+    "title": "ci: add optional Docker Hub release publishing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/47",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/47",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/47",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/47.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/47.patch",
+      "merged_at": "2026-05-09T20:59:09Z"
+    }
+  },
+  {
+    "number": 46,
+    "title": "Add Docker Hub release publishing tied to crates.io releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/46",
+    "pull_request": null
+  },
+  {
+    "number": 45,
+    "title": "fix: use language release titles",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/45",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/45",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/45",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/45.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/45.patch",
+      "merged_at": "2026-05-09T03:19:58Z"
+    }
+  },
+  {
+    "number": 44,
+    "title": "create-github-release.rs sets release name to \"${tag_prefix}${version}\" — produces titles like \"rust-v0.2.1\" instead of \"[Rust] 0.2.1\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/44",
+    "pull_request": null
+  },
+  {
+    "number": 43,
+    "title": "fix: warn on near-limit Rust files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/43",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/43",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/43",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/43.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/43.patch",
+      "merged_at": "2026-05-03T12:40:20Z"
+    }
+  },
+  {
+    "number": 42,
+    "title": "ci: add workflow job timeouts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/42",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/42",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/42",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/42.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/42.patch",
+      "merged_at": "2026-05-03T12:39:38Z"
+    }
+  },
+  {
+    "number": 41,
+    "title": "CI: add reasonable timeout-minutes to every job and per-test runner timeouts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/41",
+    "pull_request": null
+  },
+  {
+    "number": 40,
+    "title": "check-file-size.rs: add warn threshold to mitigate concurrent PR merge race",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/40",
+    "pull_request": null
+  },
+  {
+    "number": 39,
+    "title": "fix: decouple documentation deployment from release publication",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/39",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/39",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/39",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/39.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/39.patch",
+      "merged_at": "2026-05-01T11:42:24Z"
+    }
+  },
+  {
+    "number": 38,
+    "title": "Decouple documentation deployment from package release publication",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/38",
+    "pull_request": null
+  },
+  {
+    "number": 37,
+    "title": "fix: support release scripts on Cargo workspace repositories",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/37",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/37",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/37",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/37.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/37.patch",
+      "merged_at": "2026-04-15T16:12:03Z"
+    }
+  },
+  {
+    "number": 36,
+    "title": "CI/CD release scripts fail on Cargo workspace repositories",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/36",
+    "pull_request": null
+  },
+  {
+    "number": 35,
+    "title": "fix: use per-commit diff instead of full PR diff for change detection",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/35",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/35",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/35",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/35.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/35.patch",
+      "merged_at": "2026-04-14T10:58:05Z"
+    }
+  },
+  {
+    "number": 34,
+    "title": "detect-code-changes uses full PR diff instead of per-commit diff",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/34",
+    "pull_request": null
+  },
+  {
+    "number": 33,
+    "title": "fix: resolve CARGO_TOKEN fallback, push retry, and mono-repo support (#32, #31)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/33",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/33",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/33",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/33.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/33.patch",
+      "merged_at": "2026-04-13T09:45:42Z"
+    }
+  },
+  {
+    "number": 32,
+    "title": "Publish steps override workflow-level CARGO_TOKEN fallback, breaking CARGO_REGISTRY_TOKEN-only configurations",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/32",
+    "pull_request": null
+  },
+  {
+    "number": 31,
+    "title": "version-and-commit.rs: git push fails with non-fast-forward when used in multi-workflow repos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/31",
+    "pull_request": null
+  },
+  {
+    "number": 30,
+    "title": "feat: fix look-ahead regex, restructure as CLI sum template with lino-arguments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/30",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/30",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/30",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/30.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/30.patch",
+      "merged_at": "2026-04-13T09:26:17Z"
+    }
+  },
+  {
+    "number": 29,
+    "title": "Unsupported look-ahead regex in create-github-release.rs causes panic",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/29",
+    "pull_request": null
+  },
+  {
+    "number": 28,
+    "title": "feat: add cache restore-keys, checkout token, and CI/CD best practices from reference repos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/28",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/28",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/28",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/28.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/28.patch",
+      "merged_at": "2026-04-13T07:58:09Z"
+    }
+  },
+  {
+    "number": 27,
+    "title": "fix: check crates.io instead of git tags in version-and-commit.rs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/27",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/27",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/27",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/27.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/27.patch",
+      "merged_at": "2026-04-13T07:19:03Z"
+    }
+  },
+  {
+    "number": 26,
+    "title": "Add cache restore-keys and checkout token to release workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/26",
+    "pull_request": null
+  },
+  {
+    "number": 25,
+    "title": "Bug: version-and-commit.rs checks git tags instead of crates.io, causing release pipeline to get stuck",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/25",
+    "pull_request": null
+  },
+  {
+    "number": 24,
+    "title": "feat: translate all scripts from JavaScript (.mjs) to Rust (.rs) using rust-script",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/24",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/24",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/24",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/24.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/24.patch",
+      "merged_at": "2026-03-11T22:36:24Z"
+    }
+  },
+  {
+    "number": 23,
+    "title": "Please translate all `./scripts/*.mjs` scripts into `./scripts/*.rs` scripts, that will use https://github.com/fornwall/rust-script to enable *.rs file to be executed in shell",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/23",
+    "pull_request": null
+  },
+  {
+    "number": 22,
+    "title": "feat: integrate best practices from browser-commander CI/CD fixes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/22",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/22",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/22",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/22.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/22.patch",
+      "merged_at": "2026-01-21T10:35:32Z"
+    }
+  },
+  {
+    "number": 21,
+    "title": "Integrate best practices to make sure these issues will never repeat",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/21",
+    "pull_request": null
+  },
+  {
+    "number": 20,
+    "title": "feat: Add multi-language repository support to CI/CD scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/20",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/20",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/20",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/20.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/20.patch",
+      "merged_at": "2026-01-11T00:48:18Z"
+    }
+  },
+  {
+    "number": 19,
+    "title": "Use best practices to support both single language repositories and multi language repositories at the same time and by default in our CI/CD scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/19",
+    "pull_request": null
+  },
+  {
+    "number": 18,
+    "title": "fix: apply fixes from lino-objects-codec (dual token support)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/18",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/18",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/18",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/18.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/18.patch",
+      "merged_at": "2026-01-10T19:58:37Z"
+    }
+  },
+  {
+    "number": 17,
+    "title": "Apply fixes from lino-objects-codec",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/17",
+    "pull_request": null
+  },
+  {
+    "number": 16,
+    "title": "feat(ci): prevent manual version modification in pull requests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/16",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/16",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/16",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/16.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/16.patch",
+      "merged_at": "2026-01-08T16:40:13Z"
+    }
+  },
+  {
+    "number": 15,
+    "title": "fix(ci): validate changelog fragment is added in PR diff + refactor to .mjs scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/15",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/15",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/15",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/15.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/15.patch",
+      "merged_at": "2026-01-08T18:04:17Z"
+    }
+  },
+  {
+    "number": 14,
+    "title": "Prevent manual version modification",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/14",
+    "pull_request": null
+  },
+  {
+    "number": 13,
+    "title": "fix: Changelog check should validate fragments are added in PR diff, not just exist",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/13",
+    "pull_request": null
+  },
+  {
+    "number": 12,
+    "title": "feat(ci): apply best practices from other repositories",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/12",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/12",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/12",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/12.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/12.patch",
+      "merged_at": "2026-01-07T21:57:59Z"
+    }
+  },
+  {
+    "number": 11,
+    "title": "Apply best practices from other repositories",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/11",
+    "pull_request": null
+  },
+  {
+    "number": 10,
+    "title": "fix(docs): Update README.md to match actual codebase scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/10",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/10",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/10",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/10.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/10.patch",
+      "merged_at": "2025-12-31T11:20:00Z"
+    }
+  },
+  {
+    "number": 9,
+    "title": "Проверить readme",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/9",
+    "pull_request": null
+  },
+  {
+    "number": 8,
+    "title": "fix(ci): Remove CI check differences between PR and push events",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/8",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/8",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/8",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/8.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/8.patch",
+      "merged_at": "2025-12-29T14:05:03Z"
+    }
+  },
+  {
+    "number": 7,
+    "title": "Apply best practices from https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/7",
+    "pull_request": null
+  },
+  {
+    "number": 6,
+    "title": "feat: add changeset-style automatic version bumping",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/6",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/6",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/6",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/6.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/6.patch",
+      "merged_at": "2025-12-27T22:21:17Z"
+    }
+  },
+  {
+    "number": 5,
+    "title": "We need to support .changeset folder or similar to reduce merge conflicts by making automatic bump of the version after the commit/merge of pull request",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/5",
+    "pull_request": null
+  },
+  {
+    "number": 4,
+    "title": "refactor: replace Python scripts with high-performance .mjs scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/4",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/4",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/4",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/4.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/4.patch",
+      "merged_at": "2025-12-27T20:57:56Z"
+    }
+  },
+  {
+    "number": 3,
+    "title": "We should use .mjs scripts instead of .py scripts for highest possible performance in CI/CD",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/3",
+    "pull_request": null
+  },
+  {
+    "number": 2,
+    "title": "feat: implement Rust AI-driven development pipeline template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/2",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/rust-ai-driven-development-pipeline-template/pulls/2",
+      "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/2",
+      "diff_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/2.diff",
+      "patch_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/pull/2.patch",
+      "merged_at": "2025-12-26T21:46:01Z"
+    }
+  },
+  {
+    "number": 1,
+    "title": "Use best practices from JS and Python versions of templates to create similar template for Rust development",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/1",
+    "pull_request": null
+  }
+]

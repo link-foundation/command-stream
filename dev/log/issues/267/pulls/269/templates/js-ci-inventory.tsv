@@ -1,0 +1,157 @@
+path	git-blob	matching-command-stream-paths (exact path; otherwise same basename)
+.changeset/README.md	9f5c74999fe7560707523202d859b0c173b429f4	conformance/bun-shell/README.md (different blob);conformance/text-commands/README.md (different blob);js/.changeset/README.md (different blob);rust/changelog.d/README.md (different blob)
+.changeset/ci-audit-coverage.md	e258f2c7d33cf05c7e0d234642d319eb6b339af4	—
+.changeset/ci-infrastructure-resilience.md	eaa31eb6cddda863d3b305968c7597816db22d35	—
+.changeset/config.json	6679c8be0914a505a268feeaf9d3e1d2a8f54743	js/.changeset/config.json (different blob)
+.changeset/fix-repository-audits-and-test-coverage.md	e75c9073230796570e241e0c9a06a62094f02cf3	—
+.changeset/javascript-first-rust-integration.md	49b87c27007797da62f8f43331566e7a4853dfa9	—
+.changeset/merge-tree-and-registry-cleanup.md	ad26800f19ce6a7afa989eacdab1d86a33544784	—
+.changeset/pages-artifact-retry.md	569987ed56ee903174abca38b41b0a726e8207d3	—
+.changeset/pipeline-checks-and-release-audits.md	3c24728740b51748cbd7fc34ffd8c085fb21fe9c	—
+.changeset/quiet-safe-release-gates.md	a0e4227e3c4dcb31f32593447f7d9a08a796ab28	—
+.changeset/release-and-ci-integrity.md	1bc9449a29f928cac761ecae6c9b261bc5ecf4e2	—
+.changeset/release-formatter-exact-moves.md	63b3ac4b0348717f7e82c4b13bb97b0e76dcbc52	—
+.changeset/reliable-template-ci-helpers.md	c9bfbcf7bd09bc39833246b76426dff0e8a7e37f	—
+.changeset/reliable-template-pipelines.md	d07da0271e6df365daddc61b5a75e56289f7e409	—
+.changeset/repair-release-security-evidence.md	66631032fb3ea3f0c4b1e00e87c07695c111df3b	—
+.changeset/repository-pipeline-repairs.md	59a1a076ff2d5a5e53985046341939d2b14d3460	—
+.changeset/tidy-checks-hooks-links.md	8c53a240fe3d722f7f787e2559961608e18087ec	—
+.changeset/transient-links-bun-pin.md	abd6991ee5a16f70065bf0d98bd66d46fa003365	—
+.changeset/whole-file-ci-budgets.md	8f1ca5f80fcbf779c8e55951d4d446fe467e1349	—
+.github/actions/artifact-transport/README.md	e072748c25e1b82414210986533196bc24e4008d	conformance/bun-shell/README.md (different blob);conformance/text-commands/README.md (different blob);js/.changeset/README.md (different blob);rust/changelog.d/README.md (different blob)
+.github/actions/artifact-transport/action.yml	ba9ee3a31b65620d106e1c02ff0bc4f5d02f72ea	—
+.github/actions/artifact-transport/extract.mjs	0005a511b93afb1f1a9c7c67114191f8d49d0a89	—
+.github/actions/artifact-transport/index.mjs	5b772f4621ecdf824c7bc771db2ffa97e3b229e1	js/examples/packages/deploy/index.mjs (different blob)
+.github/actions/artifact-transport/package-lock.json	a418567356991b51aa7dfb6b3fe6a72637e9c93c	js/package-lock.json (different blob)
+.github/actions/artifact-transport/package.json	2917e3f50e7bf33f9563fca2f01bd4d3db461be7	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+.github/actions/artifact-transport/run/action.yml	d55d40f052ac9c19641488937d693955c57cb5f8	—
+.github/actions/publish-dockerhub/action.yml	ae70008cca3c60bccead2847423971cba3ab34a1	—
+.github/actions/setup-buildx-resilient/action.yml	375a1f7e951b7a267e447754cf9b7d87e03c3469	—
+.github/codeql/accepted-findings.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	—
+.github/codeql/codeql-config.yml	f306e386d6cd1b61be86d88db1202d0b3798286c	.github/codeql/codeql-config.yml (different blob)
+.github/dependabot.yml	de1939f0d45c59644fca4ebbb69b82ccab0e0020	—
+.github/workflows/example-app.yml	ab828e71327b5c0faf52dfb16e5cfbf64dd285a2	—
+.github/workflows/javascript-first-example.yml	55654392e125597a766df02e2c0ff626397603b7	—
+.github/workflows/javascript-first-gate.yml	b8b8ed2943a6b2d231d16447cbf7ffb17c08a05d	—
+.github/workflows/links.yml	19f261c9294ac12a813c5cb3984b3b3f7840a135	.github/workflows/links.yml (different blob)
+.github/workflows/npm-lock-audit.yml	2afef108a5b652253d023e8db2c40e6939318d02	—
+.github/workflows/release.yml	9738fa2e75645f3e84872e98e7a0fb232af53b8e	—
+.github/workflows/rerun-unacquired.yml	b2510949059acf3444f52968e11816d766b36b35	—
+.github/workflows/security.yml	5b7c70c86485251c8b0fa81e5c9f84bc3a98659d	.github/workflows/security.yml (different blob)
+.github/workflows/workflows.yml	89ce2372b6997432decda2b2484f20a61a911b61	.github/workflows/workflows.yml (different blob)
+.github/zizmor.yml	a1c9c8aea4a4907c92cdb4f2cc8009c66c8d2f50	.github/zizmor.yml (different blob)
+.husky/pre-commit	6a28abfe71fd879017849969d7399b63eeb825f2	.husky/pre-commit (different blob)
+.jscpd.json	1c8e8c675bee649d7f0296a4d66fd15ce4620348	—
+.lycheeignore	6285ad244b6c8469a0f988d71d3cb2545d35b552	.lycheeignore (different blob)
+.prettierignore	7fff56c1e5f58049b17f630aaca8dc09e5e985de	.prettierignore (different blob)
+.prettierrc	3171de5af7f79900ca857d7462c20b108430a958	.prettierrc (same blob)
+.secretlintrc.json	7a1a5df3c28e6739fd639bc2a2eac39f62f9a122	.secretlintrc.json (same blob)
+bunfig.toml	4f929f20712c82fb633ad930ec483f70216d3d81	js/bunfig.toml (different blob)
+deno.json	115c1b9b64e43dc6ed82ba110e9b64b91f9f5aae	js/deno.json (different blob)
+deno.lock	3e11b14237c381037a251b233b04103c2a735b59	—
+docs/CI-TIMEOUT-BUDGETS.md	f2762194a8410521971038b609fb42f3d2650cfc	—
+eslint-rules/no-changelog-comments.js	9dc728dcb49f87cd306006ba550a3abe40be2ec1	—
+eslint.config.js	195debf0fa2358aab6e862416956a75f97762b76	eslint.config.js (different blob)
+examples/javascript-first/Dockerfile	6c55110d6db846bc6830c9b3fb3719f1b0feb73e	—
+examples/universal-app/package-lock.json	71a3fa430fabdab812f35374738a60de4c8dad75	js/package-lock.json (different blob)
+examples/universal-app/package.json	47a7c68a2c743c99932d5f004272164fc4cb1cd3	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+experiments/ci-lockfile-probe.mjs	0002ad9cf3d180183de0f26c768dbf721c8d8446	—
+experiments/release-notes-fixture.mjs	207e3308ae36ed715adf44c6ba7e24b71843aea0	—
+package-lock.json	7504a3947a0a7a4a58acbb9c77d53d189a23d68b	js/package-lock.json (different blob)
+package.json	054b91bad6d9d74fd3953a4c5b799bc68e250d37	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+scripts/artifact-files.mjs	a28fa87fe9fed6ba77c39132a48b79eef1f03ef1	—
+scripts/artifact-transport.mjs	e4d14c3d2b9f037cadf33e4b9835f71df5766d21	—
+scripts/bootstrap-dependencies.mjs	790bcacdab36c0b1edcbd4f78572fb2673010b6f	—
+scripts/changeset-version.mjs	a07876423c4b585c2f0a807f4531bece8dcf5b9c	js/scripts/changeset-version.mjs (different blob)
+scripts/check-artifact-archive.mjs	591eff8ae043780ee48ff201af7d263cefd0d6c9	—
+scripts/check-changesets.mjs	30c0025a9dc708f3493b1f4c224c178a751669c9	—
+scripts/check-ci-workflows.mjs	1edff9d6115054a80767a85ddc1f7a21e6a3ea46	—
+scripts/check-codeql-results.mjs	54dbd220404c6eb0081b9453bc80fa08ecf28bb0	—
+scripts/check-dependency-graph.sh	987511423c3cfd169d42151d0aa9652b33aacfba	—
+scripts/check-deprecated-packages.mjs	d7f138f9b90c83a08275f446e1554aac7b78c550	—
+scripts/check-desktop-compat.mjs	b11dba8cefc96626254cf4f4a0b2ea0fa699789f	—
+scripts/check-docker-build.mjs	3a84cba25c6fe44f2222e2a083cf2fd3c02dc8e1	—
+scripts/check-docker-publish.mjs	e2793f140c2302c7ee811238dfa59b52a3655911	—
+scripts/check-file-line-limits.sh	0979d27f20d0b6718039c9f75d77c4f2a216bc6d	—
+scripts/check-javascript-syntax.mjs	50bcc5761f0514e3e2a7897b46607893812859a8	—
+scripts/check-mjs-syntax.sh	7af8da0283cb10c608f93f4607f6cdd1d2c2b4f1	—
+scripts/check-npm-tarball-size.mjs	0e7a0b1d7b7a887950d80e10273be1d2aa123873	—
+scripts/check-package-manager.mjs	426d26b0e8f004f53d8e9e0f7431cd5edbd0459b	—
+scripts/check-pages.sh	37890814ddcebf3bfd34acbef8ccec7c332a967c	—
+scripts/check-pipeline-status.sh	c3c8a7772a865634ada5c64600e9eefc4f257c8b	—
+scripts/check-preview-tools.sh	801efa9013f50bfc5d3c9d720bf17c92f1b9fb1a	—
+scripts/check-release-needed.mjs	4e3e6c7d45628226939d2c4ecc61897ee7eafa50	js/scripts/check-release-needed.mjs (different blob)
+scripts/check-required-docs.sh	b099b07d23dad405aa6927d1c73dde8faa6ac8fd	—
+scripts/check-secrets.mjs	d05d7c6002fda60d271e63cd531cf6115fa9eda6	—
+scripts/check-staged-formatting.mjs	d22ff2c0a49af834f50e7ab0cbb6cd12ad611d51	—
+scripts/check-status-gate-covers-all-jobs.mjs	b57d8afd3ec80f508aeaca05b530331f923140f9	—
+scripts/check-version.mjs	3a9bd1e183814099dd4c5b434c485954d2c22249	js/scripts/check-version.mjs (different blob)
+scripts/check-web-archive.mjs	44a64a847314b8998b9877aec37850b7a6b4e20a	—
+scripts/create-github-release.mjs	0ab9a24604cedf40b7d4d020ff97c3507588339f	js/scripts/create-github-release.mjs (different blob)
+scripts/create-manual-changeset.mjs	5a80b404959833797fc049f92841708e4904bddf	js/scripts/create-manual-changeset.mjs (different blob)
+scripts/debug-print.mjs	53b2764cce14c73e0d53000188237e5ce8cc6f0d	js/scripts/debug-print.mjs (same blob)
+scripts/deploy-pages.mjs	6d69a97a923db7bb3fddebf38f6eaa0004c43ba0	—
+scripts/detect-code-changes.mjs	69068489ee04ae206593917a2a4fde36dc866ee2	—
+scripts/format-github-release.mjs	b2f191d4d09443a97c1f79a8bd26195e4383c0b2	js/scripts/format-github-release.mjs (different blob)
+scripts/format-release-notes-helpers.mjs	215442cc3fe5f9ac55fbdc8720b7ef6bfccf0c81	—
+scripts/format-release-notes.mjs	8fbf2ff1d623b25586234184cfe3190241510461	js/scripts/format-release-notes.mjs (different blob)
+scripts/github-actions-log.mjs	d90597feb62e70bef29485e75b2a0d98a626ea42	—
+scripts/github-api-evidence.mjs	780d48ab99982d7400843d33cb270d40d84a241f	—
+scripts/github-api.mjs	24ca7a9cb1fa0f6461a79b534e58a87ad9ce11a0	—
+scripts/github-release-state.mjs	d5d4ba0bb5230a330708a93c3dec985f0ab04cb2	js/scripts/github-release-state.mjs (different blob)
+scripts/install-git-hooks.mjs	9614f18251884a936111f3ea5a1e59106bd9a7f7	—
+scripts/install-lychee.sh	c6d6e394cc6b693ace401ad2b24c4fff86f6d8c8	—
+scripts/instant-version-bump.mjs	c37488560db5e8a3c5da5b2070e26fef5f2942c9	js/scripts/instant-version-bump.mjs (different blob)
+scripts/js-paths.mjs	0f124c98d313c846c07559b24c6eeecd70030bf3	—
+scripts/land-via-pull-request.mjs	8f63a4c9ac0d686c3c97ac669c427b1a282d158c	—
+scripts/lint-changed-files.mjs	2505bfe1dbfdd2cd7006f86bce4e1b6927b35556	—
+scripts/lint.mjs	c49007bf08fd7e5267e6d2c7e27021eacf8772cf	—
+scripts/lychee-report.mjs	f6faf06b8537020f138fc7f24bd787ddb10e9555	—
+scripts/markdown-lines.mjs	cdb51517aee0536b4bdab37bfa6ea0cc30bb9956	—
+scripts/merge-changesets.mjs	f5295e5513e6744602446ba3fc48605145e9c367	js/scripts/merge-changesets.mjs (different blob)
+scripts/npm-audit-report.mjs	839d33a07af5a9b8e8c72d6ef53b56f4a40cb56c	—
+scripts/npm-registry.mjs	57bd9398eaeee5767a21b076209b2bd1b219fd96	js/scripts/npm-registry.mjs (different blob)
+scripts/package-info.mjs	2fc44bd2cb2e4f2b284ad8026b78e7194b9fc514	—
+scripts/pr-comparison.mjs	52309c80ec8faf9a292bb8b356517125a993ef06	—
+scripts/preflight-credentials.sh	d93f71d639ae4562a05748211dac206bd396de1e	—
+scripts/publish-failure-classifier.mjs	6a96601c6cd705d1b5dac4412a68ed2f2d28f481	js/scripts/publish-failure-classifier.mjs (different blob)
+scripts/publish-retry.mjs	7001e0aa3c548b2a941b41e4d374387e57dc4319	js/scripts/publish-retry.mjs (different blob)
+scripts/publish-to-npm.mjs	bc7bcf0a40e1a8fb9c0b12dc87055742eb134845	js/scripts/publish-to-npm.mjs (different blob)
+scripts/push-failure-classifier.mjs	aeb7705c50012e8b850675abb250617d7b92d2d2	—
+scripts/push-main-with-rebase-retry.mjs	d2d85712ad0e235e717f961cbcc72e51e72ff79e	—
+scripts/read-job-cancel-in-progress.sh	ca5b4915df3fe8295fb0328d5a742903ca932fdb	—
+scripts/recheck-broken-links.mjs	2141fff2e1d76c1c4dd2f305757d7633389ab818	—
+scripts/release-metadata.mjs	927d3a605bcbb8e8693b0e3e3b574e617bd496bb	—
+scripts/release-naming.mjs	50cbac339b5c6f2a60766b93c7ac217fd2528bd4	—
+scripts/release-publication.mjs	cdbfb2efd8818b7b315ec892ed682c80070ddd39	—
+scripts/rerun-unacquired.mjs	24305c750869c7bc0dd045aa653160a995540d92	—
+scripts/run-command.mjs	4fac0033e700f78f5f9888f5d371bae936687363	—
+scripts/run-with-budget-warning.sh	82b03f0c8e52f3c987e8ddaa9cf06f3a362f557b	—
+scripts/sanitize-npm-userconfig.mjs	b344a25c1c543176af72fd0b75c227ec1cc512f8	—
+scripts/setup-npm.mjs	46f97157492690437d7985d6f4b6faac53ca9910	js/scripts/setup-npm.mjs (different blob)
+scripts/setup-preview-gh.sh	a7ca5d08f1e54a76f81f03f8e67422ceaf87f776	—
+scripts/simulate-fresh-merge.sh	c6c9220100f993a69fe6e19e27d9ab344cb04283	.github/scripts/simulate-fresh-merge.sh (different blob)
+scripts/smoke-test-package.mjs	653fef06bd5428648fc1b761ca2a274dd51fafee	—
+scripts/update-preview-images.mjs	059e02753bcf6bacf605b742fec2910661976ffc	—
+scripts/use-module.mjs	096b9472c8fb063a6c5811acdc0d3382082d2250	—
+scripts/validate-changeset.mjs	1f235f3e20e2c35bf083f50860b98ebfcef188c8	js/scripts/validate-changeset.mjs (different blob)
+scripts/version-and-commit.mjs	25d8e7369bc5886d8440cdab95ebde2111aa8770	js/scripts/version-and-commit.mjs (different blob)
+scripts/version-lock.mjs	7d0eac3a875960e1e5722a5f4c2fa7ed8520169f	—
+scripts/wait-for-npm.mjs	b25a587581fd11ab4f7be6cf5007df07d5c793be	js/scripts/wait-for-npm.mjs (different blob)
+tests/ci-audit-regressions.test.js	d9e7c58976e86a890d9e7f09803438202106b2d1	—
+tests/ci-issue-299.test.js	8d1c61100fa0e82b90cf73f3e1556644f4cd81bc	—
+tests/ci-timeouts.test.js	a3f23c9cd82ea0c0737abac45d6af8a81b04b669	—
+tests/ci-workflow-policy.test.js	b8086b04d62eefe522a63a9559ec5980cb357f9b	—
+tests/deploy-pages.test.js	1881e7602f96e5c93a8496d0fd70e685b6e4a092	—
+tests/helpers/ci-workflow-budgets.js	9fb168b1a98251632556c13b670714be32fc2b1a	—
+tests/release-api-integrity.test.js	1d1cc2653f123f51fb1493ade096d2b3974a372d	—
+tests/release-badge.test.js	2782ffb7e9c89d5a54e9d0f003bba9e3ab35e9ea	—
+tests/release-integrity.test.js	c7a07979ac9d4404476874b2d9587bb19fbaa80b	—
+tests/release-metadata.test.js	e38eba5bedbc91fbbe1e4132ba3e778ef056e810	—
+tests/release-naming.test.js	4a7c63f42652f4061ed068a92fc7030862563b69	—
+tests/release-notes-description.test.js	915939989e62c2208c63aec263ee5bb458aa9d37	—
+tests/release-notes-integration.test.js	b506b5fcd9e97e37c95a0be61c44dfdf0cde41f1	—
+tests/release-preflight.test.js	dff52b0ffcb77a147a8ff17bd3a6b8258cb8b95e	—
+tests/release-publication.test.js	49526665518738d8c0a7d835d704d53b3c1dbc11	—
+tests/release-push-recovery.test.js	24990d96c7830e390b53a9da73c55c2958225135	—
+tests/workflows-lint.test.js	d1781aae7fd3d7d62a6b4b70a9fc5e04c247a97d	—

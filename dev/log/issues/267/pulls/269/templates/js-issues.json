@@ -1,0 +1,3124 @@
+[
+  {
+    "number": 356,
+    "title": "[WIP] Address all 11 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/356",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/356",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/356",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/356.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/356.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 355,
+    "title": "Address all 11 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/355",
+    "pull_request": null
+  },
+  {
+    "number": 354,
+    "title": "Retry transient npm registry failures in CI installs",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/354",
+    "pull_request": null
+  },
+  {
+    "number": 353,
+    "title": "Retry incomplete Bun release asset downloads",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/353",
+    "pull_request": null
+  },
+  {
+    "number": 352,
+    "title": "Classify Docker Hub token endpoint HTTP 401 as rejected release credentials",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/352",
+    "pull_request": null
+  },
+  {
+    "number": 351,
+    "title": "Isolate pipx storage for the pedantic zizmor audit",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/351",
+    "pull_request": null
+  },
+  {
+    "number": 350,
+    "title": "Require a stable GitHub page before declaring the npm release complete",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/350",
+    "pull_request": null
+  },
+  {
+    "number": 349,
+    "title": "Catch-all Actions group can hide new Dependabot updates while a group PR is open",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/349",
+    "pull_request": null
+  },
+  {
+    "number": 348,
+    "title": "Dependency graph probe can skip security review after an inconclusive API response",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/348",
+    "pull_request": null
+  },
+  {
+    "number": 347,
+    "title": "Security scans start on archive placeholder-only changes",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/347",
+    "pull_request": null
+  },
+  {
+    "number": 346,
+    "title": "Release merges changesets before deciding whether to recover the validated version",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/346",
+    "pull_request": null
+  },
+  {
+    "number": 345,
+    "title": "SARIF-only CodeQL gate misses path-export errors and omitted findings",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/345",
+    "pull_request": null
+  },
+  {
+    "number": 344,
+    "title": "Give the root npm cache one default-branch writer per platform",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/344",
+    "pull_request": null
+  },
+  {
+    "number": 343,
+    "title": "fix: report registry cancellation separately and classify placeholders from raw merge-tree records",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/343",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/343",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/343",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/343.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/343.patch",
+      "merged_at": "2026-12-04T04:19:38Z"
+    }
+  },
+  {
+    "number": 342,
+    "title": "Address all 2 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/342",
+    "pull_request": null
+  },
+  {
+    "number": 341,
+    "title": "build(deps): bump the actions group across 1 directory with 3 updates",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/341",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/341",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/341",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/341.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/341.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 340,
+    "title": "build(deps-dev): bump lino-arguments from 0.4.0 to 0.4.1",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/340",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/340",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/340",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/340.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/340.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 339,
+    "title": "build(deps-dev): bump jscpd from 5.4.0 to 5.4.3",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/339",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/339",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/339",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/339.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/339.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 338,
+    "title": "build(deps-dev): bump eslint-plugin-prettier from 5.5.4 to 5.5.7",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/338",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/338",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/338",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/338.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/338.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 337,
+    "title": "build(deps-dev): bump lint-staged from 16.4.0 to 17.6.2",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/337",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/337",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/337",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/337.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/337.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 336,
+    "title": "build(deps-dev): bump command-stream from 2.4.0 to 3.0.0",
+    "state": "open",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/336",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/336",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/336",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/336.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/336.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 335,
+    "title": "Require tested merge-tree evidence before skipping CI on a placeholder push",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/335",
+    "pull_request": null
+  },
+  {
+    "number": 334,
+    "title": "Report registry upload cancellation separately from Docker Hub write access",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/334",
+    "pull_request": null
+  },
+  {
+    "number": 333,
+    "title": "Fix CI reliability and require same-revision audits for releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/333",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/333",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/333",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/333.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/333.patch",
+      "merged_at": "2026-12-03T23:30:26Z"
+    }
+  },
+  {
+    "number": 332,
+    "title": "Address all 20 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/332",
+    "pull_request": null
+  },
+  {
+    "number": 331,
+    "title": "Scheduled CodeQL re-analyses an unchanged main SHA and fails to save an existing TRAP-cache key",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/331",
+    "pull_request": null
+  },
+  {
+    "number": 330,
+    "title": "npm audit gate fails on cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m) and minimatch <=11.0.7 (GHSA-cf2h-pxjq-68xw)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/330",
+    "pull_request": null
+  },
+  {
+    "number": 329,
+    "title": "Give the example app npm cache one publisher per runner OS",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/329",
+    "pull_request": null
+  },
+  {
+    "number": 328,
+    "title": "A failed dependency audit must block release creation and publication",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/328",
+    "pull_request": null
+  },
+  {
+    "number": 327,
+    "title": "Accept the name-keyed npm 12 pack JSON in the tarball size check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/327",
+    "pull_request": null
+  },
+  {
+    "number": 326,
+    "title": "Docs-only main push can report green while the preceding failed test remains",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/326",
+    "pull_request": null
+  },
+  {
+    "number": 325,
+    "title": "Keep default-branch checks for each commit and preserve manual runs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/325",
+    "pull_request": null
+  },
+  {
+    "number": 324,
+    "title": "Preserve Lychee URLs verbatim in Wayback lookups",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/324",
+    "pull_request": null
+  },
+  {
+    "number": 323,
+    "title": "npm preflight reports token exchange as verified for stage-only publishers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/323",
+    "pull_request": null
+  },
+  {
+    "number": 322,
+    "title": "Link recovery marks a GET 404 healthy when HEAD returns 200",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/322",
+    "pull_request": null
+  },
+  {
+    "number": 321,
+    "title": "Syntax gate passes untyped .js files with ESM syntax errors on Node 20 and 22 (node --check exits 0)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/321",
+    "pull_request": null
+  },
+  {
+    "number": 320,
+    "title": "Versioning dry run fails lint on a pull request when no changeset is pending (changesets 3 exits 1) and skips every later lint step",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/320",
+    "pull_request": null
+  },
+  {
+    "number": 319,
+    "title": "CodeQL result gate fails forever on a reviewed and dismissed alert, and rejected findings do not name their file and line",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/319",
+    "pull_request": null
+  },
+  {
+    "number": 318,
+    "title": "One transient GitHub API failure fails CI jobs: gh helpers do not retry (5xx, connection reset, \"unexpected end of JSON input\")",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/318",
+    "pull_request": null
+  },
+  {
+    "number": 317,
+    "title": "[js template] `actions/cache/restore@v5` and `actions/cache/save@v5` are a major behind (v6), and no Dependabot config catches it",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/317",
+    "pull_request": null
+  },
+  {
+    "number": 316,
+    "title": "Linux descendant cleanup test can misreport a reaped process as alive",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/316",
+    "pull_request": null
+  },
+  {
+    "number": 315,
+    "title": "CI can skip required checks for cumulative changes and configured Dockerfiles",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/315",
+    "pull_request": null
+  },
+  {
+    "number": 314,
+    "title": "Limit release credential preflight to trusted default-branch events",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/314",
+    "pull_request": null
+  },
+  {
+    "number": 313,
+    "title": "Dependency graph preflight diagnoses every non-rate-limit 403 as a disabled graph",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/313",
+    "pull_request": null
+  },
+  {
+    "number": 312,
+    "title": "Pages prerequisite failure hides the example web build",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/312",
+    "pull_request": null
+  },
+  {
+    "number": 311,
+    "title": "fix: bind Pages deployment retries to the uploaded artifact",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/311",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/311",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/311",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/311.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/311.patch",
+      "merged_at": "2026-11-21T02:33:24Z"
+    }
+  },
+  {
+    "number": 310,
+    "title": "Pages retry can adopt an earlier upload from the same source commit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/310",
+    "pull_request": null
+  },
+  {
+    "number": 309,
+    "title": "fix: harden CI lint, execution budgets, and dependency checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/309",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/309",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/309",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/309.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/309.patch",
+      "merged_at": "2026-11-20T06:00:31Z"
+    }
+  },
+  {
+    "number": 308,
+    "title": "Address all 7 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/308",
+    "pull_request": null
+  },
+  {
+    "number": 307,
+    "title": "Security audit fails on the picomatch single-branch ReDoS advisory in both npm locks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/307",
+    "pull_request": null
+  },
+  {
+    "number": 306,
+    "title": "deprecated-packages.test.js reads only the lockfile's deprecated field: a version deprecated after locking passes (add a live registry check)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/306",
+    "pull_request": null
+  },
+  {
+    "number": 305,
+    "title": "15 networked installs run without a step budget, and ci-timeouts.test.js checks only release.yml, skips composite actions and quoted wrapper paths",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/305",
+    "pull_request": null
+  },
+  {
+    "number": 304,
+    "title": "run-with-budget-warning.sh loses its ::warning/::error annotations when the command's last output has no trailing newline",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/304",
+    "pull_request": null
+  },
+  {
+    "number": 303,
+    "title": "Secrets scan installs the deprecated @secretlint/secretlint-rule-preset-recommend: secretlint 14 has the rules built in",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/303",
+    "pull_request": null
+  },
+  {
+    "number": 302,
+    "title": "artifact-transport lockfile pins fast-xml-parser 5.11.2 (GHSA-474x-hrwr-fgx4); npm audit fix resolves it",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/302",
+    "pull_request": null
+  },
+  {
+    "number": 301,
+    "title": "npm run lint passes a PR that pushes a function over the complexity limit: function-level warnings sit on the unchanged header line, so main fails after merge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/301",
+    "pull_request": null
+  },
+  {
+    "number": 300,
+    "title": "fix: harden CI evidence and npm release gates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/300",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/300",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/300",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/300.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/300.patch",
+      "merged_at": "2026-11-13T00:19:14Z"
+    }
+  },
+  {
+    "number": 299,
+    "title": "Address all 5 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/299",
+    "pull_request": null
+  },
+  {
+    "number": 298,
+    "title": "Release retries npm `E413 Payload Too Large` and has no tarball size gate, so an oversized package fails only after every build has passed",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/298",
+    "pull_request": null
+  },
+  {
+    "number": 297,
+    "title": "CI gates: compressed logs skip the secrets scan, CodeQL messages can inject workflow commands, PR runs write caches that evict main's, and lychee is verified only against its own release",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/297",
+    "pull_request": null
+  },
+  {
+    "number": 296,
+    "title": "A PR that changes only examples/*.js skips the syntax check that covers it (false negative)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/296",
+    "pull_request": null
+  },
+  {
+    "number": 295,
+    "title": "javascript-first workflows miss init.defaultBranch: 4 git init hints per run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/295",
+    "pull_request": null
+  },
+  {
+    "number": 294,
+    "title": "ShellCheck job prints a pipx \"already on your PATH\" warning on every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/294",
+    "pull_request": null
+  },
+  {
+    "number": 293,
+    "title": "fix: cancel stale checks and harden hook and link setup",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/293",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/293",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/293",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/293.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/293.patch",
+      "merged_at": "2026-11-09T15:15:58Z"
+    }
+  },
+  {
+    "number": 292,
+    "title": "Address all 3 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/292",
+    "pull_request": null
+  },
+  {
+    "number": 291,
+    "title": "Broken Link Checker fails without a broken link when the lychee download hits one transient error (lychee-action has no retry)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/291",
+    "pull_request": null
+  },
+  {
+    "number": 290,
+    "title": "Husky prepare reports success after an installation error when hooksPath already exists",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/290",
+    "pull_request": null
+  },
+  {
+    "number": 289,
+    "title": "Cancel superseded read-only checks on main while preserving active writers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/289",
+    "pull_request": null
+  },
+  {
+    "number": 288,
+    "title": "fix: preserve validated releases and enforce complete CI evidence",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/288",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/288",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/288",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/288.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/288.patch",
+      "merged_at": "2026-11-06T06:51:00Z"
+    }
+  },
+  {
+    "number": 287,
+    "title": "Address all 4 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/287",
+    "pull_request": null
+  },
+  {
+    "number": 286,
+    "title": "CI gates drop adjacent lychee failures and accept CodeQL extraction errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/286",
+    "pull_request": null
+  },
+  {
+    "number": 285,
+    "title": "Preview screenshot container lacks gh; PR checks skip the failing environment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/285",
+    "pull_request": null
+  },
+  {
+    "number": 284,
+    "title": "CI audit: transitive advisories and incomplete local-action compatibility policy",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/284",
+    "pull_request": null
+  },
+  {
+    "number": 283,
+    "title": "Retry internal commit_refs_rules push failures without rebasing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/283",
+    "pull_request": null
+  },
+  {
+    "number": 282,
+    "title": "fix: retry Pages deploys, recheck links weekly, report all npm advisories, rerun unacquired runners",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/282",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/282",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/282",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/282.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/282.patch",
+      "merged_at": "2026-11-02T22:00:54Z"
+    }
+  },
+  {
+    "number": 281,
+    "title": "Address all 4 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/281",
+    "pull_request": null
+  },
+  {
+    "number": 280,
+    "title": "A macOS job that never gets a hosted runner fails the release gate and is never retried",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/280",
+    "pull_request": null
+  },
+  {
+    "number": 279,
+    "title": "npm-audit is green while four moderate advisories are open: `--audit-level=high` hides them, and nothing reports them",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/279",
+    "pull_request": null
+  },
+  {
+    "number": 278,
+    "title": "Broken Link Checker never runs on a schedule, and its lychee cache is discarded as \"too old\" on almost every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/278",
+    "pull_request": null
+  },
+  {
+    "number": 277,
+    "title": "Pages deployment fails on a single transient HTTP 500: actions/deploy-pages@v5 never retries creating the deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/277",
+    "pull_request": null
+  },
+  {
+    "number": 276,
+    "title": "fix: close CI audit coverage gaps and remove dependency deprecations",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/276",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/276",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/276",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/276.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/276.patch",
+      "merged_at": "2026-11-01T21:29:43Z"
+    }
+  },
+  {
+    "number": 275,
+    "title": "CI audit: syntax and CodeQL coverage gaps, install-script policy and artifact deprecations",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/275",
+    "pull_request": null
+  },
+  {
+    "number": 274,
+    "title": "fix: enforce complete release and security evidence",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/274",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/274",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/274",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/274.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/274.patch",
+      "merged_at": "2026-10-29T23:04:32Z"
+    }
+  },
+  {
+    "number": 273,
+    "title": "Address all 9 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/273",
+    "pull_request": null
+  },
+  {
+    "number": 272,
+    "title": "Release changelog extraction treats version headings inside fenced examples as release boundaries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/272",
+    "pull_request": null
+  },
+  {
+    "number": 271,
+    "title": "Release formatters turn refused or unknown API lookups into successful incomplete formatting",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/271",
+    "pull_request": null
+  },
+  {
+    "number": 270,
+    "title": "Version bump scripts re-resolve the validated lockfile and prune peer packages",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/270",
+    "pull_request": null
+  },
+  {
+    "number": 269,
+    "title": "Scope Bun test discovery to maintained tests; archived reference tests execute in CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/269",
+    "pull_request": null
+  },
+  {
+    "number": 268,
+    "title": "Pin pre-commit lint-staged config to prevent archived package tasks from running",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/268",
+    "pull_request": null
+  },
+  {
+    "number": 267,
+    "title": "Missing lychee report is reported as all_archived=true and exit 0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/267",
+    "pull_request": null
+  },
+  {
+    "number": 266,
+    "title": "Security terminal gate can pass while the separate CodeQL check reports findings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/266",
+    "pull_request": null
+  },
+  {
+    "number": 265,
+    "title": "CodeQL emits diff-limit warnings for PRs touching 300 or more files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/265",
+    "pull_request": null
+  },
+  {
+    "number": 264,
+    "title": "Retry transient artifact transport failures without rerunning validated tests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/264",
+    "pull_request": null
+  },
+  {
+    "number": 263,
+    "title": "fix: pin release helpers and repair cross-platform CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/263",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/263",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/263",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/263.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/263.patch",
+      "merged_at": "2026-10-24T15:48:32Z"
+    }
+  },
+  {
+    "number": 262,
+    "title": "Address all 6 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/262",
+    "pull_request": null
+  },
+  {
+    "number": 261,
+    "title": "check-web-archive.mjs reads a failed Wayback lookup (429, 5xx, dropped connection) as \"No archived version\" and tells the author to replace the link",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/261",
+    "pull_request": null
+  },
+  {
+    "number": 260,
+    "title": "Shell scripts are checked out with CRLF on windows-2025 (no .gitattributes): bash fails on 'set: pipefail\\r'",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/260",
+    "pull_request": null
+  },
+  {
+    "number": 259,
+    "title": "install-git-hooks.mjs spawns npx with execFileSync, which cannot run npx.cmd on Windows, and every install-git-hooks test is skipped there",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/259",
+    "pull_request": null
+  },
+  {
+    "number": 258,
+    "title": "Release scripts eval unpinned https://unpkg.com/use-m/use.js and load unpinned command-stream in jobs holding contents: write and id-token: write",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/258",
+    "pull_request": null
+  },
+  {
+    "number": 257,
+    "title": "check-ci-workflows.mjs crashes with ENOENT in repositories without .github/actions; status-gate docstring still says if: always()",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/257",
+    "pull_request": null
+  },
+  {
+    "number": 256,
+    "title": "Secrets scan (`npx -p secretlint -p preset`) fails with \"rule module is not found\" when the preset is already in node_modules; run it before install",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/256",
+    "pull_request": null
+  },
+  {
+    "number": 255,
+    "title": "fix: repair release pipelines and add JavaScript-first gates",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/255",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/255",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/255",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/255.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/255.patch",
+      "merged_at": "2026-10-24T10:43:59Z"
+    }
+  },
+  {
+    "number": 254,
+    "title": "Address all 23 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/254",
+    "pull_request": null
+  },
+  {
+    "number": 253,
+    "title": "Status gate tooling: block-form needs parser stops at a comment or blank line, and fork PRs resolve the wrong head via refs/heads/<head_ref>",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/253",
+    "pull_request": null
+  },
+  {
+    "number": 252,
+    "title": "run-with-budget-warning.sh terminates commands up to a second before their budget: bash SECONDS is compared with -ge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/252",
+    "pull_request": null
+  },
+  {
+    "number": 251,
+    "title": "Standalone shell scripts are never shellchecked: 3 findings on main, including a cd without || exit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/251",
+    "pull_request": null
+  },
+  {
+    "number": 250,
+    "title": "actions/deploy-pages@v5 prints the punycode DEP0040 deprecation on every Pages deployment",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/250",
+    "pull_request": null
+  },
+  {
+    "number": 249,
+    "title": "Dependency Review fails every PR when the Dependency graph is disabled, and a naive probe mistakes rate limits and 5xx for a disabled graph",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/249",
+    "pull_request": null
+  },
+  {
+    "number": 248,
+    "title": "release.yml bump_type has no default (HTTP 422); links.yml --cache is never persisted and its report artifact is never uploaded; prettier || true hides errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/248",
+    "pull_request": null
+  },
+  {
+    "number": 247,
+    "title": "Skipped matrix jobs are listed as 'Build Docker Image (${{ matrix.platform }})': names with matrix expressions are never expanded for skipped jobs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/247",
+    "pull_request": null
+  },
+  {
+    "number": 246,
+    "title": "Example app lockfile ships sprintf-js 1.1.3 (GHSA-hp3w-g68c-fv3c, no patched release) and npm audit --audit-level=high hides it; a global-agent ^4.1.3 override removes it and boolean@3.2.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/246",
+    "pull_request": null
+  },
+  {
+    "number": 245,
+    "title": "preview-regen: a missing RELEASE_PR_TOKEN fails pushes that main would accept, the summary reports a commit that failed, and the failure artifact lists web/ paths that do not exist",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/245",
+    "pull_request": null
+  },
+  {
+    "number": 244,
+    "title": "Repositories created from the template go red on their first merge with configure-pages 'Not Found'; pull requests never check the Pages source",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/244",
+    "pull_request": null
+  },
+  {
+    "number": 243,
+    "title": "Example app logs four permanent 'npm warn deprecated' lines (electron-builder 26 chain); nothing stops a new deprecated package from hiding among them",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/243",
+    "pull_request": null
+  },
+  {
+    "number": 242,
+    "title": "format-release-notes.mjs drops everything after '---' and every later changeset entry, and links only the first PR",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/242",
+    "pull_request": null
+  },
+  {
+    "number": 241,
+    "title": "npm run lint exits 0 with warnings, and on main hides all six existing warnings, so CI never enforces what the pre-commit hook (--max-warnings 0) rejects",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/241",
+    "pull_request": null
+  },
+  {
+    "number": 240,
+    "title": "Deno on Windows: the Changesets fixture times out, only the direct child is killed, and rmSync EBUSY replaces the timeout in the report",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/240",
+    "pull_request": null
+  },
+  {
+    "number": 239,
+    "title": "Release preflight fails every fresh fork with 'npm OIDC package exchange rejected (404); configure a trusted publisher or bootstrap token' without saying which action applies",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/239",
+    "pull_request": null
+  },
+  {
+    "number": 238,
+    "title": "eslint ^9 is deprecated on every install, and eslint.config.js imports @eslint/js without declaring it, so the ESLint 10 bump breaks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/238",
+    "pull_request": null
+  },
+  {
+    "number": 237,
+    "title": "preview-regen never detects drift: container jobs run sh (no [[ ]]) and git fails on dubious ownership, yet the job passes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/237",
+    "pull_request": null
+  },
+  {
+    "number": 236,
+    "title": "format-release-notes.mjs flattens multi-paragraph changesets and nested lists, drops text after ---",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/236",
+    "pull_request": null
+  },
+  {
+    "number": 235,
+    "title": "detect-code-changes does not count shell scripts (.sh) as code, so a script-only PR skips the checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/235",
+    "pull_request": null
+  },
+  {
+    "number": 234,
+    "title": "actions/checkout@v6 and actions/setup-node@v6 are a major behind (v7.0.1 and v7.1.0)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/234",
+    "pull_request": null
+  },
+  {
+    "number": 233,
+    "title": "queue: max was removed as unsupported, but GitHub documents it: restore it on writer jobs and ignore the actionlint message until rhysd/actionlint#654",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/233",
+    "pull_request": null
+  },
+  {
+    "number": 232,
+    "title": "Changeset check fails every Dependabot PR: exempt PRs authored by dependabot[bot]",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/232",
+    "pull_request": null
+  },
+  {
+    "number": 231,
+    "title": "fix: scope JavaScript-first gates to Rust template integration",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/231",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/231",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/231",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/231.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/231.patch",
+      "merged_at": "2026-11-09T18:28:07Z"
+    }
+  },
+  {
+    "number": 230,
+    "title": "Add reusable native JavaScript-first gate and single push gate policy",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/230",
+    "pull_request": null
+  },
+  {
+    "number": 229,
+    "title": "fix: Restore audit coverage, cross-runtime tests, and release verification",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/229",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/229",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/229",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/229.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/229.patch",
+      "merged_at": "2026-10-10T11:47:48Z"
+    }
+  },
+  {
+    "number": 228,
+    "title": "Address all 10 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/228",
+    "pull_request": null
+  },
+  {
+    "number": 227,
+    "title": "publish-to-npm prints the changeset publish output twice (command-stream already mirrors it)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/227",
+    "pull_request": null
+  },
+  {
+    "number": 226,
+    "title": "check-package-manager warns on every release about the deno.lock that deno.json keeps",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/226",
+    "pull_request": null
+  },
+  {
+    "number": 225,
+    "title": "jscpd 5 ignores 'skipComments' in .jscpd.json (unknown field warning on every lint run); use \"mode\": \"weak\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/225",
+    "pull_request": null
+  },
+  {
+    "number": 224,
+    "title": "workflows.yml: pedantic zizmor pass runs in offline mode, and paths filters miss .github/actions and the scripts the jobs run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/224",
+    "pull_request": null
+  },
+  {
+    "number": 223,
+    "title": "example-app: npm 11.19 warns 'install scripts not yet covered by allowScripts' on every npm ci",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/223",
+    "pull_request": null
+  },
+  {
+    "number": 222,
+    "title": "Tests vanish or pass vacuously on some runners (Deno 417 vs Node 569); report skips with a reason and run deno test -A --parallel",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/222",
+    "pull_request": null
+  },
+  {
+    "number": 221,
+    "title": "Post-publish verification window (930 s) is only 56 s longer than an observed 874 s npm visibility lag",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/221",
+    "pull_request": null
+  },
+  {
+    "number": 220,
+    "title": "Deno use-m skip blames an unreachable CDN when the net permission is denied; deno.lock drift is unguarded",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/220",
+    "pull_request": null
+  },
+  {
+    "number": 219,
+    "title": "links.yml: './**/*.html' glob makes lychee warn \"No files found for this input source\" on every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/219",
+    "pull_request": null
+  },
+  {
+    "number": 218,
+    "title": "zizmor reproduce command and triggers miss .github/dependabot.yml that the action audits",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/218",
+    "pull_request": null
+  },
+  {
+    "number": 217,
+    "title": "fix: Pin release formatting and reject moved changesets",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/217",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/217",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/217",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/217.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/217.patch",
+      "merged_at": "2026-10-07T14:30:17Z"
+    }
+  },
+  {
+    "number": 216,
+    "title": "Address all 2 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/216",
+    "pull_request": null
+  },
+  {
+    "number": 215,
+    "title": "validate-changeset counts a moved pending changeset as a new one (--no-renames reports the move as A)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/215",
+    "pull_request": null
+  },
+  {
+    "number": 214,
+    "title": "Release still fails with `spawn deno ENOENT`: Changesets 3 picks the Deno formatter for any deno.json, so the #154 devEngines fix does not apply",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/214",
+    "pull_request": null
+  },
+  {
+    "number": 213,
+    "title": "fix: Repair release guards, credential verification, and CI policies",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/213",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/213",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/213",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/213.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/213.patch",
+      "merged_at": "2026-10-07T01:39:55Z"
+    }
+  },
+  {
+    "number": 212,
+    "title": "Address all 7 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/212",
+    "pull_request": null
+  },
+  {
+    "number": 211,
+    "title": "Release gate only checks npm, so a version on npm without a GitHub release is never repaired (also: CodeQL scans experiments/, floating macOS/Windows labels)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/211",
+    "pull_request": null
+  },
+  {
+    "number": 210,
+    "title": "The zizmor job runs two zizmor versions (1.29.0 action, 1.30.0 pedantic pass), and secretlint is installed unpinned",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/210",
+    "pull_request": null
+  },
+  {
+    "number": 209,
+    "title": "run-with-budget-warning.sh lists surviving processes on one line with a literal \\n, and its SIGTERM test child busy-loops a CPU core",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/209",
+    "pull_request": null
+  },
+  {
+    "number": 208,
+    "title": "Release formatter skips unformatted notes containing a shields.io mention or unrelated badge",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/208",
+    "pull_request": null
+  },
+  {
+    "number": 207,
+    "title": "Release preflight marks npm OIDC verified without checking the package token exchange",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/207",
+    "pull_request": null
+  },
+  {
+    "number": 206,
+    "title": "CI changeset validation can accept a pre-existing fragment when Git comparison fails",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/206",
+    "pull_request": null
+  },
+  {
+    "number": 205,
+    "title": "Version guard rejects formatting changes and passes when the base ref is unavailable",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/205",
+    "pull_request": null
+  },
+  {
+    "number": 204,
+    "title": "fix: retry transient links and pin Bun after release reliability fixes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/204",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/204",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/204",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/204.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/204.patch",
+      "merged_at": "2026-10-05T10:10:33Z"
+    }
+  },
+  {
+    "number": 203,
+    "title": "Address all 6 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/203",
+    "pull_request": null
+  },
+  {
+    "number": 202,
+    "title": "Broken Link Checker: github.com 503 throttling is treated as a final broken link (false positive)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/202",
+    "pull_request": null
+  },
+  {
+    "number": 201,
+    "title": "release.yml installs bun-version: latest while Node and Deno are pinned to a major line",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/201",
+    "pull_request": null
+  },
+  {
+    "number": 200,
+    "title": "fix: make protected releases and npm verification reliable",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/200",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/200",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/200",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/200.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/200.patch",
+      "merged_at": "2026-10-05T09:47:14Z"
+    }
+  },
+  {
+    "number": 199,
+    "title": "Address all 3 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/199",
+    "pull_request": null
+  },
+  {
+    "number": 198,
+    "title": "Release fails on every changeset release: checkStagedFormatting passes deleted .changeset files to prettier (git diff --cached --name-only includes deletions)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/198",
+    "pull_request": null
+  },
+  {
+    "number": 197,
+    "title": "Post-publish verification can fail before npm's five-minute cache horizon",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/197",
+    "pull_request": null
+  },
+  {
+    "number": 196,
+    "title": "Support protected releases without mandatory RELEASE_PR_TOKEN",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/196",
+    "pull_request": null
+  },
+  {
+    "number": 195,
+    "title": "Fix protected release PR checks and pin Ubuntu 24.04",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/195",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/195",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/195",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/195.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/195.patch",
+      "merged_at": "2026-09-21T08:56:39Z"
+    }
+  },
+  {
+    "number": 194,
+    "title": "Address all 2 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/194",
+    "pull_request": null
+  },
+  {
+    "number": 193,
+    "title": "CI: pin Ubuntu 24.04 before ubuntu-latest migrates to Ubuntu 26",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/193",
+    "pull_request": null
+  },
+  {
+    "number": 192,
+    "title": "Release PR fallback deadlocks when Pipeline Status is required",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/192",
+    "pull_request": null
+  },
+  {
+    "number": 191,
+    "title": "Harden CI pipeline verdicts and process cleanup",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/191",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/191",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/191",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/191.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/191.patch",
+      "merged_at": "2026-09-15T16:23:56Z"
+    }
+  },
+  {
+    "number": 190,
+    "title": "Address all 6 open issues in link-foundation/js-ai-driven-development-pipeline-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/190",
+    "pull_request": null
+  },
+  {
+    "number": 189,
+    "title": "`run-with-budget-warning.sh` control state is deleted by a wrapped command that cleans TMPDIR",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/189",
+    "pull_request": null
+  },
+  {
+    "number": 188,
+    "title": "Text a pull request wrote is printed to the CI log unbracketed, so a changeset quoting `##[error]` annotates the run — and can also switch off command processing or mask arbitrary text",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/188",
+    "pull_request": null
+  },
+  {
+    "number": 187,
+    "title": "`run-with-budget-warning.sh` reports a command as finished while its own children keep running, and the survivors hold the step open until `timeout-minutes` cancels the job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/187",
+    "pull_request": null
+  },
+  {
+    "number": 186,
+    "title": "`check-pipeline-status.sh` excuses every cancellation in a superseded run, including jobs whose `cancel-in-progress` is `false` and which no supersede could have reached",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/186",
+    "pull_request": null
+  },
+  {
+    "number": 185,
+    "title": "docker-publish writes :latest and :${VERSION} without reading back what they serve; the python template verifies and this one does not",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/185",
+    "pull_request": null
+  },
+  {
+    "number": 184,
+    "title": "`all_recovered` is computed from the re-asked subset alone, so a report holding one 404 and one connection reset ends the run green",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/184",
+    "pull_request": null
+  },
+  {
+    "number": 183,
+    "title": "Fix all open pipeline issues",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/183",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/183",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/183",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/183.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/183.patch",
+      "merged_at": "2026-09-08T20:40:51Z"
+    }
+  },
+  {
+    "number": 182,
+    "title": "Link checker relies on --max-retries, which cannot cover a connection reset during connect: a healthy URL fails the run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/182",
+    "pull_request": null
+  },
+  {
+    "number": 181,
+    "title": "`release.yml` first exercises `NPM_TOKEN` and `DOCKERHUB_TOKEN` at publish time, 30 capped minutes into the run, so a revoked token costs the whole build (no `release-preflight` job)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/181",
+    "pull_request": null
+  },
+  {
+    "number": 180,
+    "title": "`getStepBudgetSeconds` collects budgets without their step's `if:` condition and only matches literal integers, so mutually exclusive matrix legs are double-counted and a `\"$VAR\"` budget is dropped",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/180",
+    "pull_request": null
+  },
+  {
+    "number": 179,
+    "title": "`persist-credentials: false` is set on 2 of 27 checkouts (js) / 2 of 11 (php) / 1 of 13 (csharp); zizmor reports the rest but `--min-confidence medium` hides every one of them",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/179",
+    "pull_request": null
+  },
+  {
+    "number": 178,
+    "title": "The zizmor job leaves `version:` at its default and documents a version the action cannot install; `zizmor-action@v0.6.2`'s `latest` is frozen at 1.29.0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/178",
+    "pull_request": null
+  },
+  {
+    "number": 177,
+    "title": "`.github/zizmor.yml` declares `'*': hash-pin`, but the actionlint container is pinned by tag; `unpinned-uses` only covers *action* references and the `unpinned-images` audit that covers container references is Pedantic-persona",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/177",
+    "pull_request": null
+  },
+  {
+    "number": 176,
+    "title": "CI/CD: prove the release can be published before building it (preflight credentials on main)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/176",
+    "pull_request": null
+  },
+  {
+    "number": 175,
+    "title": "pipeline-status.needs is a hand-maintained copy of the job list: a job left out of it can fail while \"All required jobs succeeded\" exits 0",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/175",
+    "pull_request": null
+  },
+  {
+    "number": 174,
+    "title": "check-file-line-limits.sh walks `find`, not the tracked file list: a TypeScript project, a renamed release.yml and an empty tree all report \"All checked files are within the 1500 line limit!\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/174",
+    "pull_request": null
+  },
+  {
+    "number": 173,
+    "title": "validate-docs checks that four files exist and nothing about their contents: a required README section can be deleted with the pipeline green",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/173",
+    "pull_request": null
+  },
+  {
+    "number": 172,
+    "title": "actionlint is pinned to 1.7.7: it cannot report a `paths:` filter that silently matches nothing, and rejects runner labels GitHub already provides",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/172",
+    "pull_request": null
+  },
+  {
+    "number": 171,
+    "title": "The version commit the release job pushes to `main` is never linted, formatted or tested — a broken release lands on the default branch and fails on the next contributor's PR",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/171",
+    "pull_request": null
+  },
+  {
+    "number": 170,
+    "title": "Release scripts print \"✅ Version bump complete\" after `changeset version` crashes: `command-stream`'s `$` resolves on a non-zero exit, so every `catch` in the release path is unreachable",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/170",
+    "pull_request": null
+  },
+  {
+    "number": 169,
+    "title": "simulate-fresh-merge.sh: one transient git fetch failure fails the whole job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/169",
+    "pull_request": null
+  },
+  {
+    "number": 168,
+    "title": "setup-npm.mjs: tarball fallback has no retry, and a truncated download leaves a half-populated npm directory",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/168",
+    "pull_request": null
+  },
+  {
+    "number": 167,
+    "title": "check-pipeline-status.sh is wired into release.yml only, and cannot tell a superseded run from a timeout on main",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/167",
+    "pull_request": null
+  },
+  {
+    "number": 166,
+    "title": "husky exits 0 for every failure it has: \"prepare\": \"husky || true\" reports a hook install that never happened",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/166",
+    "pull_request": null
+  },
+  {
+    "number": 165,
+    "title": "docker/build-push-action writes to the default GitHub Actions cache scope, so separate builds overwrite each other and crowd out actions/cache entries",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/165",
+    "pull_request": null
+  },
+  {
+    "number": 164,
+    "title": "run-with-budget-warning.sh: liveness is tracked on the wrapper subshell, so a command that ignores SIGTERM is never SIGKILLed and survives the step",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/164",
+    "pull_request": null
+  },
+  {
+    "number": 163,
+    "title": "publish-retry: recognise E409 \"previously staged version\" as already published",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/163",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/163",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/163",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/163.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/163.patch",
+      "merged_at": "2026-09-05T09:53:00Z"
+    }
+  },
+  {
+    "number": 162,
+    "title": "Bound the use-m CDN load with a deadline and retry, and report its failure from the scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/162",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/162",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/162",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/162.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/162.patch",
+      "merged_at": "2026-09-05T09:44:12Z"
+    }
+  },
+  {
+    "number": 161,
+    "title": "use-m is fetched with no timeout and no retry at module scope: a CDN blip kills release scripts with a bare \"TypeError: fetch failed\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/161",
+    "pull_request": null
+  },
+  {
+    "number": 160,
+    "title": "artipacked is invisible to the zizmor job: min-confidence medium hides all 25 checkouts that persist credentials",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/160",
+    "pull_request": null
+  },
+  {
+    "number": 159,
+    "title": "links.yml: .lycheeignore is missing from the paths filter, so adding an ignore entry does not re-run the link check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/159",
+    "pull_request": null
+  },
+  {
+    "number": 158,
+    "title": "publish-retry: E409 \"Cannot publish over previously staged version\" is not recognised as already-published, so a successful release fails the job",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/158",
+    "pull_request": null
+  },
+  {
+    "number": 157,
+    "title": "jscpd duplication check analyses zero files: `\"format\": \"console\"` names a language, not a reporter",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/157",
+    "pull_request": null
+  },
+  {
+    "number": 156,
+    "title": "detect-code-changes classifies a PR by its last commit only: code jobs skip on a multi-commit push, and on any push that cancels the run before it",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/156",
+    "pull_request": null
+  },
+  {
+    "number": 155,
+    "title": "Workflows job is latently broken: zizmor 1.30.0's self-repository audit fails, and its suggested fix breaks actionlint",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/155",
+    "pull_request": null
+  },
+  {
+    "number": 154,
+    "title": "changeset version will spawn 'deno x prettier' after the changesets 3.x upgrade: deno.lock outranks package-lock.json and package.json declares no package manager",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/154",
+    "pull_request": null
+  },
+  {
+    "number": 153,
+    "title": "Load use-m modules through a CommonJS interop shim so scripts work on Node 24",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/153",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/153",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/153",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/153.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/153.patch",
+      "merged_at": "2026-09-03T20:02:56Z"
+    }
+  },
+  {
+    "number": 152,
+    "title": "use-m returns {default, 'module.exports'} on Node 24: every script destructuring $ from command-stream fails with \"$ is not a function\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/152",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/152",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/152",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/152.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/152.patch",
+      "merged_at": "2026-09-02T07:48:09Z"
+    }
+  },
+  {
+    "number": 151,
+    "title": "use-m returns {default, 'module.exports'} on Node 24: every script destructuring $ from command-stream fails with \"$ is not a function\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/151",
+    "pull_request": null
+  },
+  {
+    "number": 150,
+    "title": "Distinguish an unreachable npm registry from an unpublished version in wait-for-npm.mjs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/150",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/150",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/150",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/150.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/150.patch",
+      "merged_at": "2026-08-28T21:11:37Z"
+    }
+  },
+  {
+    "number": 149,
+    "title": "wait-for-npm.mjs reports a successful release as failed when the registry is unreachable",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/149",
+    "pull_request": null
+  },
+  {
+    "number": 148,
+    "title": "fix: attribute bot release commits with the 41898282+ e-mail prefix",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/148",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/148",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/148",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/148.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/148.patch",
+      "merged_at": "2026-08-28T11:36:48Z"
+    }
+  },
+  {
+    "number": 147,
+    "title": "ci: lint workflows with actionlint and zizmor, and fix their findings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/147",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/147",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/147",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/147.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/147.patch",
+      "merged_at": "2026-08-28T11:29:09Z"
+    }
+  },
+  {
+    "number": 146,
+    "title": "fix: land the release push through a pull request when a repository ruleset declines it",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/146",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/146",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/146",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/146.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/146.patch",
+      "merged_at": "2026-08-28T11:12:13Z"
+    }
+  },
+  {
+    "number": 145,
+    "title": "No actionlint/zizmor check in CI, plus two minor shellcheck findings (SC2046 in release.yml, SC2034 in example-app.yml)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/145",
+    "pull_request": null
+  },
+  {
+    "number": 144,
+    "title": "Release commits are unattributed: bot e-mail is missing the 41898282+ prefix in version-and-commit.mjs and simulate-fresh-merge.sh",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/144",
+    "pull_request": null
+  },
+  {
+    "number": 143,
+    "title": "Release push to main cannot succeed under a pull_request ruleset: rebase-retry misclassifies GH013 as a lost race",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/143",
+    "pull_request": null
+  },
+  {
+    "number": 142,
+    "title": "fix: match detect-code-changes ignore list in the multi-language (js/) layout",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/142",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/142",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/142",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/142.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/142.patch",
+      "merged_at": "2026-08-28T10:37:44Z"
+    }
+  },
+  {
+    "number": 141,
+    "title": "detect-code-changes.mjs ignore list never matches in the multi-language (js/) layout",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/141",
+    "pull_request": null
+  },
+  {
+    "number": 140,
+    "title": "ci: give long steps an execution budget so overruns fail instead of cancel",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/140",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/140",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/140",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/140.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/140.patch",
+      "merged_at": "2026-08-20T05:11:33Z"
+    }
+  },
+  {
+    "number": 139,
+    "title": "fix(links): fail web archive check on non-HTTP lychee errors",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/139",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/139",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/139",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/139.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/139.patch",
+      "merged_at": "2026-08-20T05:02:53Z"
+    }
+  },
+  {
+    "number": 138,
+    "title": "check-web-archive.mjs reports all_archived=true when lychee's only errors are non-HTTP links",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/138",
+    "pull_request": null
+  },
+  {
+    "number": 137,
+    "title": "`timeout-minutes` alone lets a slow job report `cancelled` instead of `failed`; `bun test --timeout` bounds a test, not the suite",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/137",
+    "pull_request": null
+  },
+  {
+    "number": 136,
+    "title": "ci: suppress download-artifact DEP0005 warning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/136",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/136",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/136",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/136.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/136.patch",
+      "merged_at": "2026-08-16T00:12:15Z"
+    }
+  },
+  {
+    "number": 135,
+    "title": "ci: audit every committed npm lock",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/135",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/135",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/135",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/135.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/135.patch",
+      "merged_at": "2026-08-16T00:01:42Z"
+    }
+  },
+  {
+    "number": 134,
+    "title": "Add a fail-closed audit for every committed npm lock",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/134",
+    "pull_request": null
+  },
+  {
+    "number": 133,
+    "title": "Suppress actions/download-artifact v8 DEP0005 warnings",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/133",
+    "pull_request": null
+  },
+  {
+    "number": 132,
+    "title": "fix: Fail checks for archived dead links",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/132",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/132",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/132",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/132.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/132.patch",
+      "merged_at": "2026-08-12T08:07:25Z"
+    }
+  },
+  {
+    "number": 131,
+    "title": "fix: Ignore redirects in broken link reports",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/131",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/131",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/131",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/131.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/131.patch",
+      "merged_at": "2026-08-12T07:47:37Z"
+    }
+  },
+  {
+    "number": 130,
+    "title": "ci: publish multi-arch Docker images",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/130",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/130",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/130",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/130.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/130.patch",
+      "merged_at": "2026-08-12T07:43:06Z"
+    }
+  },
+  {
+    "number": 129,
+    "title": "Template publishes single-architecture Docker images (no linux/arm64)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/129",
+    "pull_request": null
+  },
+  {
+    "number": 128,
+    "title": "Web Archive helper reports successful redirects as broken",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/128",
+    "pull_request": null
+  },
+  {
+    "number": 127,
+    "title": "Broken link workflow passes when dead URLs have archives",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/127",
+    "pull_request": null
+  },
+  {
+    "number": 126,
+    "title": "jscpd gate is a permanent false positive: `\"format\": \"console\"` makes jscpd analyze zero files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/126",
+    "pull_request": null
+  },
+  {
+    "number": 125,
+    "title": "fix(ci): expose timeout cancellations as failures",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/125",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/125",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/125",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/125.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/125.patch",
+      "merged_at": "2026-08-09T00:42:56Z"
+    }
+  },
+  {
+    "number": 124,
+    "title": "ci: add CodeQL and dependency review",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/124",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/124",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/124",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/124.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/124.patch",
+      "merged_at": "2026-08-09T00:33:48Z"
+    }
+  },
+  {
+    "number": 123,
+    "title": "release.yml: a job killed by timeout-minutes is reported as 'cancelled', so timeouts silently pass CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/123",
+    "pull_request": null
+  },
+  {
+    "number": 122,
+    "title": "Add CI security scanning: CodeQL (code + GitHub Actions workflows) and dependency-review",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/122",
+    "pull_request": null
+  },
+  {
+    "number": 121,
+    "title": "fix(ci): gate manual releases on quality checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/121",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/121",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/121",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/121.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/121.patch",
+      "merged_at": "2026-08-02T20:34:51Z"
+    }
+  },
+  {
+    "number": 120,
+    "title": "sanitize-npm-userconfig.mjs leaves the setup-node placeholder _authToken, breaking OIDC trusted publishing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/120",
+    "pull_request": null
+  },
+  {
+    "number": 119,
+    "title": "Manual release jobs have no `needs:`, so an instant release publishes to npm without lint or tests",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/119",
+    "pull_request": null
+  },
+  {
+    "number": 118,
+    "title": "fix(ci): reject unsupported workflow concurrency keys",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/118",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/118",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/118",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/118.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/118.patch",
+      "merged_at": "2026-08-01T16:42:57Z"
+    }
+  },
+  {
+    "number": 117,
+    "title": "Remove unsupported queue key from workflow concurrency blocks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/117",
+    "pull_request": null
+  },
+  {
+    "number": 116,
+    "title": "fix(ci): harden workflow inputs and writer concurrency",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/116",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/116",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/116",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/116.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/116.patch",
+      "merged_at": "2026-08-01T10:04:41Z"
+    }
+  },
+  {
+    "number": 115,
+    "title": "release.yml interpolates github.head_ref and workflow_dispatch inputs into run: scripts; two workflows miss the init.defaultBranch env",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/115",
+    "pull_request": null
+  },
+  {
+    "number": 114,
+    "title": "fix(ci): honor excluded paths for all events",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/114",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/114",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/114",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/114.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/114.patch",
+      "merged_at": "2026-07-27T04:17:50Z"
+    }
+  },
+  {
+    "number": 113,
+    "title": "CI: excluded paths bypass change detection on direct pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/113",
+    "pull_request": null
+  },
+  {
+    "number": 112,
+    "title": "fix(ci): quote fresh merge base ref",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/112",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/112",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/112",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/112.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/112.patch",
+      "merged_at": "2026-07-21T06:31:01Z"
+    }
+  },
+  {
+    "number": 111,
+    "title": "simulate-fresh-merge.sh: unquoted $BASE_REF on lines 40 and 50 can silently skip the merge-conflict check",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/111",
+    "pull_request": null
+  },
+  {
+    "number": 110,
+    "title": "Report lint warnings only on changed lines",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/110",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/110",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/110",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/110.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/110.patch",
+      "merged_at": "2026-07-20T12:04:17Z"
+    }
+  },
+  {
+    "number": 109,
+    "title": "fix(publish): poll npm registry for verification instead of republishing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/109",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/109",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/109",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/109.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/109.patch",
+      "merged_at": "2026-07-20T11:20:17Z"
+    }
+  },
+  {
+    "number": 108,
+    "title": "ci: build Dockerfile on pull requests so a broken image fails the PR",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/108",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/108",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/108",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/108.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/108.patch",
+      "merged_at": "2026-07-20T11:16:17Z"
+    }
+  },
+  {
+    "number": 107,
+    "title": "ci: default workflows to least-privilege GITHUB_TOKEN scope",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/107",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/107",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/107",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/107.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/107.patch",
+      "merged_at": "2026-07-20T10:54:56Z"
+    }
+  },
+  {
+    "number": 106,
+    "title": "CI: Dockerfile is only built after publish, so a broken image cannot fail a pull request",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/106",
+    "pull_request": null
+  },
+  {
+    "number": 105,
+    "title": "publish-to-npm.mjs republishes on a verification miss: registry propagation lag turns a successful release into a publish conflict",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/105",
+    "pull_request": null
+  },
+  {
+    "number": 104,
+    "title": "release.yml has no top-level permissions: block, so jobs inherit the default GITHUB_TOKEN scope",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/104",
+    "pull_request": null
+  },
+  {
+    "number": 103,
+    "title": "Do not repeat unchanged no-changelog-comments warnings on every run",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/103",
+    "pull_request": null
+  },
+  {
+    "number": 102,
+    "title": "fix: Suppress checkout default branch warning",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/102",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/102",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/102",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/102.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/102.patch",
+      "merged_at": "2026-07-03T17:00:27Z"
+    }
+  },
+  {
+    "number": 101,
+    "title": "fix: Quiet expected npm release checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/101",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/101",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/101",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/101.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/101.patch",
+      "merged_at": "2026-07-03T16:25:20Z"
+    }
+  },
+  {
+    "number": 100,
+    "title": "fix: harden generated preview pushes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/100",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/100",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/100",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/100.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/100.patch",
+      "merged_at": "2026-07-03T15:59:02Z"
+    }
+  },
+  {
+    "number": 99,
+    "title": "Suppress Git default-branch checkout warning in release workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/99",
+    "pull_request": null
+  },
+  {
+    "number": 98,
+    "title": "Harden generated preview-image pushes against non-fast-forward races",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/98",
+    "pull_request": null
+  },
+  {
+    "number": 97,
+    "title": "Avoid expected npm 404 and always-auth warning noise in release logs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/97",
+    "pull_request": null
+  },
+  {
+    "number": 96,
+    "title": "fix: exclude Vite source HTML from link checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/96",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/96",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/96",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/96.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/96.patch",
+      "merged_at": "2026-06-26T18:47:42Z"
+    }
+  },
+  {
+    "number": 95,
+    "title": "Exclude Vite source HTML from raw lychee link checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/95",
+    "pull_request": null
+  },
+  {
+    "number": 94,
+    "title": "feat: Warn on changelog-style comments",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/94",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/94",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/94",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/94.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/94.patch",
+      "merged_at": "2026-06-26T18:32:13Z"
+    }
+  },
+  {
+    "number": 93,
+    "title": "Code is not a change log",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/93",
+    "pull_request": null
+  },
+  {
+    "number": 92,
+    "title": "Detect real merge pushes with first-parent diff",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/92",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/92",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/92",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/92.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/92.patch",
+      "merged_at": "2026-06-14T21:29:45Z"
+    }
+  },
+  {
+    "number": 91,
+    "title": "Detect real merge pushes with first-parent diff",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/91",
+    "pull_request": null
+  },
+  {
+    "number": 90,
+    "title": "fix: validate pending changeset frontmatter",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/90",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/90",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/90",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/90.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/90.patch",
+      "merged_at": "2026-06-14T17:53:19Z"
+    }
+  },
+  {
+    "number": 89,
+    "title": "fix: Fail merge-changesets on malformed changesets",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/89",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/89",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/89",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/89.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/89.patch",
+      "merged_at": "2026-06-14T17:39:55Z"
+    }
+  },
+  {
+    "number": 88,
+    "title": "fix: require exact release note version headers",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/88",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/88",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/88",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/88.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/88.patch",
+      "merged_at": "2026-06-14T17:41:19Z"
+    }
+  },
+  {
+    "number": 87,
+    "title": "merge-changesets silently drops malformed changesets (warn-and-skip loses bump/notes)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/87",
+    "pull_request": null
+  },
+  {
+    "number": 86,
+    "title": "check-changesets counts any .md file as a changeset (stray docs poison release detection)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/86",
+    "pull_request": null
+  },
+  {
+    "number": 85,
+    "title": "extractReleaseNotes regex lacks end-anchor: '1.2' matches the '1.2.3' section",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/85",
+    "pull_request": null
+  },
+  {
+    "number": 84,
+    "title": "fix: auto-detect release naming for js monorepos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/84",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/84",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/84",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/84.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/84.patch",
+      "merged_at": "2026-06-14T11:00:58Z"
+    }
+  },
+  {
+    "number": 83,
+    "title": "ci: Add install-from-package npm smoke test",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/83",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/83",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/83",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/83.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/83.patch",
+      "merged_at": "2026-06-14T10:51:18Z"
+    }
+  },
+  {
+    "number": 82,
+    "title": "Support multi-language monorepos: auto-detect layout, namespace release tags/titles, badge the artifact",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/82",
+    "pull_request": null
+  },
+  {
+    "number": 81,
+    "title": "Release pipeline lacks an install-from-package smoke test (indexing check is not enough)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/81",
+    "pull_request": null
+  },
+  {
+    "number": 80,
+    "title": "CI: skip test matrix for non-code PR changes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/80",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/80",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/80",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/80.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/80.patch",
+      "merged_at": "2026-06-13T11:51:54Z"
+    }
+  },
+  {
+    "number": 79,
+    "title": "CI: `test` job runs the full suite on non-code changes (skipped changelog/changeset-check is treated as 'run tests')",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/79",
+    "pull_request": null
+  },
+  {
+    "number": 78,
+    "title": "fix(publish): classify non-retryable npm failures and add NPM_TOKEN first-publish bootstrap",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/78",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/78",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/78",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/78.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/78.patch",
+      "merged_at": "2026-06-13T11:26:52Z"
+    }
+  },
+  {
+    "number": 77,
+    "title": "publish-to-npm.mjs retries permanent failures and there is no first-publish bootstrap path",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/77",
+    "pull_request": null
+  },
+  {
+    "number": 76,
+    "title": "ci: resilient buildx boot with mirror fallback for publish-dockerhub",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/76",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/76",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/76",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/76.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/76.patch",
+      "merged_at": "2026-06-13T09:02:25Z"
+    }
+  },
+  {
+    "number": 75,
+    "title": "CI: buildx boot in publish-dockerhub pulls moby/buildkit from Docker Hub with no mirror fallback — transient registry outage fails publishing",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/75",
+    "pull_request": null
+  },
+  {
+    "number": 74,
+    "title": "ci: add concurrency block to links.yml",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/74",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/74",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/74",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/74.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/74.patch",
+      "merged_at": "2026-06-10T00:40:02Z"
+    }
+  },
+  {
+    "number": 73,
+    "title": "ci: links.yml is missing a concurrency block (redundant runs not cancelled on new commits)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/73",
+    "pull_request": null
+  },
+  {
+    "number": 72,
+    "title": "fix: Cap generated GitHub release notes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/72",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/72",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/72",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/72.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/72.patch",
+      "merged_at": "2026-06-04T17:29:40Z"
+    }
+  },
+  {
+    "number": 71,
+    "title": "Cap generated GitHub release notes before API release creation",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/71",
+    "pull_request": null
+  },
+  {
+    "number": 70,
+    "title": "fix: run preview regen in Playwright container",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/70",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/70",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/70",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/70.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/70.patch",
+      "merged_at": "2026-05-29T22:55:24Z"
+    }
+  },
+  {
+    "number": 69,
+    "title": "preview-regen: guard Playwright Chromium install with timeout+retry and cache (CDN can stall with no internal timeout)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/69",
+    "pull_request": null
+  },
+  {
+    "number": 68,
+    "title": "ci: enforce line limits for JavaScript and Markdown files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/68",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/68",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/68",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/68.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/68.patch",
+      "merged_at": "2026-05-29T22:22:35Z"
+    }
+  },
+  {
+    "number": 67,
+    "title": "ci: enforce line limits for JavaScript and Markdown files",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/67",
+    "pull_request": null
+  },
+  {
+    "number": 66,
+    "title": "Support Bun/Linux-only JavaScript test CI",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/66",
+    "pull_request": null
+  },
+  {
+    "number": 65,
+    "title": "fix: Correct CI workflow reliability policy",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/65",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/65",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/65",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/65.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/65.patch",
+      "merged_at": "2026-05-20T12:28:42Z"
+    }
+  },
+  {
+    "number": 64,
+    "title": "CI: cancel-in-progress condition is reversed, and preview-regen job lacks failure-artifact upload",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/64",
+    "pull_request": null
+  },
+  {
+    "number": 63,
+    "title": "feat: regenerate example-app preview screenshots with browser-commander",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/63",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/63",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/63",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/63.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/63.patch",
+      "merged_at": "2026-05-15T08:23:16Z"
+    }
+  },
+  {
+    "number": 62,
+    "title": "Add release-time hook that regenerates example-app screenshots with browser-commander",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/62",
+    "pull_request": null
+  },
+  {
+    "number": 61,
+    "title": "docs: document Settings → Pages → Source = GitHub Actions prerequisite",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/61",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/61",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/61",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/61.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/61.patch",
+      "merged_at": "2026-05-12T23:05:53Z"
+    }
+  },
+  {
+    "number": 60,
+    "title": "Document the one-time \"Settings → Pages → Source = GitHub Actions\" prerequisite",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/60",
+    "pull_request": null
+  },
+  {
+    "number": 59,
+    "title": "Use real example package name",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/59",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/59",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/59",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/59.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/59.patch",
+      "merged_at": "2026-05-12T16:03:24Z"
+    }
+  },
+  {
+    "number": 58,
+    "title": "Fixes and improvements",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/58",
+    "pull_request": null
+  },
+  {
+    "number": 57,
+    "title": "Add universal app example builds",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/57",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/57",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/57",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/57.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/57.patch",
+      "merged_at": "2026-05-12T12:02:33Z"
+    }
+  },
+  {
+    "number": 56,
+    "title": "Fully support GitHub Pages and Electron/Capacitor Desktop and Mobile apps examples building",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/56",
+    "pull_request": null
+  },
+  {
+    "number": 55,
+    "title": "feat: Add optional Docker Hub publishing tied to npm releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/55",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/55",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/55",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/55.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/55.patch",
+      "merged_at": "2026-05-09T20:58:47Z"
+    }
+  },
+  {
+    "number": 54,
+    "title": "Add optional Docker Hub publishing tied to npm releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/54",
+    "pull_request": null
+  },
+  {
+    "number": 53,
+    "title": "Fix GitHub release titles for prefixed tags",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/53",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/53",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/53",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/53.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/53.patch",
+      "merged_at": "2026-05-09T03:16:09Z"
+    }
+  },
+  {
+    "number": 52,
+    "title": "create-github-release.mjs sets release name to tag — produces titles like \"js-v0.3.5\" instead of \"[JavaScript] 0.3.5\"",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/52",
+    "pull_request": null
+  },
+  {
+    "number": 51,
+    "title": "fix: check GitHub release creation result",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/51",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/51",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/51",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/51.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/51.patch",
+      "merged_at": "2026-05-03T20:49:20Z"
+    }
+  },
+  {
+    "number": 50,
+    "title": "fix: enforce trusted publishing npm minimum",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/50",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/50",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/50",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/50.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/50.patch",
+      "merged_at": "2026-05-03T20:49:48Z"
+    }
+  },
+  {
+    "number": 49,
+    "title": "create-github-release can report success when gh api fails",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/49",
+    "pull_request": null
+  },
+  {
+    "number": 48,
+    "title": "setup-npm.mjs should enforce npm >= 11.5.1 after fallbacks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/48",
+    "pull_request": null
+  },
+  {
+    "number": 47,
+    "title": "CI: add reasonable timeouts to jobs and test runners",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/47",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/47",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/47",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/47.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/47.patch",
+      "merged_at": "2026-05-03T12:39:54Z"
+    }
+  },
+  {
+    "number": 46,
+    "title": "CI: add reasonable timeout-minutes to every job and per-test runner timeouts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/46",
+    "pull_request": null
+  },
+  {
+    "number": 45,
+    "title": "fix: derive npm package name in release scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/45",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/45",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/45",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/45.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/45.patch",
+      "merged_at": "2026-05-02T05:12:38Z"
+    }
+  },
+  {
+    "number": 44,
+    "title": "fix: warn on files approaching line limit",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/44",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/44",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/44",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/44.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/44.patch",
+      "merged_at": "2026-05-01T12:03:23Z"
+    }
+  },
+  {
+    "number": 43,
+    "title": "fix: normalize release badge versions for prefixed tags",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/43",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/43",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/43",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/43.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/43.patch",
+      "merged_at": "2026-05-01T11:42:46Z"
+    }
+  },
+  {
+    "number": 42,
+    "title": "Derive npm package name in publish-to-npm script",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/42",
+    "pull_request": null
+  },
+  {
+    "number": 41,
+    "title": "check-file-line-limits.sh: add 1350 warn threshold to mitigate concurrent-PR merge race",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/41",
+    "pull_request": null
+  },
+  {
+    "number": 40,
+    "title": "Shields badge URL breaks when release-version contains \"js-v\" / \"rust-v\" prefix",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/40",
+    "pull_request": null
+  },
+  {
+    "number": 39,
+    "title": "feat: add --tag-prefix option to release scripts for multi-language repos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/39",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/39",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/39",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/39.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/39.patch",
+      "merged_at": "2026-04-20T14:07:06Z"
+    }
+  },
+  {
+    "number": 38,
+    "title": "scripts/create-github-release.mjs should support a tag prefix (e.g. js-v) for multi-language repos",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/38",
+    "pull_request": null
+  },
+  {
+    "number": 37,
+    "title": "feat: add self-healing release pipeline for unreleased changes",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/37",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/37",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/37",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/37.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/37.patch",
+      "merged_at": "2026-04-14T13:09:26Z"
+    }
+  },
+  {
+    "number": 36,
+    "title": "Release job silently skips when PRs merge without changesets — unreleased fixes accumulate",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/36",
+    "pull_request": null
+  },
+  {
+    "number": 35,
+    "title": "fix: npm upgrade fallbacks and Node.js 24.x upgrade for CI/CD",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/35",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/35",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/35",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/35.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/35.patch",
+      "merged_at": "2026-04-14T12:52:24Z"
+    }
+  },
+  {
+    "number": 34,
+    "title": "Workflow concurrency: cancel-in-progress on main can cancel active releases",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/34",
+    "pull_request": null
+  },
+  {
+    "number": 33,
+    "title": "setup-npm.mjs: npm upgrade fails on GitHub Actions with Node.js 22.22.2 (broken npm 10.9.7)",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/33",
+    "pull_request": null
+  },
+  {
+    "number": 32,
+    "title": "fix: use per-commit diff instead of full-PR diff for change detection",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/32",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/32",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/32",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/32.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/32.patch",
+      "merged_at": "2026-04-14T10:57:53Z"
+    }
+  },
+  {
+    "number": 31,
+    "title": "detect-code-changes.mjs uses full PR diff instead of per-commit diff",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/31",
+    "pull_request": null
+  },
+  {
+    "number": 30,
+    "title": "feat: Add CI/CD best practices from hive-mind repository",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/30",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/30",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/30",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/30.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/30.patch",
+      "merged_at": "2026-04-06T23:17:11Z"
+    }
+  },
+  {
+    "number": 29,
+    "title": "Use all CI/CD best practices from http://github.com/link-assistant/hive-mind",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/29",
+    "pull_request": null
+  },
+  {
+    "number": 28,
+    "title": "feat: Add automated broken link checker with Web Archive fallback",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/28",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/28",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/28",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/28.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/28.patch",
+      "merged_at": "2026-02-26T11:15:02Z"
+    }
+  },
+  {
+    "number": 27,
+    "title": "Broken links checks",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/27",
+    "pull_request": null
+  },
+  {
+    "number": 26,
+    "title": "feat: Add documentation for best practices from hive-mind",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/26",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/26",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/26",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/26.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/26.patch",
+      "merged_at": "2026-02-15T10:36:38Z"
+    }
+  },
+  {
+    "number": 25,
+    "title": "Use best practices from https://github.com/link-assistant/hive-mind/",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/25",
+    "pull_request": null
+  },
+  {
+    "number": 24,
+    "title": "feat: Add fresh merge simulation to CI/CD workflow",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/24",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/24",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/24",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/24.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/24.patch",
+      "merged_at": "2026-01-19T21:39:32Z"
+    }
+  },
+  {
+    "number": 23,
+    "title": "Please ensure we incorporate best experience for CI/CD from Hive Mind repository",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/23",
+    "pull_request": null
+  },
+  {
+    "number": 22,
+    "title": "feat: Add multi-language repository support for CI/CD scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/22",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/22",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/22",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/22.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/22.patch",
+      "merged_at": "2026-01-11T00:16:49Z"
+    }
+  },
+  {
+    "number": 21,
+    "title": "Use best practices to support both single language repositories and multi language repositories at the same time and by default in our CI/CD scripts",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/21",
+    "pull_request": null
+  },
+  {
+    "number": 20,
+    "title": "feat(ci): Prevent manual version modification",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/20",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/20",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/20",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/20.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/20.patch",
+      "merged_at": "2026-01-08T16:39:31Z"
+    }
+  },
+  {
+    "number": 19,
+    "title": "Prevent manual version modification",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/19",
+    "pull_request": null
+  },
+  {
+    "number": 18,
+    "title": "fix(ci): Remove CI/CD check differences between PR and push events",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/18",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/18.patch",
+      "merged_at": "2025-12-29T13:33:00Z"
+    }
+  },
+  {
+    "number": 17,
+    "title": "Apply best practices from https://github.com/link-assistant/hive-mind/pull/1024 to this repository",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/17",
+    "pull_request": null
+  },
+  {
+    "number": 16,
+    "title": "feat: make Bun the primary runtime choice throughout the template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/16",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/16",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/16",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/16.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/16.patch",
+      "merged_at": "2025-12-27T10:29:25Z"
+    }
+  },
+  {
+    "number": 15,
+    "title": "As bun has the highest possible performance we should make this template Bun-first",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/15",
+    "pull_request": null
+  },
+  {
+    "number": 14,
+    "title": "feat: improve changeset CI/CD robustness for concurrent PRs",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/14",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/14",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/14",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/14.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/14.patch",
+      "merged_at": "2025-12-23T23:00:26Z"
+    }
+  },
+  {
+    "number": 13,
+    "title": "Apply latest CI/CD experience from hive-mind project",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/13",
+    "pull_request": null
+  },
+  {
+    "number": 12,
+    "title": "[WIP] Make sure we update package-lock.json on version bump",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/12",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/12",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/12",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/12.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/12.patch",
+      "merged_at": null
+    }
+  },
+  {
+    "number": 11,
+    "title": "Make sure we update package-lock.json on version bump",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/11",
+    "pull_request": null
+  },
+  {
+    "number": 10,
+    "title": "feat: add reasonable complexity checks to ESLint configuration",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/10",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/10",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/10",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/10.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/10.patch",
+      "merged_at": "2025-12-18T23:57:55Z"
+    }
+  },
+  {
+    "number": 9,
+    "title": "Also add complexity checks, but make them not too strict",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/9",
+    "pull_request": null
+  },
+  {
+    "number": 8,
+    "title": "docs: analyze best practices from effect-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/8",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/8",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/8",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/8.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/8.patch",
+      "merged_at": "2025-12-18T22:09:45Z"
+    }
+  },
+  {
+    "number": 7,
+    "title": "Please take all best practices from https://github.com/ProverCoderAI/effect-template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/7",
+    "pull_request": null
+  },
+  {
+    "number": 6,
+    "title": "chore: enforce strict no-unused-vars ESLint rule",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/6",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/6",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/6",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/6.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/6.patch",
+      "merged_at": "2025-12-17T15:43:14Z"
+    }
+  },
+  {
+    "number": 5,
+    "title": "Update requirements",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/5",
+    "pull_request": null
+  },
+  {
+    "number": 4,
+    "title": "Fix: Support Major/Minor/Patch changes in release formatting script",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/4",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/4",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/4",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/4.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/4.patch",
+      "merged_at": "2025-12-17T04:11:19Z"
+    }
+  },
+  {
+    "number": 3,
+    "title": "Release formatting script only handles Patch changes, not Minor/Major",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/3",
+    "pull_request": null
+  },
+  {
+    "number": 2,
+    "title": "feat: add complete AI-driven development pipeline template",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/2",
+    "pull_request": {
+      "url": "https://api.github.com/repos/link-foundation/js-ai-driven-development-pipeline-template/pulls/2",
+      "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/2",
+      "diff_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/2.diff",
+      "patch_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/pull/2.patch",
+      "merged_at": "2025-12-13T12:38:56Z"
+    }
+  },
+  {
+    "number": 1,
+    "title": "Based on best practices in our projects make a template that we can easy reuse in all new repositories and in old ones",
+    "state": "closed",
+    "html_url": "https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/1",
+    "pull_request": null
+  }
+]

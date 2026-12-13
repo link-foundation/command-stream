@@ -1,0 +1,128 @@
+path	git-blob	matching-command-stream-paths (exact path; otherwise same basename)
+.github/actionlint.yaml	50cbd7f6fbd5b415963ddb84c5637954258dc82e	—
+.github/actions/artifact/action.yml	751d7bc086ecc07001bbaab766120a456df23f75	—
+.github/actions/artifact/dist/835.index.mjs	d783d92e34037f1e260a884a09fbdd526492ae8c	—
+.github/actions/artifact/dist/extract.py	052276102f87f26d3f4f10a60d432107ca50d0b1	—
+.github/actions/artifact/dist/index.mjs	ed6b886967fc2be600a7e600739599b4c77b15da	js/examples/packages/deploy/index.mjs (different blob)
+.github/actions/artifact/dist/licenses.txt	9803562fda9d9328fa01234a8031fad39bf91ea9	—
+.github/actions/artifact/extract.py	052276102f87f26d3f4f10a60d432107ca50d0b1	—
+.github/actions/artifact/files.mjs	36b3d4877bf395f05795b0d6b24d8a5a0eba52a0	—
+.github/actions/artifact/index.mjs	3cde637ae112c5ac0b253cda440f0b5b42a3625c	js/examples/packages/deploy/index.mjs (different blob)
+.github/actions/artifact/package-lock.json	e215cdca3b32d3704e666e35397d839da413e6c5	js/package-lock.json (different blob)
+.github/actions/artifact/package.json	b29c20217061644287e8a559d13fc9c24acbb7b9	extensions/vscode-command-stream/package.json (different blob);js/examples/packages/deploy/package.json (different blob);js/package.json (different blob)
+.github/actions/artifact/transport.mjs	5e47adf2bd4196cb668c88e520452e00920eba1a	—
+.github/actions/deploy-pages/action.yml	f7239e878f7cd5aa3c06436063ede7bd146ab794	—
+.github/actions/deploy-pages/deploy.mjs	fd69f386f578ae97f58181690ecd5dd6b98681d9	—
+.github/actions/deploy-pages/index.mjs	b30584a42cc4114ff853a340eee19ba9ecd41036	js/examples/packages/deploy/index.mjs (different blob)
+.github/codeql/codeql-config.yml	d6f1641feb27d62176706f75f861a889d171165a	.github/codeql/codeql-config.yml (different blob)
+.github/dependabot.yml	f53b62e015110f41d4b174c9f4c3e9eaddbb20ce	—
+.github/workflows/dependabot-health.yml	94513c961f2fd30ab0d8823a73f0ebfdde64e949	—
+.github/workflows/dependency-audit.yml	0f2fa371559c741be1e7b190dad6889a691a7b8a	—
+.github/workflows/docs.yml	d6b1d772ac434c56c2efe972501a46b20a8ff20d	.github/workflows/docs.yml (different blob)
+.github/workflows/links.yml	54b256267665d9455aadbd0018bb05ded6215108	.github/workflows/links.yml (different blob)
+.github/workflows/release.yml	9c0019fd94da3e024187c7a1dc7d6fa77949cdd1	—
+.github/workflows/rerun-unacquired.yml	be21dc4d16b8a99cf5e4733ef79c3be18efcf65b	—
+.github/workflows/security.yml	896b18ceb2e8edba161a59cbd482e0af4e2552a5	.github/workflows/security.yml (different blob)
+.github/workflows/workflows.yml	8220598b8c6bc66aa957b4b1b76893f03e18e696	.github/workflows/workflows.yml (different blob)
+.github/zizmor.yml	2c65dd94fe8ab4b493898aace619262f25d74442	.github/zizmor.yml (different blob)
+.lycheeignore	5ca7e16e0acb50854522f68070ccf0a287ec1135	.lycheeignore (different blob)
+.nvmrc	a2e8115a72f5caabe937810c73de1f7f637f7fe3	—
+.pre-commit-config.yaml	662e581111666e9d788479ddac079ce515c3da74	—
+.python-version	861845e450f570a6e923d43052feb4773ecabb88	—
+.ruff.toml	1f0296c281b4e28f69e991900ca9c8fb0994106e	—
+.secretlintrc.json	7a1a5df3c28e6739fd639bc2a2eac39f62f9a122	.secretlintrc.json (same blob)
+changelog.d/142-ci-reliability.md	99a44647bb1a313c452ba359b1c9f82d35b37f98	—
+changelog.d/20251218_133759_drakonard_issue_1_3b50e2f12be6.md	2f15a7060700e394d28c6764b8b7d4c6219714db	—
+changelog.d/20260509_204000_issue_6_release_metadata.md	22529c0c2dc84b06ca072c8d50d0477d9fd34d5f	—
+changelog.d/20260515_000000_issue_8_docs_pages.md	104f47ee897792034dcd2c6716f4f1eb387aa48f	—
+changelog.d/20260529_222900_issue_9_preview_regeneration.md	66dad5bf7079ddf35cd973afdc9275dda81327ea	—
+changelog.d/20260604_170000_issue_16_release_notes_limit.md	2438cac19cffe283e9284b4bbaaa7e8a882210d1	—
+changelog.d/20260609_000000_issue_18_manual_release_skip.md	0d191776bd0f556cca116bf78c9c1a690f88e5e1	—
+changelog.d/20260614_000000_issue_20_published_package_smoke_test.md	ce4a31fb9478eb5d050d765d3c929a280a2496b3	—
+changelog.d/20260614_issue_21_python_monorepo_releases.md	3d7194828c950bf78c33afec701a3d9930304b80	—
+changelog.d/20260628_issue_24_file_size_warnings.md	2c90ffff600e0de950d8626247c8b968237335a2	—
+changelog.d/20260703_issue_26_docs_pages_opt_in.md	d4c9aa529ade4972df79400517ca812f1df30d52	—
+changelog.d/20260703_issue_27_codecov_token_gate.md	63970f30de4e58e90fe484f0a7410dd1125b1178	—
+changelog.d/20260703_issue_28_git_default_branch_env.md	f10872a2c071f48b4a771f0b97778eb831ab2691	—
+changelog.d/20260722_issue_32_node24_actions.md	3f74910802fabe5bdbdd32b06d8a8a690632feef	—
+changelog.d/20260722_issue_33_release_permissions.md	fdc6355b4b8388d263b39450767c5271becfa78b	—
+changelog.d/20260722_issue_34_codecov_v7_input.md	70101a186164939027ed74a181ae3750470d715d	—
+changelog.d/20260722_issue_35_ci_release_guards.md	9b59f84e5b479da1b331b700709d257f82d802d3	—
+changelog.d/20260727_issue_40_change_detection.md	008980f0998aef7073dc6d5a703fbf1676b659ed	—
+changelog.d/20260801_issue_42_workflow_hardening.md	db0c729b825d1d0b79ac0d68102a1e6520a56bad	—
+changelog.d/20260802_issue_44_mypy_python_39.md	9a0d9f1c33e818cd8e31c88a938e72fb1370922b	—
+changelog.d/20260802_issue_45_changelog_check.md	f2ab9dad39ca21dd845d13e3ff4e416b582f505d	—
+changelog.d/20260809_issue_48_security_scanning.md	789c32280d7dfb8e9ed3640ac9d4d1dc53508829	—
+changelog.d/20260809_issue_49_broken_links.md	5304cf4eb5870f08e21c365b48dfa66729ea4633	—
+changelog.d/20260809_issue_50_pipeline_timeout_status.md	cf1554197627dd153608d7568f458ec04e94cc54	—
+changelog.d/20260812_issue_54_archived_broken_links.md	6f314b459f311168d093ec4d3d496845be0d9808	—
+changelog.d/20260812_issue_55_multi_arch_docker.md	184a45ae36192139d4cfac88d9af1374e1aa313a	—
+changelog.d/20260816_issue_58_dependency_audit.md	cce3886aef421c687a328cb7737a7d06a0e3b2d8	—
+changelog.d/20260820_issue_60_step_execution_budgets.md	22231ec707584b9a26b6614da4e1661b3d9b8e0e	—
+changelog.d/20260828_issue_62_workflow_lint.md	5c2c3dbeea421ef70f350b73132c78b9cd5f1677	—
+changelog.d/20260903_issue_64_workflow_audit.md	9109d33768e45b91214ae9efbc4ea41830db9cf9	—
+changelog.d/20260909_issue_66_pipeline_hardening.md	6c3197e5dd1e8bd1a8be3e7db6c5d2f5ddc32d2a	—
+changelog.d/20260915_issue_83_pipeline_false_negatives.md	9ea3d537dcf1bc7790fd5273b2e36006b69d7154	—
+changelog.d/20260927_issue_85_86_release_changelog_artifact.md	7f8db4718d40b28411f2a8d10366170a992d3db4	—
+changelog.d/20261005_issue_91_ci_links.md	7fd2cd7cb862c27316eaf0a2c6fe2122d08b2cb3	—
+changelog.d/20261007_issue_100_fragment_replacements.md	be77555862137f2cfa0c894b7894e7e878016b3d	—
+changelog.d/20261007_issue_93_changelog_validation.md	3584f0d2c77f3fbc791ed04a661b97caaad3b548	—
+changelog.d/20261007_issue_98_ci_release_recovery.md	b89c4e8eefa88ca0228c00b1113a0c099e80b34b	—
+changelog.d/20261010_issue_102_zizmor_reproduction.md	e33712904d9bc3d3eb4bd7ed1cb031997b822aa3	—
+changelog.d/20261024_pipeline_safeguards.md	9065b24bc6f492d16c80cb5c21796ce1040fa1a2	—
+changelog.d/20261029_issue_126_ci_evidence.md	e45a48b09b7d1e0f526e0ebb1bae95c438e7a1e6	—
+changelog.d/20261101_issue_128_archiver_glob.md	4c941b8eaa05969508c9b018b920f2790aedd3de	—
+changelog.d/20261102_issue_133_ci_reliability.md	7a4990c908b5b7c23cf6ead924531c9db24951b4	—
+changelog.d/20261106_issue_136_release_integrity.md	37e4c97a229374300fcf57a26b00ce42fe9bbf35	—
+changelog.d/20261106_issue_137_sarif_notifications.md	e88f1aa5e7d68a1d077af42b63f6a6ddb2fee218	—
+changelog.d/20261113_issue_147_ci_gates.md	643384eef6d0dac30f10e5b47b6c49ac6792900c	—
+changelog.d/20261114_issue_149_dependabot_health.md	39a60512db0f60ac3803f70d49bb0047a83eb8bf	—
+changelog.d/20261114_issue_151_dependencies.md	4be90a4190a0712d19b693929863a0947df78454	—
+changelog.d/20261120_issue_161_pipeline_reliability.md	1e4d304eec63ae170f36bb9de38a35770bb6cdbf	—
+changelog.d/20261121_issue_163_pages_artifact_retry.md	bf8bccfdb92201f55f22595285fc0b7a04f20180	—
+changelog.d/20261121_issue_165_scriv_fragment_selection.md	3c154a72c3859f84da18c9dae4605d8642fa15ab	—
+changelog.d/20261121_issue_166_javascript_change_detection.md	9c9326b0b6f4efa39201c7f50fcb25213c610b77	—
+changelog.d/20261202_issue_183_ci_and_link_reliability.md	b5b100f6ae0ddb5b1fc03808eebb6ece49bcbd6f	—
+changelog.d/20261204_issue_190_ci_dependency_and_security.md	9622a45d568cddf836077709d3dca27392d462a3	—
+changelog.d/README.md	b32bbca3a4d977cc26e079513f8098a313c6835f	conformance/bun-shell/README.md (different blob);conformance/text-commands/README.md (different blob);js/.changeset/README.md (different blob);rust/changelog.d/README.md (different blob)
+changelog.d/fragment_template.md.j2	62d6e5b08fe772fc46bca5049282f5a37ef75061	—
+docs/ci-evidence.md	fb8305a8fd3a48da1ed99368d478dab39fbead09	—
+lychee.toml	0f63f77179b70726d2f4cf332457fb2d4c76d35f	lychee.toml (different blob)
+pyproject.toml	ddfc6cebdf691a10264085be80a7c596d46b021e	—
+scripts/audit-npm-locks.sh	dd8411a6e2a3498fce183e330796c89547a228fd	—
+scripts/audit_dependencies.py	5b45eeeba20964aa790573d374d6998170578120	—
+scripts/bump_version.py	2c115dd7fac04e5bcf376b37dd318a11fde2bcc5	—
+scripts/check-dependency-graph.sh	2c955fa111d3f6a8792fdb1405f76bd72047737c	—
+scripts/check-deprecated-packages.mjs	afbcd414181a4b0688e06b9db21393e24c01bfbf	—
+scripts/check-links.sh	d6657f5539fce6aaf67bbb46d4bb76885bd0ac8c	—
+scripts/check-pipeline-status.sh	24f5c9ca9137f902ba15b08995b181d56101bcaf	—
+scripts/check-required-docs.sh	c00bc9959ff5eb88ece1f2adafcdaa7f23fce89d	—
+scripts/check_codeql_results.py	eab13a6d140f63aac1ab624502d5d3d55b213aae	—
+scripts/check_dependabot_health.py	718329d3a6da6ec7c12d2b4c1fdd4d6169adce37	—
+scripts/check_dist_size.py	631b3beb503879b3ec1ae5c83e334574fa21e81a	—
+scripts/check_file_size.py	04e0300c73d13d3a08dc80d799866aceebd15503	—
+scripts/check_release.py	69056a1fbbd5ff946f64819dcf888c46f225fcdb	—
+scripts/check_web_archive.py	a3714d3695d245fa64317b42a14b2af9840d1ff8	—
+scripts/check_zizmor_compatibility.py	6bea9d4be34b7f57d5e0472d5fb630ebd246c37b	—
+scripts/create_github_release.py	e8c6fe9e65dff5c4c2e54eaf315e8138b55aba7e	—
+scripts/create_manual_changeset.py	6481fdc1356d355401d9bf1f796cbe3e5a99ca67	—
+scripts/detect_code_changes.py	a3161b59ba899e89c54919703d6b795c073e07fd	—
+scripts/format_release_notes.py	58e0d8d1e0aa8f3c3567a8ad172218ef5a4e89b3	—
+scripts/github_cli.py	abcb242d3ce7c44a3843273aded40e7801c629ff	—
+scripts/install-lychee.sh	f9ddafb9c020eb78d5442c187cf1580a82c8d4b9	—
+scripts/install-python-dependencies.sh	07663630b4ca928c4d210098fdf4f7efcf71fbcf	—
+scripts/lychee_report.py	0bf4bfd14aa2cc42f82f8011b644e3ee1788eba7	—
+scripts/preflight-credentials.sh	2e61bd0dcaf820a9220e49f3af022a7d9afbcbd6	—
+scripts/publish_to_pypi.py	99bcfa5b588a2a6b9face4cf0bb595c08b0669bb	—
+scripts/read-job-cancel-in-progress.sh	57b69179f152841caaf2a75e1a84c1b31078342a	—
+scripts/read_manifest.py	56b599b780fe6a7ebfa3b7a12e524bf76f18e8af	—
+scripts/recheck_broken_links.py	27e6c69359d4e5dfa3849380c13b5dfa167aa9e0	—
+scripts/release_naming.py	e5f7625d5cf497682cddd2efceb7f542f0e3f8b2	—
+scripts/rerun_unacquired.py	30fe8a6b9a2334cba29e132a6ba51d0e0bacd6b0	—
+scripts/run-with-budget-warning.sh	bc5164961fe1a597bac34bf28e0c51b14d53bef8	—
+scripts/simulate-fresh-merge.sh	a592d8ced31cf1104dba637d77c371561ee360e7	.github/scripts/simulate-fresh-merge.sh (different blob)
+scripts/smoke_test_published_package.py	5ffa28fd21f882c493496220922a42f2c28c81ed	—
+scripts/validate_changeset.py	8dc52a1685703bee9b2f65d86b4a5e1444260603	—
+scripts/version_and_commit.py	9e98c183598d445895805016ea9ee2a7a79e18bb	—
+tests/deploy-pages.test.mjs	1b43b574fa24a293bb28fced96ae5d41227bd331	—
+uv.lock	ab776556570c9b42dc544fff371d0a42ef9d2ee4	—
