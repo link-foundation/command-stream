@@ -30,6 +30,18 @@ test.skipIf(process.platform === 'win32')(
     const git = (...args) =>
       execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
     const write = (path, content) => writeFileSync(join(cwd, path), content);
+    const bot =
+      'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>';
+    const cargo = (version) =>
+      `[package]\nname = "command-stream"\nversion = "${version}"\n`;
+    const npmLock = (version, dependency) =>
+      JSON.stringify({
+        version,
+        packages: {
+          '': { version },
+          'node_modules/lib': { version: dependency },
+        },
+      });
     try {
       git('init', '-q');
       git('config', 'user.name', 'Test');
@@ -37,8 +49,9 @@ test.skipIf(process.platform === 'win32')(
       mkdirSync(join(cwd, 'js', '.changeset'), { recursive: true });
       mkdirSync(join(cwd, 'rust', 'src'), { recursive: true });
       write('js/package.json', '{"version":"1.0.0"}');
+      write('js/package-lock.json', npmLock('1.0.0', '1.2.3'));
       write('js/.changeset/patch.md', 'patch');
-      write('rust/Cargo.toml', 'version = "1.0.0"');
+      write('rust/Cargo.toml', cargo('1.0.0'));
       write('rust/src/lib.rs', '');
       git('add', '.');
       git('commit', '-qm', 'tested');
@@ -57,29 +70,41 @@ test.skipIf(process.platform === 'win32')(
       git('reset', '--hard', tested);
 
       write('js/package.json', '{"version":"1.0.1"}');
+      write('js/package-lock.json', npmLock('1.0.1', '1.2.3'));
       rmSync(join(cwd, 'js/.changeset/patch.md'));
       git('commit', '-qam', '1.0.1');
       expect(check('js').stderr).toContain('Release inputs changed');
-      git(
-        'commit',
-        '--amend',
-        '--author',
-        'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>',
-        '--no-edit',
-        '-q'
-      );
+      git('commit', '--amend', '--author', bot, '--no-edit', '-q');
       expect(check('js').status).toBe(0);
 
-      write('rust/Cargo.toml', 'version = "1.0.1"');
+      write('js/package-lock.json', npmLock('1.0.1', '1.2.4'));
+      git('commit', '-qam', '1.0.1', '--author', bot);
+      expect(check('js').stderr).toContain('Release inputs changed');
+      git('reset', '--hard', 'HEAD^');
+
+      write('rust/Cargo.toml', cargo('1.0.1'));
       git(
         'commit',
         '-qam',
         'chore: release rust-v1.0.1 (Rust)',
         '--author',
-        'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
+        bot
       );
       expect(check('rust').status).toBe(0);
       expect(check('js').status).toBe(0);
+
+      write(
+        'rust/Cargo.toml',
+        `${cargo('1.0.2')}[dependencies]\nlib = "2.0.0"\n`
+      );
+      git(
+        'commit',
+        '-qam',
+        'chore: release rust-v1.0.2 (Rust)',
+        '--author',
+        bot
+      );
+      expect(check('rust').stderr).toContain('Release inputs changed');
     } finally {
       rmSync(cwd, { recursive: true, force: true });
     }
@@ -174,6 +199,7 @@ test('a release retry resumes publication when main has consumed its changeset',
     mkdirSync(join(cwd, 'scripts'));
     git('init', '-q', '-b', 'main', checkout);
     git('init', '-q', '--bare', remote);
+    git('config', 'core.autocrlf', 'false');
     git('config', 'user.name', 'Test');
     git('config', 'user.email', 'test@example.com');
     git('remote', 'add', 'origin', remote);

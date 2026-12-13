@@ -11,6 +11,7 @@ on:
       - '.github/scripts/publish-preflight.mjs'
       - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   pull_request:
@@ -22,6 +23,7 @@ on:
       - '.github/scripts/publish-preflight.mjs'
       - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
+      - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
   workflow_dispatch:
