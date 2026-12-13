@@ -79,11 +79,19 @@ async fn startup_reports_a_missing_working_directory() {
     let directory = tempfile::tempdir().unwrap();
     let cwd = directory.path().join("missing");
     let program = if cfg!(windows) { "cmd" } else { "true" };
-    let mut stream = StreamingRunner::from_argv(program, [] as [&str; 0])
-        .cwd(&cwd)
-        .stream();
-    let error = stream.wait_for_spawn().await.unwrap_err();
-    assert_eq!(io_kind(&error), ErrorKind::NotFound);
+    // Windows reports ERROR_DIRECTORY for this path, while Unix reports ENOENT.
+    let expected = std::process::Command::new(program)
+        .current_dir(&cwd)
+        .spawn()
+        .unwrap_err();
+    let runner = StreamingRunner::from_argv(program, [] as [&str; 0]).cwd(&cwd);
+    let mut stream = runner.stream();
+    let command_stream::Error::Io(error) = stream.wait_for_spawn().await.unwrap_err() else {
+        panic!("expected an IO error");
+    };
+    assert_eq!(error.kind(), expected.kind());
+    assert_eq!(error.raw_os_error(), expected.raw_os_error());
+    assert!(stream.try_collect().await.is_err());
 }
 
 #[tokio::test]

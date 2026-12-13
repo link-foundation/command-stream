@@ -550,7 +550,7 @@ impl OutputStream {
     ///
     /// The error is the one [`StreamingRunner::collect`] returns for the same
     /// command, such as [`std::io::ErrorKind::NotFound`] for a missing
-    /// executable or working directory, or
+    /// executable, the OS error for an invalid working directory, or
     /// [`std::io::ErrorKind::PermissionDenied`] for a file that cannot be
     /// executed. Resolves as soon as the child exists, and can be called
     /// again later; it keeps returning the same outcome.
