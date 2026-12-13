@@ -952,9 +952,6 @@ The session exposes:
   `idleMilliseconds` to wait before it is applied.
 - `output`, `transcript`, `frames`, `asciicast`, `running`, `exitStatus`,
   and `exited` (a promise for the child's exit) for live inspection.
-- `process.pid` for the child PID and `process.writeBytes(bytes)` for byte
-  input. Pass `onOutputBytes` when opening the session to receive the PTY byte
-  stream from startup. [Foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays)
 - `close({ signal, timeoutMilliseconds })` — signals the child (escalating to
   `SIGKILL`), then returns the same result object `captureTerminal()` resolves
   to and writes `artifactDirectory` artifacts. `dispose()` is the
@@ -962,7 +959,7 @@ The session exposes:
   that exits on its own.
 
 The [`tui-session.mjs`](examples/tui-session.mjs) example walks through a deferred-input login.
-For `autoReply: false` and physical terminal sizing, see [foreground terminal relays](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays).
+Byte I/O, child PIDs, terminal sizing, and `autoReply: false` are covered in the [foreground terminal relay guide](docs/VIRTUAL_TERMINAL.md#foreground-terminal-relays).
 
 The artifact directory contains an unrolled `transcript.txt`, machine-readable
 `frames.json`, an asciicast v2 `session.cast`, a final `snapshot.svg`, a
