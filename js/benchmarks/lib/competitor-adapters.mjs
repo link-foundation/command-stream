@@ -1,4 +1,4 @@
-import crossSpawn from 'cross-spawn';
+import { spawn as crossSpawn } from 'cross-spawn';
 import { execa } from 'execa';
 import shelljs from 'shelljs';
 import { $ as zxShell } from 'zx';

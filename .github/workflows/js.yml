@@ -345,6 +345,7 @@ jobs:
           node --test js/tests/core-entry.test.mjs
           node --test js/tests/command-builder.node.test.mjs
           node --test js/tests/node-commonjs-entry.mjs
+          node --test js/tests/spawn-compatibility.test.mjs
           node --test js/tests/node-process-regressions.mjs
           node --test js/tests/windows-tree-kill.test.mjs
           node --test js/tests/node-windows-kill.mjs
@@ -530,6 +531,10 @@ jobs:
 
       - name: Run process lifetime regressions
         run: node --test js/tests/windows-tree-kill.test.mjs js/tests/node-windows-kill.mjs js/tests/stdin-epipe.test.mjs js/tests/process-runner-interruption.test.mjs js/tests/process-runner-wait-for-exit.test.mjs js/tests/process-runner-windows-detached.test.mjs
+
+      - name: Run native spawning and Windows shim regressions
+        if: matrix.os == 'windows-2025'
+        run: node --test js/tests/spawn-compatibility.test.mjs
 
   release:
     name: Release JavaScript package

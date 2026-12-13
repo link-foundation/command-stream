@@ -2,7 +2,8 @@
 
 The core `$` API and `command-stream/process-runner` work without a native
 build toolchain, including production installs with `--ignore-scripts` or
-`--omit=optional`. ESM and CommonJS imports both support these installs.
+`--omit=optional`. ESM and CommonJS imports both support these installs with
+Node.js 22.13.0 or later, or with Bun.
 
 ```bash
 npm install --omit=dev command-stream

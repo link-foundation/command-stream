@@ -40,7 +40,7 @@ const packageConfigurations = [
     fullImport: `import * as api from 'execa'; globalThis.__benchmark = api`,
     minimalImport: `import { execa as api } from 'execa'; globalThis.__benchmark = api`,
   },
-  { name: 'cross-spawn', full: 'cross-spawn', minimal: 'default' },
+  { name: 'cross-spawn', full: 'cross-spawn', minimal: 'spawn' },
   {
     name: 'ShellJS',
     packageName: 'shelljs',
