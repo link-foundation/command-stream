@@ -40,3 +40,7 @@ A crates.io owner needs to register the trusted publisher for repository `link-f
 The `main` runner holds the publishing OIDC identities and owns the configured Pages deployment environment. PRs exercise the mock and Git-only release regressions, executable documentation parity, and all relevant read-only jobs. They cannot establish a successful registry exchange or live Pages deployment from the new workflow. The functional GitHub environment settings and real deployment are separate from the archived baseline results.
 
 The first release-revision commit also changed a file covered by JavaScript's changeset policy. The initial rerun failed at job-log line 489 because that commit lacked its changeset. This PR adds the patch changeset and retains the policy. [Changeset check log](ci-logs/pr-js-changeset-151262330892.log.gz).
+
+The [combined focused run](validation/combined-regressions.log) passed 529 tests across six files.
+
+Logs named `-available` retain the job output that GitHub could return after an early failure or superseded run. GitHub has no runner logs for the jobs that never started.

@@ -1,0 +1,136 @@
+Unable to find image 'node:22-bookworm-slim' locally
+22-bookworm-slim: Pulling from library/node
+b1dd3d113aab: Pulling fs layer
+113023ab6545: Pulling fs layer
+7b4a092553c1: Pulling fs layer
+6eed964225b6: Pulling fs layer
+71b5e3e9b037: Pulling fs layer
+6eed964225b6: Waiting
+71b5e3e9b037: Waiting
+113023ab6545: Verifying Checksum
+113023ab6545: Download complete
+b1dd3d113aab: Verifying Checksum
+b1dd3d113aab: Download complete
+7b4a092553c1: Verifying Checksum
+7b4a092553c1: Download complete
+71b5e3e9b037: Verifying Checksum
+71b5e3e9b037: Download complete
+b1dd3d113aab: Pull complete
+113023ab6545: Pull complete
+6eed964225b6: Verifying Checksum
+6eed964225b6: Download complete
+7b4a092553c1: Pull complete
+6eed964225b6: Pull complete
+71b5e3e9b037: Pull complete
+Digest: sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+Status: Downloaded newer image for node:22-bookworm-slim
+
+> node-pty@1.1.0 install
+> node scripts/prebuild.js || node-gyp rebuild
+
+[32m> Checking prebuilds...[0m
+[33m> Rebuilding because directory /tmp/tmp.VfmWHj8psJ/local/node_modules/node-pty/prebuilds/linux-x64 does not exist[0m
+gyp info it worked if it ends with ok
+gyp info using node-gyp@11.5.0
+gyp info using node@22.24.0 | linux | x64
+gyp ERR! find Python 
+gyp ERR! find Python Python is not set from command line or npm configuration
+gyp ERR! find Python Python is not set from environment variable PYTHON
+gyp ERR! find Python checking if "python3" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python checking if "python" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python 
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python You need to install the latest version of Python.
+gyp ERR! find Python Node-gyp should be able to find and use Python. If not,
+gyp ERR! find Python you can try one of the following options:
+gyp ERR! find Python - Use the switch --python="/path/to/pythonexecutable"
+gyp ERR! find Python (accepted by both node-gyp and npm)
+gyp ERR! find Python - Set the environment variable PYTHON
+gyp ERR! find Python - Set the npm configuration variable python:
+gyp ERR! find Python npm config set python "/path/to/pythonexecutable"
+gyp ERR! find Python For more information consult the documentation at:
+gyp ERR! find Python https://github.com/nodejs/node-gyp#installation
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python 
+gyp ERR! configure error 
+gyp ERR! stack Error: Could not find any Python installation to use
+gyp ERR! stack at PythonFinder.fail (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:306:11)
+gyp ERR! stack at PythonFinder.findPython (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:164:17)
+gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+gyp ERR! stack at async configure (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:27:18)
+gyp ERR! stack at async run (/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js:81:18)
+gyp ERR! System Linux 7.0.0-1018-aws
+gyp ERR! command "/usr/local/bin/node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /tmp/tmp.VfmWHj8psJ/local/node_modules/node-pty
+gyp ERR! node -v v22.24.0
+gyp ERR! node-gyp -v v11.5.0
+gyp ERR! not ok 
+
+added 33 packages in 2s
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+found 0 vulnerabilities
+
+added 3 packages in 590ms
+PASS: Node v22.24.0, local production install, scripts-enabled, no build toolchain
+
+> node-pty@1.1.0 install
+> node scripts/prebuild.js || node-gyp rebuild
+
+[32m> Checking prebuilds...[0m
+[33m> Rebuilding because directory /tmp/tmp.VfmWHj8psJ/global/prefix/lib/node_modules/command-stream/node_modules/node-pty/prebuilds/linux-x64 does not exist[0m
+gyp info it worked if it ends with ok
+gyp info using node-gyp@11.5.0
+gyp info using node@22.24.0 | linux | x64
+gyp ERR! find Python 
+gyp ERR! find Python Python is not set from command line or npm configuration
+gyp ERR! find Python Python is not set from environment variable PYTHON
+gyp ERR! find Python checking if "python3" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python checking if "python" can be used
+gyp ERR! find Python - executable path is ""
+gyp ERR! find Python - "" could not be run
+gyp ERR! find Python 
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python You need to install the latest version of Python.
+gyp ERR! find Python Node-gyp should be able to find and use Python. If not,
+gyp ERR! find Python you can try one of the following options:
+gyp ERR! find Python - Use the switch --python="/path/to/pythonexecutable"
+gyp ERR! find Python (accepted by both node-gyp and npm)
+gyp ERR! find Python - Set the environment variable PYTHON
+gyp ERR! find Python - Set the npm configuration variable python:
+gyp ERR! find Python npm config set python "/path/to/pythonexecutable"
+gyp ERR! find Python For more information consult the documentation at:
+gyp ERR! find Python https://github.com/nodejs/node-gyp#installation
+gyp ERR! find Python **********************************************************
+gyp ERR! find Python 
+gyp ERR! configure error 
+gyp ERR! stack Error: Could not find any Python installation to use
+gyp ERR! stack at PythonFinder.fail (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:306:11)
+gyp ERR! stack at PythonFinder.findPython (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/find-python.js:164:17)
+gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+gyp ERR! stack at async configure (/usr/local/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:27:18)
+gyp ERR! stack at async run (/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js:81:18)
+gyp ERR! System Linux 7.0.0-1018-aws
+gyp ERR! command "/usr/local/bin/node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /tmp/tmp.VfmWHj8psJ/global/prefix/lib/node_modules/command-stream/node_modules/node-pty
+gyp ERR! node -v v22.24.0
+gyp ERR! node-gyp -v v11.5.0
+gyp ERR! not ok 
+
+added 33 packages in 3s
+
+added 1 package in 170ms
+PASS: Node v22.24.0, global production install, scripts-enabled, no build toolchain
+
+added 4 packages in 1s
+PASS: local isolated ESM/CommonJS production declarations
+PASS: global isolated ESM/CommonJS production declarations
