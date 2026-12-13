@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0
+
+### Minor Changes
+
+- 234654c: Add `autoReply: false` for PTY relays that leave terminal query replies to the physical terminal. Standalone captures continue to reply automatically by default.
+
 ## 3.2.0
 
 ### Minor Changes
