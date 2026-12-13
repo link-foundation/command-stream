@@ -7,6 +7,7 @@ on:
     paths:
       - 'rust/**'
       - 'fixtures/fy/**'
+      - '.github/scripts/check-release-revision.sh'
       - '.github/scripts/publish-preflight.mjs'
       - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
@@ -17,6 +18,7 @@ on:
     paths:
       - 'rust/**'
       - 'fixtures/fy/**'
+      - '.github/scripts/check-release-revision.sh'
       - '.github/scripts/publish-preflight.mjs'
       - '.github/scripts/simulate-fresh-merge.sh'
       - '.github/workflows/rust.yml'
@@ -449,6 +451,8 @@ jobs:
       needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       id-token: write
@@ -468,6 +472,12 @@ jobs:
       - uses: actions/checkout@v7.0.1 # zizmor: ignore[artipacked]
         with:
           fetch-depth: 0
+
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh rust origin/main
+          git merge --ff-only origin/main
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master @ 2026-10-06
@@ -537,6 +547,8 @@ jobs:
       needs.scripts.result == 'success' && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       id-token: write
@@ -553,6 +565,12 @@ jobs:
       - uses: actions/checkout@v7.0.1 # zizmor: ignore[artipacked]
         with:
           fetch-depth: 0
+
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh rust origin/main
+          git merge --ff-only origin/main
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master @ 2026-10-06

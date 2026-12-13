@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   mkdtempSync,
   mkdirSync,
@@ -9,11 +9,82 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   stageReleaseMetadata,
   pushWithRetry,
   commitReleaseVersion,
 } from '../scripts/release-git.mjs';
+
+// Writers use Bash on Linux. No registry, server, or real release is involved.
+test.skipIf(process.platform === 'win32')(
+  'release revision guard rejects untested inputs and allows a metadata-only release retry',
+  () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'release-revision-'));
+    const script = fileURLToPath(
+      new URL(
+        '../../.github/scripts/check-release-revision.sh',
+        import.meta.url
+      )
+    );
+    const git = (...args) =>
+      execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+    const write = (path, content) => writeFileSync(join(cwd, path), content);
+    try {
+      git('init', '-q');
+      git('config', 'user.name', 'Test');
+      git('config', 'user.email', 'test@example.com');
+      mkdirSync(join(cwd, 'js', '.changeset'), { recursive: true });
+      mkdirSync(join(cwd, 'rust', 'src'), { recursive: true });
+      write('js/package.json', '{"version":"1.0.0"}');
+      write('js/.changeset/patch.md', 'patch');
+      write('rust/Cargo.toml', 'version = "1.0.0"');
+      write('rust/src/lib.rs', '');
+      git('add', '.');
+      git('commit', '-qm', 'tested');
+      const tested = git('rev-parse', 'HEAD');
+      const check = (language) =>
+        spawnSync('bash', [script, language, 'HEAD'], {
+          cwd,
+          env: { ...process.env, RELEASE_TESTED_SHA: tested },
+          encoding: 'utf8',
+        });
+
+      write('rust/src/lib.rs', 'pub fn changed() {}');
+      git('commit', '-qam', 'untested Rust source');
+      expect(check('js').status).toBe(0);
+      expect(check('rust').stderr).toContain('Release inputs changed');
+      git('reset', '--hard', tested);
+
+      write('js/package.json', '{"version":"1.0.1"}');
+      rmSync(join(cwd, 'js/.changeset/patch.md'));
+      git('commit', '-qam', '1.0.1');
+      expect(check('js').stderr).toContain('Release inputs changed');
+      git(
+        'commit',
+        '--amend',
+        '--author',
+        'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>',
+        '--no-edit',
+        '-q'
+      );
+      expect(check('js').status).toBe(0);
+
+      write('rust/Cargo.toml', 'version = "1.0.1"');
+      git(
+        'commit',
+        '-qam',
+        'chore: release rust-v1.0.1 (Rust)',
+        '--author',
+        'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
+      );
+      expect(check('rust').status).toBe(0);
+      expect(check('js').status).toBe(0);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+);
 
 test('release commits preserve their message literally without shell parsing', async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'release-commit-'));

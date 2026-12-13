@@ -129,6 +129,15 @@ function getVersion() {
   return JSON.parse(readFileSync('./package.json', 'utf8')).version;
 }
 
+async function rebaseOntoRemote() {
+  if (process.env.RELEASE_TESTED_SHA) {
+    await runChecked(
+      $`bash ../.github/scripts/check-release-revision.sh js origin/main`
+    );
+  }
+  await runChecked($`git rebase origin/main`);
+}
+
 async function main() {
   try {
     // Configure git
@@ -151,7 +160,7 @@ async function main() {
       console.log(
         `Remote main has advanced (local: ${localHead}, remote: ${remoteHead})`
       );
-      await runChecked($`git rebase origin/main`);
+      await rebaseOntoRemote();
     }
 
     const oldVersion = getVersion();
@@ -208,7 +217,10 @@ async function main() {
 
       await pushWithRetry({
         push: () => $`git push origin main`.run({ capture: true }),
-        rebase: () => runChecked($`git pull --rebase origin main`),
+        rebase: async () => {
+          await runChecked($`git fetch origin main`);
+          await rebaseOntoRemote();
+        },
       });
 
       console.log('✅ Version bump committed and pushed to main');

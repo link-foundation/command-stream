@@ -570,6 +570,8 @@ jobs:
       needs.deno-cdn.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       pull-requests: write
@@ -590,6 +592,12 @@ jobs:
       - uses: actions/checkout@v7.0.1 # zizmor: ignore[artipacked]
         with:
           fetch-depth: 0
+
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh js origin/main
+          git merge --ff-only origin/main
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.0.0
@@ -652,7 +660,7 @@ jobs:
           steps.check_release.outputs.github_release_missing == 'true'
         id: publish
         working-directory: js
-        run: bun scripts/publish-to-npm.mjs --should-pull
+        run: bun scripts/publish-to-npm.mjs
 
       - name: Create JavaScript GitHub Release
         if: steps.publish.outputs.published == 'true'
@@ -727,6 +735,8 @@ jobs:
       needs.deno-cdn.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      RELEASE_TESTED_SHA: ${{ github.sha }}
     permissions:
       contents: write
       pull-requests: write
@@ -744,6 +754,12 @@ jobs:
       - uses: actions/checkout@v7.0.1 # zizmor: ignore[artipacked]
         with:
           fetch-depth: 0
+
+      - name: Verify the release inputs still match the tested revision
+        run: |
+          git fetch origin main
+          bash .github/scripts/check-release-revision.sh js origin/main
+          git merge --ff-only origin/main
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.0.0

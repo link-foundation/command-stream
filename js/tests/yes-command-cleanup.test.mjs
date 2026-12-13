@@ -64,30 +64,14 @@ describe('Yes Command Cleanup Tests', () => {
   });
 
   test('should stop yes command on timeout', async () => {
-    const runner = $({ mirror: false })`yes "timeout test"`;
-    const startTime = Date.now();
-
-    // Set a timeout
-    const timeoutMs = 100;
-    const timeoutPromise = new Promise((resolve, reject) => {
-      setTimeout(() => {
-        runner.kill();
-        reject(new Error('timeout'));
-      }, timeoutMs);
-    });
-
-    // Try to run forever, but timeout should stop it
+    const runner = $({ mirror: false, capture: false, errexit: false })`yes`;
+    const timer = setTimeout(() => runner.kill(), 100);
     try {
-      await Promise.race([runner, timeoutPromise]);
-    } catch (e) {
-      // Expected timeout
-      expect(e.message).toContain('timeout');
+      expect((await runner.start()).signal).toBe('SIGTERM');
+      expect(runner.finished).toBe(true);
+    } finally {
+      clearTimeout(timer);
     }
-
-    const elapsed = Date.now() - startTime;
-    // Allow more time for cleanup - CI environments can be slow
-    expect(elapsed).toBeLessThan(timeoutMs + 2000);
-    expect(runner.finished).toBe(true);
   });
 
   test('should stop yes when error occurs in handler', async () => {
