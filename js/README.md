@@ -153,8 +153,7 @@ npm install command-stream # npm
 bun add command-stream # Bun
 ```
 
-Core execution works without native builds or lifecycle scripts. See
-[optional PTY installation](docs/INSTALLATION.md) for terminal setup.
+Core execution works without native builds or lifecycle scripts. See [optional PTY installation](docs/INSTALLATION.md) for terminal setup.
 
 ### Lightweight shell entry point
 
