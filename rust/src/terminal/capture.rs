@@ -123,6 +123,13 @@ fn validate_interaction(interaction: &TerminalInteraction) -> Result<(), Termina
     ))
 }
 
+fn write_pty(writer: &mut dyn Write, data: &[u8]) -> Result<(), TerminalCaptureError> {
+    writer
+        .write_all(data)
+        .and_then(|()| writer.flush())
+        .map_err(|error| TerminalCaptureError::new(error.to_string(), None))
+}
+
 fn apply_interaction(
     interaction: &TerminalInteraction,
     writer: &mut dyn Write,
@@ -133,21 +140,11 @@ fn apply_interaction(
 ) -> Result<(), TerminalCaptureError> {
     validate_interaction(interaction)?;
     if let Some(text) = &interaction.text {
-        writer
-            .write_all(text.as_bytes())
-            .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
-        writer
-            .flush()
-            .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
+        write_pty(writer, text.as_bytes())?;
         record(asciicast, started, "i", text.clone());
     }
     if let Some(key) = &interaction.key {
-        writer
-            .write_all(key.sequence().as_bytes())
-            .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
-        writer
-            .flush()
-            .map_err(|error| TerminalCaptureError::new(error.to_string(), None))?;
+        write_pty(writer, key.sequence().as_bytes())?;
         record(asciicast, started, "i", key.sequence());
     }
     if let Some(resize) = interaction.resize {
@@ -329,6 +326,8 @@ impl TerminalPattern {
     }
 }
 
+type OutputBytesHandler = Box<dyn FnMut(&[u8]) + Send>;
+
 /// A pseudoterminal that stays open until the caller closes it, so input may be
 /// sent long after the process started.
 pub struct TerminalSession {
@@ -340,10 +339,12 @@ pub struct TerminalSession {
     writer: Box<dyn Write + Send>,
     child: Box<dyn Child + Send + Sync>,
     receiver: mpsc::Receiver<Vec<u8>>,
+    output_bytes_handler: Option<OutputBytesHandler>,
     started: Instant,
     parser: TerminalParser,
     recording: Asciicast,
     output: String,
+    pending_utf8: Vec<u8>,
     frames: Vec<TerminalFrame>,
     pending_render: Vec<u8>,
     terminal_has_output: bool,
@@ -425,10 +426,12 @@ impl TerminalSession {
             writer,
             child,
             receiver,
+            output_bytes_handler: None,
             started: Instant::now(),
             parser,
             recording,
             output: String::new(),
+            pending_utf8: Vec::new(),
             frames: Vec::new(),
             pending_render: Vec::new(),
             terminal_has_output: false,
@@ -452,7 +455,30 @@ impl TerminalSession {
         self.auto_reply = auto_reply;
     }
 
-    /// Raw PTY output seen so far.
+    /// The PTY child process ID, when the platform provides one.
+    pub fn pid(&self) -> Option<u32> {
+        self.child.process_id()
+    }
+
+    /// Receive each PTY read before text decoding. Install the callback before
+    /// driving the session to receive output from the start. A new callback
+    /// replaces the previous one. The session keeps no history of these bytes.
+    pub fn on_output_bytes(&mut self, handler: impl FnMut(&[u8]) + Send + 'static) {
+        self.output_bytes_handler = Some(Box::new(handler));
+    }
+
+    /// Write bytes directly to the PTY, bypassing text input recording.
+    pub fn write_bytes(&mut self, data: &[u8]) -> Result<(), TerminalCaptureError> {
+        if self.status.is_some() {
+            return Err(TerminalCaptureError::new(
+                "terminal session has already exited",
+                None,
+            ));
+        }
+        write_pty(self.writer.as_mut(), data)
+    }
+
+    /// PTY output decoded as UTF-8 so far.
     pub fn output(&self) -> &str {
         &self.output
     }
@@ -534,15 +560,35 @@ impl TerminalSession {
         }
     }
 
+    fn record_output(&mut self, data: &[u8], end_of_stream: bool) {
+        self.pending_utf8.extend_from_slice(data);
+        let mut length = self.pending_utf8.len();
+        if !end_of_stream {
+            if let Some(chunk) = self.pending_utf8.utf8_chunks().last() {
+                let invalid = chunk.invalid();
+                // Only an incomplete suffix can become valid on the next read.
+                if std::str::from_utf8(invalid).is_err_and(|error| error.error_len().is_none()) {
+                    length -= invalid.len();
+                }
+            }
+        }
+        if length == 0 {
+            return;
+        }
+        let text = String::from_utf8_lossy(&self.pending_utf8[..length]).into_owned();
+        self.pending_utf8.drain(..length);
+        self.trace(TerminalTraceEvent::Output { data: text.clone() });
+        self.output.push_str(&text);
+        record(&mut self.recording, self.started, "o", text);
+    }
+
     fn read_available(&mut self) {
         match self.receiver.recv_timeout(Duration::from_millis(5)) {
             Ok(data) => {
-                let text = String::from_utf8_lossy(&data);
-                self.trace(TerminalTraceEvent::Output {
-                    data: text.clone().into_owned(),
-                });
-                self.output.push_str(&text);
-                record(&mut self.recording, self.started, "o", text.into_owned());
+                if let Some(handler) = &mut self.output_bytes_handler {
+                    handler(&data);
+                }
+                self.record_output(&data, false);
                 self.pending_render.extend_from_slice(&data);
                 let render_data = drain_complete_render_data(&mut self.pending_render);
                 let segments = render_segments(&render_data);
@@ -582,7 +628,10 @@ impl TerminalSession {
                     self.stop_deadline = Some(Instant::now() + self.options.stop_marker_grace);
                 }
             }
-            Err(mpsc::RecvTimeoutError::Disconnected) => self.reader_closed = true,
+            Err(mpsc::RecvTimeoutError::Disconnected) => {
+                self.record_output(&[], true);
+                self.reader_closed = true;
+            }
             Err(mpsc::RecvTimeoutError::Timeout) => {}
         }
         self.trim_recording();

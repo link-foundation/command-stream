@@ -870,7 +870,11 @@ top of the same session, so the two paths cannot drift.
 Call `session.set_auto_reply(false)` before polling a foreground relay whose
 physical terminal answers terminal queries. Pass that terminal's current
 `cols` and `rows` to `open_terminal` and forward resize events as `resize`
-interactions. Standalone sessions answer queries automatically by default.
+interactions. Register `session.on_output_bytes(...)` before polling to receive
+PTY bytes from startup, forward input with `session.write_bytes(&bytes)`, and
+track the child with `session.pid()`. Standalone sessions answer queries
+automatically by default. `session.output()` and captures retain decoded UTF-8
+text for transcripts and matching.
 
 Interactions can wait for literal output with `after`, regex output with
 `after_regex`, and output quiescence with `idle_duration`. Named

@@ -5,7 +5,8 @@ use command_stream::terminal::{
     TerminalKey, TerminalPattern, TerminalResize,
 };
 use std::fs;
-use std::time::Duration;
+use std::sync::mpsc;
+use std::time::{Duration, Instant};
 use tempfile::tempdir;
 
 fn shell_options(script: &str) -> TerminalCaptureOptions {
@@ -115,6 +116,61 @@ printf 'replies:%s' "$(printf '%s' "$replies" | tr -cd '0123456789;R')"
             assert_eq!(recorded_input, ["x", "\x1b[9;9R\n"]);
         }
     }
+}
+
+#[test]
+fn relays_pty_bytes_and_reports_the_child_pid() {
+    let script = r#"
+stty raw -echo min 0 time 40 || exit 1
+printf 'pid:%s\r\nBEGIN\377END split:\342' "$$"
+dd bs=1 count=1 of=/dev/null 2>/dev/null || exit 1
+printf '\202\254 echo:'
+dd bs=1 count=5 2>/dev/null || exit 1
+printf '\342\202'
+"#;
+    let mut session = open_terminal(shell_options(script)).expect("session opens");
+    session.set_auto_reply(false);
+    let (writer, reader) = mpsc::channel();
+    session.on_output_bytes(move |data| writer.send(data.to_vec()).unwrap());
+
+    let mut raw = Vec::new();
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while raw.last() != Some(&0xe2) && Instant::now() < deadline {
+        session.poll().unwrap();
+        raw.extend(reader.try_iter().flatten());
+    }
+    let first = String::from_utf8_lossy(&raw);
+    let pid_line = first.lines().next().unwrap();
+    let pid: u32 = pid_line.strip_prefix("pid:").unwrap().parse().unwrap();
+    assert_eq!(session.pid(), Some(pid));
+    assert_eq!(raw.last(), Some(&0xe2));
+    assert_eq!(session.output(), format!("{pid_line}\r\nBEGIN�END split:"));
+
+    let expected = [
+        pid_line.as_bytes(),
+        b"\r\nBEGIN\xffEND split:\xe2\x82\xac echo:\x00\x80\xff\x1bx\xe2\x82",
+    ]
+    .concat();
+    session.write_bytes(b"!\x00\x80\xff\x1bx").unwrap();
+    let capture = session.finish().expect("child exits");
+    raw.extend(reader.try_iter().flatten());
+    assert_eq!(capture.exit_code, 0);
+    assert_eq!(raw, expected);
+    assert_eq!(capture.output, String::from_utf8_lossy(&expected));
+    assert!(
+        capture.transcript.contains("split:€ echo:"),
+        "unexpected transcript: {:?}",
+        capture.transcript
+    );
+    assert_eq!(
+        capture
+            .asciicast
+            .events
+            .iter()
+            .map(|event| event.data.as_str())
+            .collect::<String>(),
+        capture.output
+    );
 }
 
 #[test]
