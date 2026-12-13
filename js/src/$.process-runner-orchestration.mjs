@@ -3,6 +3,7 @@
 
 import { trace } from './$.trace.mjs';
 import { effectiveCwd, effectiveEnv } from './$.process-context.mjs';
+import { trackRunnerExit } from './$.process-runner-exit-wait.mjs';
 
 /**
  * Safely get the current working directory.
@@ -231,6 +232,7 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
 
     runner.on('data', forwardData);
     this._activeNestedRunner = runner;
+    trackRunnerExit(this, runner);
 
     try {
       return await runner._startAsync();

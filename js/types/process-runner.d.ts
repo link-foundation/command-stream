@@ -6,6 +6,7 @@ export { ProcessRunner } from './index.js';
 export type {
   CommandResult,
   CommandSpec,
+  ProcessExitStatus,
   ProcessOptions,
   ProcessRunnerEvents,
   StartOptions,

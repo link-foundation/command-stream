@@ -9,7 +9,7 @@
 //! ```cargo
 //! [dependencies]
 //! regex = "1.13.2"
-//! serde = { version = "1.0.229", features = ["derive"] }
+//! serde = { version = "1.0.230", features = ["derive"] }
 //! serde_json = "1.0.157"
 //! ```
 

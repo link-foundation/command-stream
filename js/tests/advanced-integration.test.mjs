@@ -345,7 +345,11 @@ test('paused native pipelines apply backpressure in Node and Bun', async () => {
       runtime,
       join(import.meta.dir, '../../experiments/issue-224/pipeline-pressure.mjs')
     );
-    expect(result.code).toBe(0);
+    if (result.code !== 0) {
+      throw new Error(
+        `${runtime} exited with ${result.code}: ${result.stderr}`
+      );
+    }
     const report = JSON.parse(await result.text());
     expect(report.pausedAt).toBeLessThan(200);
     expect(report.bytes).toBe(200 * 16384);

@@ -3,6 +3,7 @@
 import { ProcessRunner } from './$.process-runner-base.mjs';
 import { attachDetachMethods } from './$.process-runner-detach.mjs';
 import { attachExecutionMethods } from './$.process-runner-execution.mjs';
+import { attachExitWaitMethods } from './$.process-runner-exit-wait.mjs';
 import { attachOrchestrationMethods } from './$.process-runner-orchestration.mjs';
 import { attachPipelineMethods } from './$.process-runner-pipeline.mjs';
 import { attachStreamKillMethods } from './$.process-runner-stream-kill.mjs';
@@ -26,6 +27,7 @@ attachOrchestrationMethods(ProcessRunner, dependencies);
 attachVirtualCommandMethods(ProcessRunner, dependencies);
 attachStreamKillMethods(ProcessRunner, dependencies);
 attachDetachMethods(ProcessRunner);
+attachExitWaitMethods(ProcessRunner);
 
 trace(
   'Initialization',

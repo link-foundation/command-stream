@@ -68,6 +68,7 @@ declare namespace $ {
   export type OutputStreamName = CommandStream.OutputStreamName;
   export type ParsedAsciicast = CommandStream.ParsedAsciicast;
   export type PendingChildHandle = CommandStream.PendingChildHandle;
+  export type ProcessExitStatus = CommandStream.ProcessExitStatus;
   export type PipeDestination = CommandStream.PipeDestination;
   export type ProcessChild = CommandStream.ProcessChild;
   export type ProcessOptions = CommandStream.ProcessOptions;

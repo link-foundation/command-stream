@@ -8,7 +8,7 @@
 //!
 //! ```cargo
 //! [dependencies]
-//! jiff = { version = "1.1.0", default-features = false, features = ["std"] }
+//! jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 //! ```
 
 use std::env;

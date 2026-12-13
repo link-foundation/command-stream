@@ -164,3 +164,35 @@ async fn stream_zero_grace_stops_descendants() {
 async fn dropping_stream_stops_descendants() {
     streaming_kill_stops_descendants(100, true).await;
 }
+
+/// A runtime that shuts down before the stream is dropped still stops the
+/// owned process tree (issue #253). The runtime is driven by hand, since
+/// dropping it is the scenario under test.
+#[test]
+fn runtime_shutdown_stops_descendants() {
+    let heartbeat = Heartbeat(tempfile::tempdir().unwrap());
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    let stream = runtime.block_on(async {
+        let mut stream = StreamingRunner::from_argv(
+            fixture(),
+            [
+                std::ffi::OsString::from("parent"),
+                heartbeat.path().into_os_string(),
+            ],
+        )
+        .stream();
+        heartbeat.ready().await;
+        stream.wait_for_spawn().await.unwrap();
+        stream
+    });
+    drop(runtime);
+    drop(stream);
+    tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap()
+        .block_on(heartbeat.assert_stopped());
+}

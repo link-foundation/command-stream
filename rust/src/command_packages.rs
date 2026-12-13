@@ -85,7 +85,6 @@ async fn run_manifest(
     let mut stream = runner.stream();
     let mut stdout = Vec::new();
     let mut stderr = Vec::new();
-    let mut code = 0;
     let mut stopped = false;
     let mut stdout_decoder = Decoder::default();
     let mut stderr_decoder = Decoder::default();
@@ -124,10 +123,7 @@ async fn run_manifest(
                     Some(StreamChunk::Stderr(text))
                 }
             }
-            OutputChunk::Exit(status) => {
-                code = status;
-                None
-            }
+            OutputChunk::Exit(_) => None,
         };
         if let (Some(tx), Some(chunk)) = (&context.output_tx, output) {
             if send_chunk(tx, chunk, &cancelled).await.is_err() {
@@ -155,6 +151,18 @@ async fn run_manifest(
             }
         }
     }
+    // The stream is drained; this yields the status it delivered, or why the
+    // executable could not be started instead of a silent `0` (issue #252).
+    let code = match stream.try_collect().await {
+        Ok((_, _, code)) => code,
+        Err(error) => {
+            let code = error.code().unwrap_or(1);
+            if stderr.is_empty() {
+                stderr = error.to_string().into_bytes();
+            }
+            code
+        }
+    };
     CommandResult::new(
         String::from_utf8_lossy(&stdout).into_owned(),
         String::from_utf8_lossy(&stderr).into_owned(),
