@@ -9,8 +9,6 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const issuePattern =
   /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)/;
 const sections = ['dependencies', 'dev-dependencies', 'build-dependencies'];
-// The 7.x line retains the callable CommonJS API and support for Node 22.0.
-const npmCompatibilityTags = new Map([['cross-spawn', '7x']]);
 // The fy API accepts and returns meta-language 2.x types.
 const cargoCompatibilityMajors = new Map([['meta-language', 2]]);
 
@@ -83,7 +81,6 @@ export function collectDependencies(root = repoRoot) {
         ecosystem: 'npm',
         name,
         version,
-        distTag: npmCompatibilityTags.get(name),
         file: npmFile,
         line:
           npmText.split('\n').findIndex((row) => row.includes(`"${name}"`)) + 1,
@@ -196,16 +193,15 @@ function latestCargoVersion(data, compatibilityMajor) {
 
 async function checkOne(dep, getJson, report) {
   const location = `${dep.file}:${dep.line} (${dep.name})`;
-  const distTag = dep.distTag ?? 'latest';
   try {
     const url =
       dep.ecosystem === 'npm'
-        ? `https://registry.npmjs.org/${encodeURIComponent(dep.name)}/${distTag}`
+        ? `https://registry.npmjs.org/${encodeURIComponent(dep.name)}/latest`
         : `https://crates.io/api/v1/crates/${dep.name}`;
     const data = await getJson(url);
     const latest =
       dep.ecosystem === 'npm'
-        ? (data.version ?? data['dist-tags']?.[distTag])
+        ? (data.version ?? data['dist-tags']?.latest)
         : latestCargoVersion(data, dep.compatibilityMajor);
     if (!latest || typeof dep.version !== 'string') {
       throw new Error(
@@ -262,8 +258,8 @@ export async function checkDependencies(deps, options = {}) {
 
 /**
  * Failures in `npm outdated --json` output. The lockfile must always match the
- * declaration. The declaration check validates any maintained dist-tag or
- * open blocker issue. Errors and rows without a latest version fail as well.
+ * declaration. The declaration check validates any open blocker issue.
+ * Errors and rows without a latest version fail as well.
  */
 export function outdatedFailures(outdated, blockers = {}) {
   if (outdated.error) {
@@ -276,9 +272,7 @@ export function outdatedFailures(outdated, blockers = {}) {
         (row) =>
           typeof row.latest !== 'string' ||
           row.current !== row.wanted ||
-          (row.wanted !== row.latest &&
-            !blockers[name] &&
-            !npmCompatibilityTags.has(name))
+          (row.wanted !== row.latest && !blockers[name])
       )
       .map(
         (row) =>

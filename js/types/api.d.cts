@@ -516,6 +516,7 @@ export interface CrossSpawn {
   ): ChildProcess;
   (command: string, options?: SpawnOptions): ChildProcess;
   spawn: CrossSpawn;
+  spawnSync: CrossSpawn['sync'];
   sync(
     command: string,
     args?: readonly string[],

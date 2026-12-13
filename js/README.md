@@ -2434,7 +2434,7 @@ npm run test:signal      # CTRL+C signal handling tests
 ## Requirements
 
 - **Bun**: >= 1.0.0 (primary runtime)
-- **Node.js**: >= 22.0.0 (compatibility support)
+- **Node.js**: >= 22.13.0 (compatibility support)
 
 ## Roadmap
 

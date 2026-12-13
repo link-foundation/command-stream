@@ -6,7 +6,7 @@
 // launch-time boundary, even though `ProcessRunner.sync()` itself is synchronous.
 //
 // This wrapper loads the single ESM module graph through `require(esm)`
-// (Node.js >= 20.19.0 / >= 22.12.0, and Bun). Because the ESM graph is loaded by
+// (Node.js >= 22.13.0 and Bun). Because the ESM graph is loaded by
 // the same module registry that `import` uses, `require('command-stream')` and
 // `import('command-stream')` share one instance: virtual command registrations,
 // shell settings, and process cleanup state stay in sync. There is no second,
@@ -40,9 +40,7 @@ function loadEsmNamespace() {
           ? ` (running ${process.version})`
           : '';
       throw new Error(
-        'command-stream: require() of this package needs a runtime with ' +
-          `require(esm) support - Node.js >= 20.19.0 or >= 22.12.0${runtime}. ` +
-          "Upgrade Node.js, or load the package with `await import('command-stream')`.",
+        `command-stream requires Node.js >= 22.13.0 or Bun${runtime}.`,
         { cause: error }
       );
     }

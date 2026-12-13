@@ -193,7 +193,7 @@
   "license": "Unlicense",
   "engines": {
     "bun": ">=1.0.0",
-    "node": ">=22.0.0"
+    "node": ">=22.13.0"
   },
   "files": [
     "README.md",
@@ -228,7 +228,7 @@
     "use-m": "8.18.2"
   },
   "dependencies": {
-    "cross-spawn": "^7.1.2",
+    "cross-spawn": "^8.0.0",
     "execa": "10.2.1",
     "meta-language": "^0.46.0",
     "acorn": "8.19.2"
