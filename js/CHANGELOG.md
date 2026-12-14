@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.1
+
+### Patch Changes
+
+- 9299817: Keep npm publication on the package revision verified by CI, including when a release resumes after a retry.
+
+  Approve the two reviewed npm dependency scripts for local development and install development Git hooks with `bun run setup:hooks` from `js/`. Release stdin backpressure listeners after each drain.
+
 ## 4.0.0
 
 ### Major Changes
