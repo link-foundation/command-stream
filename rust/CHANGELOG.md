@@ -199,6 +199,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [3.0.1] - 2026-12-21
+
+### Changed
+
+- Split terminal process handling and the feature example dispatcher into smaller modules for the CI file-size checks.
+
+### Changed
+
+- Update Tokio, libc and the fancy-regex conformance test dependency and refresh both Cargo lockfiles.
+
 ## [3.0.0] - 2026-12-13
 
 ### Added
