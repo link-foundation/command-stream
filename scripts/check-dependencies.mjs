@@ -191,7 +191,7 @@ function latestCargoVersion(data, compatibilityMajor) {
     .at(-1);
 }
 
-async function checkOne(dep, getJson, report) {
+async function checkOne(dep, getJson, report, drift) {
   const location = `${dep.file}:${dep.line} (${dep.name})`;
   try {
     const url =
@@ -229,9 +229,7 @@ async function checkOne(dep, getJson, report) {
         return;
       }
     }
-    report.failures.push(
-      `${location}: declared ${dep.version}, latest ${latest}`
-    );
+    drift.push(`${location}: declared ${dep.version}, latest ${latest}`);
   } catch (error) {
     report.failures.push(`${location}: ${error.message}`);
   }
@@ -247,10 +245,13 @@ export async function checkDependencies(deps, options = {}) {
     return cache.get(url);
   };
   const report = { failures: [], exemptions: [] };
+  const drift = options.advisories ?? report.failures;
   // Bound registry concurrency and share metadata for repeated script deps.
   for (let index = 0; index < deps.length; index += 5) {
     await Promise.all(
-      deps.slice(index, index + 5).map((dep) => checkOne(dep, getJson, report))
+      deps
+        .slice(index, index + 5)
+        .map((dep) => checkOne(dep, getJson, report, drift))
     );
   }
   return report;
@@ -261,39 +262,63 @@ export async function checkDependencies(deps, options = {}) {
  * declaration. The declaration check validates any open blocker issue.
  * Errors and rows without a latest version fail as well.
  */
-export function outdatedFailures(outdated, blockers = {}) {
+export function outdatedFailures(outdated, blockers = {}, advisories) {
   if (outdated.error) {
     return [`npm outdated: ${outdated.error.summary ?? outdated.error.code}`];
   }
-  return Object.entries(outdated).flatMap(([name, entry]) =>
-    [entry]
-      .flat()
-      .filter(
-        (row) =>
-          typeof row.latest !== 'string' ||
-          row.current !== row.wanted ||
-          (row.wanted !== row.latest && !blockers[name])
-      )
-      .map(
-        (row) =>
-          `js/package.json (${name}): installed ${row.current ?? 'nothing'}, wanted ${row.wanted}, latest ${row.latest}`
-      )
-  );
+  const failures = [];
+  for (const [name, entry] of Object.entries(outdated)) {
+    const rows = Array.isArray(entry) ? entry : [entry];
+    if (!rows.length) {
+      failures.push(`npm outdated: empty report for ${name}`);
+    }
+    for (const row of rows) {
+      const { current, wanted, latest } = row ?? {};
+      const valid = [current, wanted, latest].every(
+        (value) => typeof value === 'string' && value.length
+      );
+      if (
+        valid &&
+        current === wanted &&
+        (wanted === latest || blockers[name])
+      ) {
+        continue;
+      }
+      const target =
+        valid && !blockers[name] && advisories ? advisories : failures;
+      target.push(
+        `js/package.json (${name}): installed ${current ?? 'nothing'}, wanted ${wanted}, latest ${latest}`
+      );
+    }
+  }
+  return failures;
 }
 
-function checkInstalledNpm() {
+// Exit 1 is also npm's error status. Only accept it with a package report.
+export function parseOutdated(run) {
+  if (run.error || ![0, 1].includes(run.status)) {
+    throw run.error ?? new Error(run.stderr);
+  }
+  const data = JSON.parse(run.stdout);
+  if (
+    !data ||
+    typeof data !== 'object' ||
+    Array.isArray(data) ||
+    (run.status === 1 && !Object.keys(data).length)
+  ) {
+    throw new Error(run.stderr || 'Invalid npm outdated report');
+  }
+  return data;
+}
+
+function checkInstalledNpm(advisories) {
   // `npm outdated` exits with 1 whenever it lists a package; read its JSON.
   const run = spawnSync('npm', ['outdated', '--json'], {
     cwd: join(repoRoot, 'js'),
     encoding: 'utf8',
   });
-  if (run.error || ![0, 1].includes(run.status)) {
-    console.error(run.error?.message ?? run.stderr);
-    process.exitCode = 1;
-    return;
-  }
   const blockers = npmBlockers();
-  const outdated = JSON.parse(run.stdout || '{}');
+  const outdated = parseOutdated(run);
   for (const [name, entry] of Object.entries(outdated)) {
     if (blockers[name]) {
       console.log(
@@ -301,7 +326,7 @@ function checkInstalledNpm() {
       );
     }
   }
-  const failures = outdatedFailures(outdated, blockers);
+  const failures = outdatedFailures(outdated, blockers, advisories);
   for (const failure of failures) {
     console.error(failure);
   }
@@ -311,11 +336,14 @@ function checkInstalledNpm() {
   process.exitCode = failures.length ? 1 : 0;
 }
 
+// Upstream releases after merge are advisory on push only. Registry errors
+// and invalid reports always fail, including on the default branch.
+const advisories = process.env.GITHUB_EVENT_NAME === 'push' ? [] : undefined;
 if (import.meta.main && process.argv.includes('--installed-npm')) {
-  checkInstalledNpm();
+  checkInstalledNpm(advisories);
 } else if (import.meta.main) {
   const deps = [...collectDependencies(), ...collectToolDependencies()];
-  const report = await checkDependencies(deps);
+  const report = await checkDependencies(deps, { advisories });
   for (const exemption of report.exemptions) {
     console.log(`Blocker: ${exemption}`);
   }
@@ -326,4 +354,12 @@ if (import.meta.main && process.argv.includes('--installed-npm')) {
     `Checked ${deps.length} direct dependencies; ${report.failures.length} stale or unverifiable.`
   );
   process.exitCode = report.failures.length ? 1 : 0;
+}
+if (import.meta.main && advisories?.length) {
+  console.log(
+    `::warning::${advisories.length} upstream updates available. Refresh dependencies in a pull request.`
+  );
+  for (const update of advisories) {
+    console.log(update);
+  }
 }
