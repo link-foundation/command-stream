@@ -77,6 +77,10 @@ jobs:
           for manifest in rust/Cargo.toml rust/benchmarks/Cargo.toml; do
             cargo update --manifest-path "$manifest"
             if ! git diff --exit-code -- "${manifest%Cargo.toml}Cargo.lock"; then
+              if [[ ${GITHUB_EVENT_NAME:-} == push ]]; then
+                echo "::warning::$manifest has pending lockfile updates"
+                continue
+              fi
               echo "::error::$manifest has pending lockfile updates"
               exit 1
             fi

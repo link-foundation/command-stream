@@ -16,6 +16,7 @@ import {
   collectToolDependencies,
   checkDependencies,
   outdatedFailures,
+  parseOutdated,
 } from '../../scripts/check-dependencies.mjs';
 
 const dependency = (version, extra = {}) => ({
@@ -94,7 +95,12 @@ describe('Rust lockfile freshness workflow', () => {
             .join('\n');
           const result = spawnSync('/bin/bash', ['-c', script], {
             cwd: root,
-            env: { ...process.env, PATH: bin, MOCK_CHANGED: changed },
+            env: {
+              ...process.env,
+              PATH: bin,
+              GITHUB_EVENT_NAME: 'pull_request',
+              MOCK_CHANGED: changed,
+            },
             encoding: 'utf8',
             timeout: 10_000,
           });
@@ -107,6 +113,19 @@ describe('Rust lockfile freshness workflow', () => {
               `${changed.replace('Cargo.lock', 'Cargo.toml')} has pending lockfile updates`
             );
             expect(result.stdout).toContain('+[[package]]');
+            const push = spawnSync('/bin/bash', ['-c', script], {
+              cwd: root,
+              env: {
+                ...process.env,
+                PATH: bin,
+                GITHUB_EVENT_NAME: 'push',
+                MOCK_CHANGED: changed,
+              },
+              encoding: 'utf8',
+              timeout: 10000,
+            });
+            expect(push.status).toBe(0);
+            expect(push.stdout).toContain('::warning::');
           }
         } finally {
           rmSync(root, { recursive: true, force: true });
@@ -416,4 +435,32 @@ describe('installed npm dependencies', () => {
       'js/package.json (eslint): installed nothing, wanted 10.13.0, latest 10.13.0',
     ]);
   });
+});
+
+test('push reports registry drift but still rejects registry failures', async () => {
+  const advisories = [];
+  const dep = { ...dependency('^3.10.2'), ecosystem: 'npm', name: 'prettier' };
+  const fetchJson = registry('3.10.3');
+  expect((await checkDependencies([dep], { fetchJson })).failures).toHaveLength(
+    1
+  );
+  expect(
+    (await checkDependencies([dep], { fetchJson, advisories })).failures
+  ).toEqual([]);
+  expect(advisories).toHaveLength(1);
+  const failed = await checkDependencies([dep], {
+    fetchJson: async () => ({}),
+    advisories,
+  });
+  expect(failed.failures).toHaveLength(1);
+});
+
+test('npm failure with an empty report cannot pass as current', () => {
+  for (const stdout of ['', '{}', '[]', 'null']) {
+    expect(() => parseOutdated({ status: 1, stdout })).toThrow();
+  }
+  expect(parseOutdated({ status: 0, stdout: '{}' })).toEqual({});
+  expect(
+    outdatedFailures({ pkg: { latest: '1.0.0', wanted: '1.0.0' } }, {}, [])
+  ).toHaveLength(1);
 });

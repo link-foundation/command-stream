@@ -1,0 +1,10 @@
+Blocker: rust/Cargo.toml:44 (tree-sitter): 0.27.0 blocked by https://github.com/link-foundation/meta-language/issues/197
+js/package.json:222 (lint-staged): declared ^17.7.0, latest 17.7.1
+js/package.json:221 (jscpd): declared ^5.4.3, latest 5.4.4
+js/package.json:223 (prettier): declared ^3.10.2, latest 3.10.3
+js/package.json:226 (typescript): declared 7.0.2, latest 7.1.2
+rust/Cargo.toml:23 (tokio): declared 1.54.2, latest 1.55.0
+rust/Cargo.toml:31 (libc): declared 0.2.191, latest 0.2.192
+rust/benchmarks/Cargo.toml:18 (tokio): declared =1.54.2, latest 1.55.0
+.github/workflows/security.yml:252 (secretlint): declared 14.1.0, latest 15.1.0
+Checked 99 direct dependencies; 8 stale or unverifiable.

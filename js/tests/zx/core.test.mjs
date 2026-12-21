@@ -383,7 +383,7 @@ describe('core', () => {
 
       test('[zx:test/core.test.js:375:7:registration] `env` option', async () => {
         const baz = await $({
-          env: { ZX_TEST_BAZ: 'baz' },
+          env: { HOME: process.env.HOME, ZX_TEST_BAZ: 'baz' },
         })`echo $ZX_TEST_BAZ`;
         assert.equal(baz.stdout, 'baz\n');
       });
@@ -407,7 +407,7 @@ describe('core', () => {
         for (const [preferLocal, expected] of cases) {
           const PATH = await $({
             preferLocal,
-            env: { PATH: process.env.PATH },
+            env: { HOME: process.env.HOME, PATH: process.env.PATH },
           })`echo $PATH`;
           // `includes`, not `startsWith`: some hosts run a system bash startup
           // file that prepends its own entries to PATH.

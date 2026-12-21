@@ -1,0 +1,29 @@
+    Updating crates.io index
+     Locking 8 packages to highest compatible versions
+    Updating autocfg v1.5.1 -> v1.5.2
+    Updating block-buffer v0.12.2 -> v0.12.3
+    Updating cc v1.14.0 -> v1.15.0
+    Updating libc v0.2.191 -> v0.2.192
+    Removing parking_lot v0.12.5
+    Updating serial2 v0.2.40 -> v0.2.41
+    Updating smallvec v1.16.6 -> v1.16.7
+    Updating tokio v1.54.2 -> v1.55.0
+    Updating zlib-rs v0.6.9 -> v0.6.10
+note: pass `--verbose` to see 7 unchanged dependencies behind latest
+    Updating crates.io index
+     Locking 5 packages to highest compatible versions
+    Updating async-io v2.6.0 -> v2.7.0
+    Updating autocfg v1.5.1 -> v1.5.2
+    Updating libc v0.2.191 -> v0.2.192
+    Updating serial2 v0.2.40 -> v0.2.41
+    Updating smallvec v1.16.6 -> v1.16.7
+note: pass `--verbose` to see 1 unchanged dependencies behind latest
+    Updating crates.io index
+     Locking 1 package to highest compatible version
+    Removing lock_api v0.4.14
+    Removing parking_lot v0.12.5
+    Removing parking_lot_core v0.9.12
+    Removing redox_syscall v0.5.18
+    Removing scopeguard v1.2.0
+    Removing smallvec v1.16.7
+    Updating tokio v1.54.2 -> v1.55.0

@@ -1,0 +1,73 @@
+title:	Check for all false positives, false negatives, warnings and errors in CI/CD and fix them all
+state:	OPEN
+author:	konard (Konstantin Diachenko)
+labels:	bug
+comments:	0
+assignees:
+projects:
+milestone:
+issue-type:	Bug
+parent:
+sub-issues:
+sub-issues-completed:
+blocked-by:
+blocking:
+number:	270
+--
+### Recent CI/CD runs on `main`
+
+| Workflow | Status | Conclusion | Commit | Run |
+| --- | --- | --- | --- | --- |
+| Language benchmarks | completed | success | `e6e0bec` | [run](https://github.com/link-foundation/command-stream/actions/runs/50795179209) |
+| Dependency freshness | completed | failure | `e6e0bec` | [run](https://github.com/link-foundation/command-stream/actions/runs/49444842115) |
+| Security | completed | success | `e6e0bec` | [run](https://github.com/link-foundation/command-stream/actions/runs/49430349637) |
+| Link check | completed | success | `e6e0bec` | [run](https://github.com/link-foundation/command-stream/actions/runs/49426685491) |
+| Bun Shell conformance | completed | success | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606785) |
+| Feature documentation website | completed | success | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606917) |
+| JavaScript checks and release | completed | success | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606863) |
+| Repository quality checks | completed | success | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606919) |
+| Rust checks and release | completed | failure | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606791) |
+| Workflows | completed | success | `2ea032c` | [run](https://github.com/link-foundation/command-stream/actions/runs/49181606900) |
+
+Use all the best practices from CI/CD templates (check full file tree to compare for all GitHub workflow and CI/CD scripts file), if the same issue is found in template report issue also in templates:
+
+- https://github.com/link-foundation/js-ai-driven-development-pipeline-template
+- https://github.com/link-foundation/rust-ai-driven-development-pipeline-template
+- https://github.com/link-foundation/python-ai-driven-development-pipeline-template
+
+We should compare all files, so we don't have more CI/CD errors in the future and reuse all the best practices from these templates.
+
+Follow the CI/CD best practices collected in [https://github.com/link-assistant/hive-mind/blob/main/docs/CI-CD-BEST-PRACTICES.md](https://github.com/link-assistant/hive-mind/blob/main/docs/CI-CD-BEST-PRACTICES.md).
+
+Please plan and execute everything in this single pull request, you have unlimited time and context, as context auto-compacts and you can continue indefinitely, until it is each and every requirement fully addressed, and everything is totally done.
+
+---
+
+<details>
+<summary>Context collected by <code>/fix --ci-cd</code></summary>
+
+- **Repository:** [link-foundation/command-stream](https://github.com/link-foundation/command-stream)
+- **Default branch:** `main`
+- **Latest commit:** `e6e0bec` ([commit](https://github.com/link-foundation/command-stream/commit/e6e0becc74eced701baa04b9b0ade678a0718659)) — 4.0.1
+- **CI/CD runs found:** 10 (2 not passing)
+
+**Detected languages**
+
+- **JavaScript** — 60.3%
+- **Rust** — 32.7%
+- **TypeScript** — 3.7%
+- **HTML** — 1.7%
+- **Shell** — 1.0%
+- **Python** — 0.7%
+
+**Recommended CI/CD templates**
+
+Apply the best practices from these templates, in priority order (most-used language first):
+
+1. **JavaScript / TypeScript** — [link-foundation/js-ai-driven-development-pipeline-template](https://github.com/link-foundation/js-ai-driven-development-pipeline-template) _(detected: JavaScript, TypeScript)_
+2. **Rust** — [link-foundation/rust-ai-driven-development-pipeline-template](https://github.com/link-foundation/rust-ai-driven-development-pipeline-template) _(detected: Rust)_
+3. **Python** — [link-foundation/python-ai-driven-development-pipeline-template](https://github.com/link-foundation/python-ai-driven-development-pipeline-template) _(detected: Python)_
+
+Other detected languages without a dedicated template: HTML, Shell.
+
+</details>

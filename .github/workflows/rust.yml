@@ -133,7 +133,7 @@ jobs:
       - name: Explain crates.io trusted publishing setup
         if: ${{ !cancelled() && steps.crates_auth.outcome == 'failure' }}
         run: |
-          echo '::error::Register the command-stream trusted publisher on crates.io for link-foundation/command-stream (workflow rust.yml), then rerun the workflow. See .github/DEPLOYMENT.md.'
+          echo '::error::Check the registry error above. For missing configuration, a crate owner must register link-foundation/command-stream with workflow rust.yml and no environment at https://crates.io/crates/command-stream/settings, then rerun this workflow. See .github/DEPLOYMENT.md.'
           exit 1
 
       - name: Check registry publish credentials

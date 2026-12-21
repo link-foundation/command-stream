@@ -28,6 +28,11 @@ fn restore_env(name: &str, value: Option<OsString>) {
 
 #[tokio::test]
 async fn cd_is_scoped_to_each_invocation() {
+    check_invocation_isolation().await;
+}
+
+// Keep nested assertions outside the attribute expansion for CodeQL (#270).
+async fn check_invocation_isolation() {
     let original_cwd = std::env::current_dir().unwrap();
     let original_pwd = std::env::var_os("PWD");
     let original_oldpwd = std::env::var_os("OLDPWD");
@@ -274,8 +279,10 @@ async fn cd_is_scoped_to_each_invocation() {
         Some(Path::new("host-oldpwd-sentinel").as_os_str())
     );
     assert!(pipeline_result.is_success());
-    #[cfg(windows)]
-    assert!(!pipeline_result.stdout.trim().starts_with("\\\\?\\"));
+    // Keep the assertion visible to Linux-based macro analysis as well.
+    if cfg!(windows) {
+        assert_eq!(pipeline_result.stdout.trim().strip_prefix(r"\\?\"), None);
+    }
     assert_eq!(
         canonical(pipeline_result.stdout.trim()),
         canonical(temp_dir.path())

@@ -69,8 +69,21 @@ jobs:
           # same tree on ready, schedule or rerun would contend for that key.
           trap-caching: ${{ github.run_attempt == 1 && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'ready_for_review')) }}
 
+      - name: Prepare interpreter logs
+        run: mkdir -p "$RUNNER_TEMP/interpreter"
+
       - name: Analyze
         uses: github/codeql-action/analyze@v4.38.2
+        env:
+          CODEQL_ACTION_EXTRA_OPTIONS: >-
+            {"database":{"interpret-results":["--logdir=${{ runner.temp }}/interpreter"]}}
+        with:
+          output: codeql-results
+
+      - name: Require clean CodeQL results
+        env:
+          CI_SCRIPTS_DEBUG: ${{ vars.CI_SCRIPTS_DEBUG == 'true' && '1' || '0' }}
+        run: node .github/scripts/check-codeql-results.mjs codeql-results "$RUNNER_TEMP/interpreter"
 
   dependency-review:
     name: Dependency Review
@@ -246,7 +259,12 @@ jobs:
       # experiments/secretlint-scope.sh for the probe that shows the glob does
       # reach dot-directories such as .github/. Files that are generated rather
       # than authored here are listed in .secretlintignore; the rule set is in
-      # .secretlintrc.json. Secretlint v14 bundles that preset. Pin the CLI so
+      # .secretlintrc.json. Secretlint v15 bundles that preset. Pin the CLI so
       # a new rule release cannot turn an unrelated pull request red.
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
       - name: Run secretlint over the working tree
-        run: npx --yes -p secretlint@14.1.0 secretlint "**/*"
+        env:
+          CI_SCRIPTS_DEBUG: ${{ vars.CI_SCRIPTS_DEBUG == 'true' && '1' || '0' }}
+        run: npx --yes -p secretlint@15.1.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'
