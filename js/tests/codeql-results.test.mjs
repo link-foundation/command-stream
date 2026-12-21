@@ -44,6 +44,23 @@ test('rejects missing evidence, failed analysis and new findings alongside revie
     save();
     expect(check).toThrow('shell-command-injection');
     run.results = [];
+    const notification = {
+      descriptor: { id: 'rust/diagnostics/type-inference-consistency-counts' },
+      message: { text: 'Non-unique certain type information' },
+      level: 'warning',
+    };
+    run.invocations = [
+      { executionSuccessful: true, toolExecutionNotifications: [notification] },
+    ];
+    save();
+    check();
+    notification.level = 'error';
+    save();
+    expect(check).toThrow('type-inference-consistency-counts');
+    notification.level = 'warning';
+    notification.descriptor.id = 'rust/diagnostics/extraction-warnings';
+    save();
+    expect(check).toThrow('extraction-warnings');
     run.invocations = [{ executionSuccessful: false }];
     save();
     expect(check).toThrow('unsuccessful invocation');

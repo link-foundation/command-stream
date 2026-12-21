@@ -46,6 +46,37 @@ function validNotification(notification, message, level) {
   );
 }
 
+// TypeInferenceConsistencyCounts.ql emits an internal aggregate, without
+// a source location. Keep errors and all extraction diagnostics actionable.
+function internalCount(key, notification, level, message) {
+  return (
+    key === 'toolExecutionNotifications' &&
+    level === 'warning' &&
+    notification.descriptor?.id ===
+      'rust/diagnostics/type-inference-consistency-counts' &&
+    !notification.locations?.length &&
+    message === 'Non-unique certain type information'
+  );
+}
+
+function checkNotification(notification, key, file, runIndex, failures) {
+  if (process.env.CI_SCRIPTS_DEBUG === '1') {
+    console.log(quote(JSON.stringify(notification)));
+  }
+  const level = notification?.level ?? 'warning';
+  const message =
+    notification?.message?.text ?? notification?.message?.markdown;
+  if (!validNotification(notification, message, level)) {
+    failures.push(`${file} run ${runIndex}: malformed ${key} notification`);
+  } else if (internalCount(key, notification, level, message)) {
+    console.log('CodeQL internal Rust type inference count:', quote(message));
+  } else if (level === 'error' || level === 'warning') {
+    failures.push(
+      `${file} run ${runIndex}: ${key} ${describeNotification(notification)} [${level}] ${message}`
+    );
+  }
+}
+
 function invocationDiagnostics(invocation, file, runIndex) {
   const failures = [];
   for (const key of [
@@ -61,16 +92,7 @@ function invocationDiagnostics(invocation, file, runIndex) {
       continue;
     }
     for (const notification of notifications) {
-      const level = notification?.level ?? 'warning';
-      const message =
-        notification?.message?.text ?? notification?.message?.markdown;
-      if (!validNotification(notification, message, level)) {
-        failures.push(`${file} run ${runIndex}: malformed ${key} notification`);
-      } else if (level === 'error' || level === 'warning') {
-        failures.push(
-          `${file} run ${runIndex}: ${key} ${describeNotification(notification)} [${level}] ${message}`
-        );
-      }
+      checkNotification(notification, key, file, runIndex, failures);
     }
   }
   return failures;

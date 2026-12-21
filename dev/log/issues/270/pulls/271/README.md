@@ -29,3 +29,7 @@ Each tree file contains the revision and all tracked paths with Git object IDs. 
 Reported shared scanner drift in [JS #376](https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/376), [Rust #338](https://github.com/link-foundation/rust-ai-driven-development-pipeline-template/issues/338) and [Python #215](https://github.com/link-foundation/python-ai-driven-development-pipeline-template/issues/215). The Rust registry response is specific to this repository. The templates already check CodeQL results. No evidence indicated a registry service defect.
 
 The first PR scan (job 156834427140 lines 4480–4481) rejected the intermediate positional executable path in the label test. The shell reference now prints each argument directly with its built-in printf, removing that path entirely.
+
+## Local Rust SARIF diagnostics
+
+Run 50818502017 line 1471 revealed two diagnostics absent from the downloaded analysis. [TypeInferenceConsistencyCounts.ql](https://github.com/github/codeql/blob/codeql-cli/v2.27.7/rust/ql/src/queries/diagnostics/TypeInferenceConsistencyCounts.ql) reports an internal aggregate. Log that specific location-free count and reject errors, extraction warnings and other diagnostics. Keep the Tokio test attribute on a small entry point so the extractor can analyze its nested assertions outside macro expansion. See [CodeQL #23526](https://github.com/github/codeql/issues/23526). Set the CI_SCRIPTS_DEBUG repository variable to true for full local notifications and archive paths.

@@ -28,6 +28,11 @@ fn restore_env(name: &str, value: Option<OsString>) {
 
 #[tokio::test]
 async fn cd_is_scoped_to_each_invocation() {
+    check_invocation_isolation().await;
+}
+
+// Keep nested assertions outside the attribute expansion for CodeQL (#270).
+async fn check_invocation_isolation() {
     let original_cwd = std::env::current_dir().unwrap();
     let original_pwd = std::env::var_os("PWD");
     let original_oldpwd = std::env::var_os("OLDPWD");
