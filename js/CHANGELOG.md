@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.2
+
+### Patch Changes
+
+- a305b93: Refresh development dependencies and verify CI dependency and security reports.
+
 ## 4.0.1
 
 ### Patch Changes
