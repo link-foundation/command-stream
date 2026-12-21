@@ -257,6 +257,20 @@ export async function checkDependencies(deps, options = {}) {
   return report;
 }
 
+function checkInstalledRow(name, row, blocked, failures, advisories) {
+  const { current, wanted, latest } = row ?? {};
+  const valid = [current, wanted, latest].every(
+    (value) => typeof value === 'string' && value.length
+  );
+  if (valid && current === wanted && (wanted === latest || blocked)) {
+    return;
+  }
+  const target = valid && !blocked && advisories ? advisories : failures;
+  target.push(
+    `js/package.json (${name}): installed ${current ?? 'nothing'}, wanted ${wanted}, latest ${latest}`
+  );
+}
+
 /**
  * Failures in `npm outdated --json` output. The lockfile must always match the
  * declaration. The declaration check validates any open blocker issue.
@@ -273,22 +287,7 @@ export function outdatedFailures(outdated, blockers = {}, advisories) {
       failures.push(`npm outdated: empty report for ${name}`);
     }
     for (const row of rows) {
-      const { current, wanted, latest } = row ?? {};
-      const valid = [current, wanted, latest].every(
-        (value) => typeof value === 'string' && value.length
-      );
-      if (
-        valid &&
-        current === wanted &&
-        (wanted === latest || blockers[name])
-      ) {
-        continue;
-      }
-      const target =
-        valid && !blockers[name] && advisories ? advisories : failures;
-      target.push(
-        `js/package.json (${name}): installed ${current ?? 'nothing'}, wanted ${wanted}, latest ${latest}`
-      );
+      checkInstalledRow(name, row, blockers[name], failures, advisories);
     }
   }
   return failures;
