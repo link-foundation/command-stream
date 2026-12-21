@@ -1,0 +1,16 @@
+▶ core
+  ▶ $
+    ▶ $({opts}) API
+      ✔ [zx:test/core.test.js:375:7:registration] `env` option (132.452458ms)
+      ✔ [zx:test/core.test.js:382:7:registration] `preferLocal` preserves env (314.171084ms)
+    ✔ $({opts}) API (447.163334ms)
+  ✔ $ (447.651917ms)
+✔ core (447.952625ms)
+ℹ tests 2
+ℹ suites 3
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.333667
