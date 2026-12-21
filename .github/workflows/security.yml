@@ -263,4 +263,4 @@ jobs:
         with:
           node-version: 24
       - name: Run secretlint over the working tree
-        run: npx --yes -p secretlint@15.1.0 secretlint "**/*"
+        run: npx --yes -p secretlint@15.1.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'
