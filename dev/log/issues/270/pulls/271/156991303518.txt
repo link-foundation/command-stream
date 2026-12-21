@@ -1,0 +1,3 @@
+The job was not acquired by Runner of type hosted even after multiple attempts
+Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
+Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
