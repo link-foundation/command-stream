@@ -4,4 +4,4 @@ bump: patch
 
 ### Changed
 
-- Update Tokio and libc and refresh both Cargo lockfiles.
+- Update Tokio, libc and the fancy-regex conformance test dependency and refresh both Cargo lockfiles.
