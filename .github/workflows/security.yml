@@ -69,8 +69,19 @@ jobs:
           # same tree on ready, schedule or rerun would contend for that key.
           trap-caching: ${{ github.run_attempt == 1 && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'ready_for_review')) }}
 
+      - name: Prepare interpreter logs
+        run: mkdir -p "$RUNNER_TEMP/interpreter"
+
       - name: Analyze
         uses: github/codeql-action/analyze@v4.38.2
+        env:
+          CODEQL_ACTION_EXTRA_OPTIONS: >-
+            {"database":{"interpret-results":["--logdir=${{ runner.temp }}/interpreter"]}}
+        with:
+          output: codeql-results
+
+      - name: Require clean CodeQL results
+        run: node .github/scripts/check-codeql-results.mjs codeql-results "$RUNNER_TEMP/interpreter"
 
   dependency-review:
     name: Dependency Review

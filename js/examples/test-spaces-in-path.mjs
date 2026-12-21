@@ -28,7 +28,7 @@ try {
   console.log('Host cwd unchanged:', process.cwd() === originalCwd);
 
   console.log('\nTest 2: pre-escaped interpolated paths are not supported');
-  const escaped = dirWithSpaces.replace(/ /g, '\\ ');
+  const escaped = dirWithSpaces.replaceAll('\\', '\\\\').replaceAll(' ', '\\ ');
   const result2 = await $`cd ${escaped} && pwd`;
   console.log('Exit code:', result2.code);
   console.log('Expected non-zero result:', result2.code !== 0);
