@@ -279,8 +279,10 @@ async fn check_invocation_isolation() {
         Some(Path::new("host-oldpwd-sentinel").as_os_str())
     );
     assert!(pipeline_result.is_success());
-    #[cfg(windows)]
-    assert!(!pipeline_result.stdout.trim().starts_with("\\\\?\\"));
+    // Keep the assertion visible to Linux-based macro analysis as well.
+    if cfg!(windows) {
+        assert_eq!(pipeline_result.stdout.trim().strip_prefix(r"\\?\"), None);
+    }
     assert_eq!(
         canonical(pipeline_result.stdout.trim()),
         canonical(temp_dir.path())
