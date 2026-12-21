@@ -151,7 +151,7 @@ describe('GitHub search escaping (issue #48)', () => {
 
       const shOut = execFileSync(
         '/bin/sh',
-        ['-c', '"$0" "$1" label:"$2"', process.execPath, argprint, label],
+        ['-c', 'printf "ARG[%s]\\n" label:"$1"', 'sh', label],
         { encoding: 'utf8' }
       );
 
