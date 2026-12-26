@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.3
+
+### Patch Changes
+
+- beb6682: Restore inherited terminal input when a child exits or is cancelled, and handle input written while the child closes stdin.
+
 ## 4.0.2
 
 ### Patch Changes
