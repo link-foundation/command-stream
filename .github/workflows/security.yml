@@ -267,4 +267,4 @@ jobs:
       - name: Run secretlint over the working tree
         env:
           CI_SCRIPTS_DEBUG: ${{ vars.CI_SCRIPTS_DEBUG == 'true' && '1' || '0' }}
-        run: npx --yes -p secretlint@15.1.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'
+        run: npx --yes -p secretlint@15.3.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'

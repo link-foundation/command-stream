@@ -31,7 +31,7 @@ for probe in "${probes[@]}"; do
 done
 
 status=0
-report="$(npx --yes secretlint@15.1.0 '**/*' 2>&1)" || status=$?
+report="$(npx --yes secretlint@15.3.0 '**/*' 2>&1)" || status=$?
 test "$status" -eq 1
 if grep -qF 'npm warn' <<<"$report"; then
   echo 'Unexpected npm warning from Secretlint installation' >&2
