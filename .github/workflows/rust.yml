@@ -76,7 +76,7 @@ env:
 jobs:
   changes:
     if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
-    uses: ./.github/workflows/pr-changes.yml
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
 
   changelog:
     name: Rust changelog and version checks

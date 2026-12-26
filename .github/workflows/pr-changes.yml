@@ -2,6 +2,8 @@ name: Detect placeholder updates
 
 # PR path filters see the entire branch. On synchronize compare just the
 # pushed range, including both sides of renames and every commit in the push.
+# Callers use ./ for job-level workflow calls, resolved at the caller SHA
+# without a checkout. Actionlint 1.7.12 rejects Zizmor's suggested $/ here.
 on:
   workflow_call:
     outputs:
