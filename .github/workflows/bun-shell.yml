@@ -23,6 +23,7 @@ on:
       - 'js/src/bun.mjs'
       - 'js/src/bun.cjs'
       - '.github/workflows/bun-shell.yml'
+      - '!**/.gitkeep'
   workflow_dispatch:
     inputs:
       trace_subprocess:
@@ -34,8 +35,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml
+
   conformance:
     name: ${{ matrix.target }} on ${{ matrix.os }}
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     concurrency:

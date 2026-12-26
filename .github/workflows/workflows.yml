@@ -10,7 +10,7 @@ on:
     paths: ['.github/**']
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['.github/**']
+    paths: ['.github/**', '!**/.gitkeep']
   workflow_dispatch:
 
 # Keep the workflow read-only unless a job explicitly needs an additional scope.
@@ -18,8 +18,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml
+
   actionlint:
     name: Actionlint
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -54,6 +61,9 @@ jobs:
 
   zizmor:
     name: Zizmor
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

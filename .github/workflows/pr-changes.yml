@@ -1,0 +1,38 @@
+name: Detect placeholder updates
+
+# PR path filters see the entire branch. On synchronize compare just the
+# pushed range, including both sides of renames and every commit in the push.
+on:
+  workflow_call:
+    outputs:
+      placeholder:
+        value: ${{ jobs.compare.outputs.placeholder }}
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # A placeholder push must not cancel a pending comparison for real code.
+    concurrency:
+      group: check-${{ github.run_id }}-compare
+      cancel-in-progress: false
+    outputs:
+      placeholder: ${{ steps.diff.outputs.placeholder }}
+    steps:
+      - id: diff
+        name: Compare PR heads without checking out files
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          # Only skip on a proven match. Missing history (e.g. force push)
+          # or a failed comparison leaves the normal checks enabled.
+          if git init --bare -q . &&
+             git fetch -q --no-tags --depth=1 --filter=blob:none "$REPOSITORY" "$BEFORE" "$AFTER" &&
+             git diff --quiet --no-renames "$BEFORE" "$AFTER" -- . ':(exclude,glob)**/.gitkeep'; then
+            echo 'placeholder=true' >> "$GITHUB_OUTPUT"
+          fi

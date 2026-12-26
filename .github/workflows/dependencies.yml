@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**/.gitkeep']
   schedule:
     - cron: '23 6 * * 1'
   workflow_dispatch:
@@ -13,8 +14,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml
+
   freshness:
     name: Check every direct dependency against latest releases
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
