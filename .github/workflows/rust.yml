@@ -26,6 +26,7 @@ on:
       - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
+      - '!**/.gitkeep'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -73,11 +74,17 @@ env:
   # a pull request. They are declared on the two publishing jobs instead.
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   changelog:
     name: Rust changelog and version checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true' && github.event_name == 'pull_request'
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-changelog
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}

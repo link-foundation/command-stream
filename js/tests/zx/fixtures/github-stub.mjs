@@ -6,6 +6,11 @@ import http from 'node:http';
 
 export async function serveGitHubStub() {
   const server = http.createServer((req, res) => {
+    if (req.url === '/package.json') {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ name: 'zx' }, null, 2));
+      return;
+    }
     res.writeHead(req.method === 'OPTIONS' ? 404 : 200, {
       'content-type': 'text/html',
     });

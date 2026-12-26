@@ -353,6 +353,7 @@ function killRunner(runner, signal) {
     runner._cancelResolve();
   }
 
+  runner._stopInheritedStdin?.();
   abortController(runner._abortController);
   cleanupVirtualGenerator(runner._virtualGenerator, signal);
 

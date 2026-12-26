@@ -13,6 +13,7 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**/.gitkeep']
   # Advisories are published against code that has not changed, so a
   # change-triggered audit alone goes stale between releases.
   schedule:
@@ -27,8 +28,15 @@ permissions:
 # read-only, so all of them are cancellable `check-*` groups.
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   codeql:
     name: CodeQL (${{ matrix.language }})
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -88,7 +96,9 @@ jobs:
   dependency-review:
     name: Dependency Review
     # Reviews the diff of a pull request; there is no diff to review on push.
-    if: ${{ github.event_name == 'pull_request' }}
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true' && github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -117,6 +127,9 @@ jobs:
 
   npm-audit:
     name: Audit npm lockfile
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -153,6 +166,9 @@ jobs:
 
   bun-audit:
     name: Audit bun lockfile
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -194,6 +210,9 @@ jobs:
 
   cargo-audit:
     name: Audit Cargo lockfile
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -228,6 +247,9 @@ jobs:
 
   secret-scan:
     name: Scan for committed secrets
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -267,4 +289,4 @@ jobs:
       - name: Run secretlint over the working tree
         env:
           CI_SCRIPTS_DEBUG: ${{ vars.CI_SCRIPTS_DEBUG == 'true' && '1' || '0' }}
-        run: npx --yes -p secretlint@15.1.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'
+        run: npx --yes -p secretlint@15.3.0 -c 'secretlint "**/*" && node .github/scripts/check-archives.mjs'

@@ -23,6 +23,7 @@ on:
       - 'js/src/bun.mjs'
       - 'js/src/bun.cjs'
       - '.github/workflows/bun-shell.yml'
+      - '!**/.gitkeep'
   workflow_dispatch:
     inputs:
       trace_subprocess:
@@ -34,8 +35,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   conformance:
     name: ${{ matrix.target }} on ${{ matrix.os }}
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     concurrency:
@@ -65,7 +73,9 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: latest
+          # Keep the 1.4 corpus on its last green reference (run 49181606785).
+          # Bun 1.5 changed export semantics and parser diagnostics.
+          bun-version: ${{ matrix.target == 'Bun.$ reference' && '1.4.5' || 'latest' }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.0.0

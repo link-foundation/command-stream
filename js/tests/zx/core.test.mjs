@@ -38,6 +38,7 @@ import {
   fetch,
 } from '../../src/zx/index.mjs';
 import { noop } from '../../src/zx/util.mjs';
+import { serveGitHubStub } from './fixtures/github-stub.mjs';
 import { shellPath, slash, TMP } from './fixtures/paths.mjs';
 import { EventEmitter } from 'node:events';
 
@@ -926,24 +927,32 @@ describe('core', () => {
             return rs;
           };
 
-          const p = (
-            await fetch('https://github.com').then(responseToReadable)
-          ).pipe($`cat`);
-          const o = await p;
-
-          assert.match(o.stdout, /GitHub/);
+          const github = await serveGitHubStub();
+          try {
+            const p = (await fetch(github.url).then(responseToReadable)).pipe(
+              $`cat`
+            );
+            const o = await p;
+            assert.match(o.stdout, /GitHub/);
+          } finally {
+            await github.close();
+          }
         });
 
         test('[zx:test/core.test.js:874:9:registration] fetch (pipe) > $', async () => {
-          const zxPkgJsonUrl =
-            'https://raw.githubusercontent.com/google/zx/refs/heads/main/package.json';
-          const p1 = fetch(zxPkgJsonUrl).pipe($`cat`);
-          const p2 = fetch(zxPkgJsonUrl).pipe`cat`;
-          const o1 = await p1;
-          const o2 = await p2;
+          const github = await serveGitHubStub();
+          try {
+            const zxPkgJsonUrl = `${github.url}package.json`;
+            const p1 = fetch(zxPkgJsonUrl).pipe($`cat`);
+            const p2 = fetch(zxPkgJsonUrl).pipe`cat`;
+            const o1 = await p1;
+            const o2 = await p2;
 
-          assert.match(o1.stdout, /"name": "zx"/);
-          assert.equal(o1.stdout, o2.stdout);
+            assert.match(o1.stdout, /"name": "zx"/);
+            assert.equal(o1.stdout, o2.stdout);
+          } finally {
+            await github.close();
+          }
         });
 
         test('[zx:test/core.test.js:886:9:registration] $ > stream > $', async () => {

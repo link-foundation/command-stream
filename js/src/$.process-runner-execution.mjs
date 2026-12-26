@@ -781,6 +781,9 @@ async function executeChildProcess(runner, argv, config) {
   const exited = createExitPromise(runner._child, runner);
 
   const { code, signal } = await exited;
+  // Use the cancellation-aware exit above. A separate TTY exit listener
+  // would be removed by kill() before the input pump could settle (#272).
+  runner._stopInheritedStdin?.();
   await drainPumpsAfterExit(
     runner,
     [outPump, errPump, stdinPumpPromise],
@@ -1109,49 +1112,50 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       return;
     }
 
-    try {
-      if (process.stdin.setRawMode) {
-        process.stdin.setRawMode(true);
+    const source = process.stdin;
+    const sink = this._child.stdin;
+    const wasRaw = source.isRaw;
+    const wasFlowing = source.readableFlowing;
+    const onData = (chunk) => {
+      if (this._stopInheritedStdin !== cleanup) {
+        return;
       }
-      process.stdin.resume();
+      if (chunk[0] === 3) {
+        this._sendSigintToChild();
+        return;
+      }
+      void StreamUtils.writeToStream(sink, chunk, 'TTY stdin');
+    };
 
-      const onData = (chunk) => {
-        if (chunk[0] === 3) {
-          this._sendSigintToChild();
-          return;
+    const cleanup = () => {
+      if (this._stopInheritedStdin !== cleanup) {
+        return;
+      }
+      this._stopInheritedStdin = null;
+      source.off('data', onData);
+      if (!wasFlowing) {
+        source.pause();
+      }
+      if (!wasRaw) {
+        try {
+          source.setRawMode?.(false);
+        } catch (error) {
+          trace('ProcessRunner', () => `TTY restore failed: ${error.message}`);
         }
-        if (this._child.stdin?.write) {
-          this._child.stdin.write(chunk);
-        }
-      };
+      }
+      trace('ProcessRunner', () => 'Stopped forwarding TTY stdin');
+    };
 
-      const cleanup = () => {
-        if (this._stopInheritedStdin !== cleanup) {
-          return;
-        }
-        this._stopInheritedStdin = null;
-        process.stdin.removeListener('data', onData);
-        if (process.stdin.setRawMode) {
-          process.stdin.setRawMode(false);
-        }
-        process.stdin.pause();
-      };
-
-      this._stopInheritedStdin = cleanup;
-      process.stdin.on('data', onData);
-
-      const childExit =
-        this._child.exited ??
-        new Promise((resolve) => {
-          this._child.once('close', resolve);
-          this._child.once('exit', resolve);
-        });
-
-      childExit.then(cleanup).catch(cleanup);
-
-      return childExit;
-    } catch (_error) {
-      // TTY forwarding error - ignore
+    this._stopInheritedStdin = cleanup;
+    try {
+      if (!wasRaw) {
+        source.setRawMode?.(true);
+      }
+      source.on('data', onData);
+      source.resume();
+    } catch (error) {
+      trace('ProcessRunner', () => `TTY setup failed: ${error.message}`);
+      cleanup();
     }
   };
 

@@ -96,3 +96,54 @@ test('a failed diagnostic request preserves the original probe failure', async (
   });
   await expect(probeHostedCdn(url, settings)).rejects.toBe(failure);
 });
+
+const headUrl = url.replace('abc123', 'a'.repeat(40));
+const baseRevision = 'b'.repeat(40);
+const queued =
+  'timeout, the module is not built yet, please try refreshing the page.';
+const timeout = new CdnProbeError(
+  1,
+  `TypeError: Import '${headUrl}' failed: 408 Request Timeout`
+);
+
+test.each([
+  [408, queued, true],
+  [408, 'other timeout', false],
+  [200, queued, false],
+])(
+  'requires independent base queue confirmation (%s, %s)',
+  async (status, body, confirmed) => {
+    const { settings, messages, requests } = fixture({
+      baseRevision,
+      probe: async () => {
+        throw timeout;
+      },
+      fetch: async (specifier) => {
+        requests.push(specifier);
+        return specifier === headUrl
+          ? new Response(queued, { status: 408 })
+          : new Response(body, { status });
+      },
+    });
+    const result = probeHostedCdn(headUrl, settings);
+    if (confirmed) {
+      await result;
+      expect(messages.join(' ')).toContain('both head and base');
+    } else {
+      await expect(result).rejects.toBe(timeout);
+    }
+    expect(requests).toEqual([headUrl, url.replace('abc123', baseRevision)]);
+  }
+);
+
+test('a queue timeout on main fails with recovery instructions', async () => {
+  const { settings } = fixture({
+    eventName: 'push',
+    probe: async () => {
+      throw timeout;
+    },
+  });
+  await expect(probeHostedCdn(headUrl, settings)).rejects.toThrow(
+    'Check the esm.sh GitHub build queue'
+  );
+});

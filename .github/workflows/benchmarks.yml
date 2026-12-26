@@ -33,6 +33,7 @@ on:
       - 'rust/Cargo.toml'
       - 'rust/Cargo.lock'
       - '.github/workflows/benchmarks.yml'
+      - '!**/.gitkeep'
   schedule:
     - cron: '23 4 * * 1'
   workflow_dispatch:
@@ -50,8 +51,15 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   javascript:
     name: JavaScript (${{ github.event_name == 'pull_request' && 'smoke' || inputs.profile || 'full' }})
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -149,6 +157,9 @@ jobs:
 
   rust:
     name: Rust (${{ github.event_name == 'pull_request' && 'smoke' || inputs.profile || 'full' }})
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
