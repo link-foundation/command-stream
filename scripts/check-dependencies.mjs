@@ -37,6 +37,9 @@ function cargoDependencies(text, file) {
           name,
           version,
           compatibilityMajor: cargoCompatibilityMajors.get(name),
+          ...(name === 'tree-sitter' && {
+            metaLanguageVersion: table[section]['meta-language']?.version,
+          }),
           file,
           line: line + 1,
           blocker: lines[line]?.split('#')[1]?.match(issuePattern)?.[0],
@@ -216,6 +219,27 @@ async function checkOne(dep, getJson, report, drift) {
       declared === (dep.majorOnly ? latest.split('.')[0] : latest.split('+')[0])
     ) {
       return;
+    }
+    // The public fy API uses meta-language 2.x. Cargo cannot resolve a
+    // newer tree-sitter patch alongside its exact requirement. Verify the
+    // published pin so a relaxed or changed requirement exposes drift.
+    if (dep.metaLanguageVersion) {
+      const parent = `meta-language/${dep.metaLanguageVersion}`;
+      const { dependencies } = await getJson(
+        `https://crates.io/api/v1/crates/${parent}/dependencies`
+      );
+      if (
+        dependencies.some(
+          (row) =>
+            row.crate_id === dep.name &&
+            row.kind === 'normal' &&
+            !row.optional &&
+            row.req === `=${declared}`
+        )
+      ) {
+        report.exemptions.push(`${location}: ${declared} pinned by ${parent}`);
+        return;
+      }
     }
     if (dep.blocker) {
       const [, owner, repo, number] = dep.blocker.match(issuePattern);
