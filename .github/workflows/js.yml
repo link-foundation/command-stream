@@ -40,6 +40,7 @@ on:
       - '.gitattributes'
       - 'README.md'
       - 'LICENSE'
+      - '!**/.gitkeep'
   workflow_dispatch:
     inputs:
       release_mode:
@@ -75,11 +76,17 @@ permissions:
 # non-cancellable group so a started writer always finishes.
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   changeset-check:
     name: Check for JavaScript changesets
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true' && github.event_name == 'pull_request'
     concurrency:
       group: check-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event.action || 'run' }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && 'latest') || (github.event_name == 'push' && github.sha) || github.run_id }}-changeset-check
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
@@ -502,11 +509,12 @@ jobs:
 
       - name: Test current checkout with CDN resolution
         # Checkout HTTP execution is mandatory. Only a separately confirmed
-        # esm.sh GitHub-builder disk outage is tolerated on pull requests;
+        # esm.sh GitHub-builder outage is tolerated on pull requests;
         # main/dispatch fail with recovery instructions until it is repaired.
         shell: bash
         env:
           COMMAND_STREAM_CDN_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          COMMAND_STREAM_CDN_BASE: ${{ github.event.pull_request.base.sha }}
           COMMAND_STREAM_CDN_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -o pipefail
@@ -523,6 +531,9 @@ jobs:
 
   process-tree:
     name: Process trees (Node ${{ matrix.node-version }} on ${{ matrix.os }})
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     concurrency:

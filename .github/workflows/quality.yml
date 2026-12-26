@@ -16,6 +16,7 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**/.gitkeep']
   workflow_dispatch:
 
 # Least-privilege default; nothing here writes.
@@ -26,8 +27,15 @@ permissions:
 # read-only, so all of them are cancellable `check-*` groups.
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    uses: ./.github/workflows/pr-changes.yml # zizmor: ignore[self-repository]
+
   format:
     name: Check formatting of every tracked file
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -68,6 +76,9 @@ jobs:
 
   docs:
     name: Validate documentation
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -102,6 +113,9 @@ jobs:
 
   hygiene:
     name: Check workflow invariants
+    needs: changes
+    if: >-
+      !cancelled() && needs.changes.outputs.placeholder != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:

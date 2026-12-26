@@ -211,6 +211,40 @@ describe('dependency freshness', () => {
     expect(report.failures).toHaveLength(1);
   });
 
+  test('checks the mandatory tree-sitter pin in the published fy dependency', async () => {
+    const deps = collectDependencies();
+    const parser = deps.find((dep) => dep.name === 'tree-sitter');
+    const parent = deps.find(
+      (dep) => dep.ecosystem === 'cargo' && dep.name === 'meta-language'
+    );
+    for (const req of ['=0.27.0', '^0.27', '=0.27.1']) {
+      const report = await checkDependencies(
+        [{ ...parser, version: '0.27.0' }],
+        {
+          fetchJson: async (url) => {
+            if (url.endsWith('/tree-sitter')) {
+              return { crate: { max_stable_version: '0.27.3' } };
+            }
+            expect(url).toEndWith(
+              `/meta-language/${parent.version}/dependencies`
+            );
+            return {
+              dependencies: [
+                {
+                  crate_id: 'tree-sitter',
+                  kind: 'normal',
+                  optional: false,
+                  req,
+                },
+              ],
+            };
+          },
+        }
+      );
+      expect(report.failures).toHaveLength(req === '=0.27.0' ? 0 : 1);
+    }
+  });
+
   test('allows a stale dependency only while its documented blocker is open', async () => {
     const dep = dependency('0.29', {
       blocker: 'https://github.com/link-foundation/command-stream/issues/204',

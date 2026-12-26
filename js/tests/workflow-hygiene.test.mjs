@@ -48,6 +48,9 @@ const isWriterJob = (job) => {
   return permissions.contents === 'write' || permissions.pages === 'write';
 };
 
+// This call schedules no runner itself. The called job owns concurrency.
+const isComparison = (job) => job.uses === './.github/workflows/pr-changes.yml';
+
 const WRITER_GROUP = 'main-writer-${{ github.repository }}-main';
 
 describe('workflow files', () => {
@@ -167,7 +170,7 @@ describe('workflow files', () => {
     '%s gives every job a concurrency group',
     (_name, workflow) => {
       const missing = Object.entries(workflow.doc.jobs)
-        .filter(([, job]) => !job.concurrency?.group)
+        .filter(([, job]) => !isComparison(job) && !job.concurrency?.group)
         .map(([jobId]) => jobId);
       expect(missing).toEqual([]);
     }
@@ -195,7 +198,12 @@ describe('workflow files', () => {
     '%s preserves each push and ready check and cancels superseded PR commits',
     (_name, workflow) => {
       for (const [jobId, job] of Object.entries(workflow.doc.jobs)) {
-        if (isWriterJob(job)) {
+        if (isWriterJob(job) || isComparison(job)) {
+          continue;
+        }
+        if (workflow.name === 'pr-changes.yml' && jobId === 'compare') {
+          expect(job.concurrency.group).toContain('github.run_id');
+          expect(job.concurrency['cancel-in-progress']).toBe(false);
           continue;
         }
         const group = job.concurrency.group;
@@ -221,6 +229,34 @@ describe('workflow files', () => {
             `${jobId}/${key}: true`
           );
         }
+      }
+    }
+  );
+
+  test.each(workflows.filter(({ doc }) => 'pull_request' in doc.on))(
+    '$name ignores placeholder-only PRs and gates each PR entry job on the pushed range',
+    ({ doc }) => {
+      const pr = doc.on.pull_request;
+      if (!pr.paths) {
+        expect(pr['paths-ignore']).toEqual(['**/.gitkeep']);
+      }
+      expect(isComparison(doc.jobs.changes)).toBe(true);
+      expect(doc.jobs.changes.if).toBe(
+        "github.event_name == 'pull_request' && github.event.action == 'synchronize'"
+      );
+      for (const [id, job] of Object.entries(doc.jobs)) {
+        if (
+          isComparison(job) ||
+          isWriterJob(job) ||
+          id === 'publish-preflight' ||
+          Array.isArray(job.needs)
+        ) {
+          continue;
+        }
+        expect(job.needs).toBe('changes');
+        expect(job.if).toContain(
+          "!cancelled() && needs.changes.outputs.placeholder != 'true'"
+        );
       }
     }
   );
@@ -667,7 +703,7 @@ describe('checks validate the merge result, not a stale preview', () => {
   test.each(pullRequestJobs)(
     '%s merges the base branch before it checks anything',
     (key, job) => {
-      if (exempt.has(key)) {
+      if (exempt.has(key) || isComparison(job)) {
         return;
       }
       const steps = job.steps;
@@ -731,7 +767,7 @@ describe('repository-wide checks are not hidden behind a paths filter', () => {
   });
 
   test.each(workflows.map((w) => [w.name, w]))(
-    '%s filters push and pull_request identically',
+    '%s keeps push paths on PRs except for placeholders',
     (_name, workflow) => {
       // Two lists that drift apart mean a check runs on the pull request and
       // then not on the merge to main, or the other way round. Keeping them
@@ -740,7 +776,7 @@ describe('repository-wide checks are not hidden behind a paths filter', () => {
       if (!on.push?.paths || !on.pull_request?.paths) {
         return;
       }
-      expect(on.push.paths).toEqual(on.pull_request.paths);
+      expect(on.pull_request.paths).toEqual([...on.push.paths, '!**/.gitkeep']);
     }
   );
 

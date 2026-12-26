@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 const workflow = (name) =>
   Bun.YAML.parse(
@@ -69,3 +72,67 @@ test('issue #209: Pages configuration fails before dependency installation', () 
   );
   expect(configure).toBeLessThan(install);
 });
+
+// Run the actual Linux workflow against a tiny local remote. The cumulative
+// PR still changes code when the final commit removes its initial .gitkeep.
+test.skipIf(process.platform !== 'linux')(
+  'issue #272: compare the pushed range for placeholder updates',
+  () => {
+    const root = mkdtempSync(join(tmpdir(), 'pr-changes-'));
+    try {
+      const git = (...args) =>
+        execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+      git('init', '-q');
+      git('config', 'uploadpack.allowFilter', 'true');
+      const commit = () => {
+        git('add', '-A');
+        git(
+          '-c',
+          'user.name=Test',
+          '-c',
+          'user.email=test@example.org',
+          'commit',
+          '-qm',
+          'fixture'
+        );
+        return git('rev-parse', 'HEAD');
+      };
+      writeFileSync(join(root, 'README.md'), 'base');
+      const base = commit();
+      writeFileSync(join(root, '.gitkeep'), 'task');
+      const opened = commit();
+      writeFileSync(join(root, 'source.js'), 'code');
+      const code = commit();
+      git('rm', '.gitkeep');
+      const reverted = commit();
+      git('mv', 'source.js', '.gitkeep');
+      const renamed = commit();
+
+      const step = workflow('pr-changes').jobs.compare.steps[0];
+      const compare = (before, after) =>
+        execFileSync(
+          'bash',
+          ['-e', '-c', `touch output\n${step.run}\ncat output`],
+          {
+            cwd: mkdtempSync(join(root, 'runner-')),
+            env: {
+              ...process.env,
+              REPOSITORY: pathToFileURL(root).href,
+              BEFORE: before,
+              AFTER: after,
+              GITHUB_OUTPUT: 'output',
+            },
+            encoding: 'utf8',
+            stdio: 'pipe',
+          }
+        ).trim();
+      expect(compare(base, opened)).toBe('placeholder=true');
+      expect(compare(code, reverted)).toBe('placeholder=true');
+      expect(compare(opened, reverted)).toBe('');
+      expect(compare(reverted, renamed)).toBe('');
+      expect(compare('0'.repeat(40), reverted)).toBe('');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+);

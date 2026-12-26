@@ -109,6 +109,7 @@ if (process.env.COMMAND_STREAM_CDN_REVISION) {
   );
   await probeHostedCdn(url.href, {
     probe: runProbe,
+    baseRevision: process.env.COMMAND_STREAM_CDN_BASE,
     eventName: process.env.GITHUB_EVENT_NAME,
   });
 }
