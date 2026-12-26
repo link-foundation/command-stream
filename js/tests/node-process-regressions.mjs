@@ -1,5 +1,7 @@
 // Node-specific process regressions run in the Node 20/22/24 CI matrix.
 
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -147,3 +149,38 @@ test('piped input wins over the pipeline stdin option in Node.js', async () => {
   assert.equal(result.code, 0);
   assert.equal(result.stdout.toString(), 'piped\n');
 });
+
+for (const scenario of ['cancel', 'closed-input']) {
+  test(
+    `inherited TTY stdin handles ${scenario} in Node.js (#272)`,
+    { skip: process.platform !== 'linux', timeout: 12000 },
+    async () => {
+      const terminal = spawn(
+        'script',
+        ['-qec', `"$NODE" inherited-tty.mjs ${scenario}`, '/dev/null'],
+        {
+          cwd: fileURLToPath(new URL('./fixtures/', import.meta.url)),
+          env: { ...process.env, NODE: process.execPath },
+        }
+      );
+      let output = '';
+      let sent = false;
+      terminal.stdout.on('data', (chunk) => {
+        output += chunk;
+        if (!sent && output.includes('send input')) {
+          sent = true;
+          terminal.stdin.write('x');
+        }
+      });
+      terminal.stderr.on('data', (chunk) => {
+        output += chunk;
+      });
+      const code = await new Promise((resolve, reject) => {
+        terminal.once('error', reject);
+        terminal.once('close', resolve);
+      });
+      assert.equal(code, 0, output);
+      assert.match(output, /verified/);
+    }
+  );
+}
