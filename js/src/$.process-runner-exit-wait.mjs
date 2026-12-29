@@ -198,6 +198,18 @@ function processExitSource(runner, promise, pid, running) {
         process.kill(-pid, 'SIGKILL');
         trace('ProcessRunner', () => `Stopped owned worker group ${pid}`);
       } catch (error) {
+        // XNU's killpg1 returns EPERM when it finds a group containing
+        // only zombies. After cancellation the first signal may already
+        // have stopped every worker. Probe for disappearance without ever
+        // sending another signal to a possibly reused group id.
+        if (error.code === 'EPERM' && process.platform === 'darwin') {
+          for (let attempt = 0; attempt < 10; attempt++) {
+            await new Promise((resolve) => setTimeout(resolve, GROUP_POLL_MILLISECONDS));
+            if (!processGroupIsAlive(pid)) {
+              return status;
+            }
+          }
+        }
         if (error.code !== 'ESRCH') {
           throw error;
         }
