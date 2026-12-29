@@ -477,13 +477,12 @@ function setupExternalAbortSignal(runner) {
     return;
   }
 
-  // Guard against double registration: this is invoked both from start() (when
-  // options are merged) and from _doStartAsync() (so the await/then path also
-  // honors an AbortSignal). Without this guard the listener would fire twice.
-  if (runner._externalAbortSetup) {
+  if (runner.finished || signal.aborted) {
+    if (!runner.finished) {
+      stopForAbort(runner);
+    }
     return;
   }
-  runner._externalAbortSetup = true;
 
   trace(
     'ProcessRunner',
@@ -496,7 +495,8 @@ function setupExternalAbortSignal(runner) {
       })}`
   );
 
-  signal.addEventListener('abort', () => {
+  const onAbort = () => {
+    runner._removeExternalAbort();
     trace(
       'ProcessRunner',
       () =>
@@ -509,16 +509,13 @@ function setupExternalAbortSignal(runner) {
     );
 
     stopForAbort(runner);
-  });
-
-  if (signal.aborted) {
-    trace(
-      'ProcessRunner',
-      () =>
-        `External signal already aborted, killing process and aborting internal controller`
-    );
-    stopForAbort(runner);
-  }
+  };
+  runner._removeExternalAbort = () => {
+    signal.removeEventListener('abort', onAbort);
+    runner._removeExternalAbort = null;
+    trace('ProcessRunner', () => 'Removed external abort listener');
+  };
+  signal.addEventListener('abort', onAbort);
 }
 
 /**
@@ -872,7 +869,6 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       if ('processGroup' in options || 'interruption' in options) {
         this._updateSigintForwarding();
       }
-      setupExternalAbortSignal(this);
 
       if ('capture' in options) {
         reinitCaptureChunks(this);
@@ -887,6 +883,10 @@ export function attachExecutionMethods(ProcessRunner, deps) {
 
     if (mode === 'sync') {
       trace('ProcessRunner', () => `BRANCH: mode => sync`);
+      if (this.options.signal?.aborted && !this.started) {
+        stopForAbort(this);
+        return toStreamResult(this.result);
+      }
       return toStreamResult(this._startSync());
     }
 
@@ -927,23 +927,28 @@ export function attachExecutionMethods(ProcessRunner, deps) {
     // the process-wide defaults while this command is running (issue #170).
     const shellSettings = { ...globalShellSettings };
 
-    // The await/then path can reach here without start()'s option merge.
-    setupExternalAbortSignal(this);
     // Preserve the public lifecycle contract: accessing a stream starts the
     // runner synchronously even though command execution is asynchronous.
     this.started = true;
     this._mode = 'async';
-    this._effectiveCwd = this.options.cwd;
-    this._effectiveEnv = effectiveEnv(this);
+    try {
+      setupExternalAbortSignal(this);
+      this._effectiveCwd = this.options.cwd;
+      this._effectiveEnv = effectiveEnv(this);
 
-    if (this._cancelled) {
-      return (
-        this.result ??
-        this.finish(createCancelledResult(this._cancellationSignal))
-      );
-    }
-    if (this.options.detached) {
-      return startDetached(this);
+      if (this._cancelled) {
+        return (
+          this.result ??
+          this.finish(createCancelledResult(this._cancellationSignal))
+        );
+      }
+      if (this.options.detached) {
+        return await startDetached(this);
+      }
+    } catch (error) {
+      // Setup and detached launches can fail before normal finish().
+      this._cleanup();
+      throw error;
     }
 
     trace(

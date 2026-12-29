@@ -612,6 +612,7 @@ class ProcessRunner extends StreamEmitter {
     if (result && typeof result === 'object' && !this.finished) {
       result.timedOut = Boolean(this._timedOut || result.timedOut);
     }
+    this._removeExternalAbort?.();
     clearCommandTimeout(this);
     ensureResultText(result);
 
@@ -791,6 +792,8 @@ class ProcessRunner extends StreamEmitter {
       () => `_cleanup() | active=${activeProcessRunners.size}`
     );
 
+    this._removeExternalAbort?.();
+    clearCommandTimeout(this);
     activeProcessRunners.delete(this);
     setSigintForwarding(this, false);
     cleanupPipeline(this);
