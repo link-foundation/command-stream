@@ -201,6 +201,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [3.1.0] - 2026-12-29
+
+### Added
+
+- Opt in with `ProcessRunner::cleanup_workers()` or `StreamingRunner::cleanup_workers()` to stop workers in a private Unix process group or Windows job when their launcher exits.
+
 ## [3.0.2] - 2026-12-26
 
 ### Changed
