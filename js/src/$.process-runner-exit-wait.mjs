@@ -193,7 +193,7 @@ function processExitSource(runner, promise, pid, running) {
     pid > 0 &&
     process.platform !== 'win32'
   ) {
-    const cleanup = promise.then((status) => {
+    const cleanup = promise.then(async (status) => {
       try {
         process.kill(-pid, 'SIGKILL');
         trace('ProcessRunner', () => `Stopped owned worker group ${pid}`);
@@ -204,7 +204,9 @@ function processExitSource(runner, promise, pid, running) {
         // sending another signal to a possibly reused group id.
         if (error.code === 'EPERM' && process.platform === 'darwin') {
           for (let attempt = 0; attempt < 10; attempt++) {
-            await new Promise((resolve) => setTimeout(resolve, GROUP_POLL_MILLISECONDS));
+            await new Promise((resolve) =>
+              setTimeout(resolve, GROUP_POLL_MILLISECONDS)
+            );
             if (!processGroupIsAlive(pid)) {
               return status;
             }
