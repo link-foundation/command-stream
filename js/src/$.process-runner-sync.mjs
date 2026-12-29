@@ -155,10 +155,16 @@ export function processSyncResult(runner, result, globalShellSettings) {
   }
 
   if (runner.options.capture) {
-    for (const stream of ['stdout', 'stderr', 'stdin']) {
-      runner._capture.append(stream, result[stream]);
+    for (const stream of ['stdout', 'stderr']) {
+      const piped = (runner.options[stream] ?? 'pipe') === 'pipe';
+      runner._capture.append(
+        stream,
+        result[stream],
+        piped ? 'complete' : 'incomplete'
+      );
     }
     if (runner.options.captureLimit !== undefined) {
+      runner._capture.append('stdin', result.stdin);
       result = runner._capture.result(runner, result);
       result.text = () => Promise.resolve(result.stdout ?? '');
     }

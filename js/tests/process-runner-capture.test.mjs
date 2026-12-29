@@ -192,3 +192,22 @@ test(
     });
   }
 );
+
+test('a bounded result never shortens the input of a programmatic pipe', async () => {
+  const source = run("process.stdout.write('abcdef')", { captureLimit: 2 });
+  const destination = run(
+    "let n=0;process.stdin.on('data',b=>n+=b.length).on('end',()=>console.log(n))"
+  );
+  const result = await source.pipe(destination);
+  assert.equal(String(result.stdout), '6\n');
+  assert.equal(source.result.stdout, 'ab');
+});
+
+test('ignored output cannot be reported as complete', async () => {
+  const result = await run("process.stdout.write('discarded')", {
+    stdout: 'ignore',
+    captureLimit: 2,
+  });
+  assert.equal(result.captureStatus.stdout, 'incomplete');
+  assert.equal(result.captureStatus.stderr, 'complete');
+});

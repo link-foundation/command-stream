@@ -734,7 +734,10 @@ async function observeOutput(runner, stream, pump, signal) {
     trace('ProcessRunner', () => `${stream} pump stopped: ${error.message}`);
     runner._capture.status[stream] = 'incomplete';
   }
-  if (signal.aborted) {
+  if (
+    signal.aborted ||
+    (runner.options.captureLimit !== undefined && !runner._child?.[stream])
+  ) {
     runner._capture.status[stream] = 'incomplete';
   }
 }
