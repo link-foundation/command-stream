@@ -442,12 +442,15 @@ for a runnable compound-stream example.
 
 ### Use Streaming for Large Outputs
 
-For commands that produce large outputs, use streaming to avoid memory issues:
+Streaming retains result snapshots by default. Disable capture to process
+large output incrementally, or [bound each snapshot](README.md#stream-only-and-bounded-capture)
+with `captureLimit` and check `result.captureStatus` before using the text.
 
 ```javascript
 // Memory efficient: Process chunks as they arrive
-for await (const chunk of $`cat huge-file.log`.stream()) {
-  processChunk(chunk.data);
+const producer = $({ capture: false, mirror: false })`cat huge-file.log`;
+for await (const chunk of producer.stream()) {
+  if (chunk.type === 'stdout') processChunk(chunk.data);
 }
 
 // Memory intensive: Buffers entire output
@@ -632,7 +635,7 @@ See [Case Study: Issue #156](./docs/case-studies/issue-156/README.md) for detail
 - Pass arrays directly: `${args}`
 - Use separate interpolations: `${file} ${flag}`
 - Check exit codes after execution
-- Use streaming for large outputs
+- Use streaming with capture disabled or bounded for large outputs
 - Validate user input before execution
 - Use built-in commands when available
 
