@@ -480,6 +480,8 @@ impl ProcessRunner {
         }
 
         // Set environment
+        #[cfg(windows)]
+        let job_env = worker_lifetime::job_env(&cmd);
         if let Some(ref env_vars) = self.options.env {
             for (key, value) in env_vars {
                 cmd.env(key, value);
@@ -500,6 +502,8 @@ impl ProcessRunner {
         for name in &self.options.env_remove {
             cmd.env_remove(name);
         }
+        #[cfg(windows)]
+        cmd.envs(job_env);
 
         // Run the child in its own process group so that killing it can signal
         // the whole group (parent + grandchildren), matching `StreamingRunner`

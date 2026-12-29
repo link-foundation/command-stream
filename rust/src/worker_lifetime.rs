@@ -48,6 +48,16 @@ pub(crate) async fn finish(pid: Option<u32>) -> Result<()> {
 }
 
 #[cfg(windows)]
+pub(crate) fn job_env(cmd: &Command) -> Vec<(std::ffi::OsString, std::ffi::OsString)> {
+    // Restore the supervisor's launch data after env_clear, overrides and
+    // removals. These two reserved names never reach the target process.
+    cmd.as_std()
+        .get_envs()
+        .filter_map(|(key, value)| Some((key.to_owned(), value?.to_owned())))
+        .collect()
+}
+
+#[cfg(windows)]
 fn windows_job(cmd: &mut Command) -> Result<()> {
     // The static script joins a job before creating the real command. Pass
     // user input as data, never as part of the PowerShell program.

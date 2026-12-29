@@ -181,11 +181,7 @@ pub(crate) async fn run_streaming_process(
         cmd.current_dir(cwd);
     }
     #[cfg(windows)]
-    let job_env: Vec<_> = cmd
-        .as_std()
-        .get_envs()
-        .filter_map(|(key, value)| Some((key.to_owned(), value?.to_owned())))
-        .collect();
+    let job_env = crate::worker_lifetime::job_env(&cmd);
     env.apply(cmd.as_std_mut());
     #[cfg(windows)]
     cmd.envs(job_env);

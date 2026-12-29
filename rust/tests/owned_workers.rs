@@ -97,16 +97,24 @@ async fn stop_signal_ignoring_workers_on_cancel_and_timeout() {
 #[cfg(windows)]
 #[tokio::test]
 async fn job_supervisor_propagates_exit_code_and_arguments() {
-    let stream = StreamingRunner::from_argv(
-        "powershell.exe",
-        [
-            "-NoProfile",
-            "-Command",
-            "Write-Output 'worker job'; exit 17",
+    let args = [
+        "-NoProfile",
+        "-Command",
+        "Write-Output 'worker job'; exit 17",
+    ];
+    let stream = StreamingRunner::from_argv("powershell.exe", args).cleanup_workers();
+    let options = RunOptions {
+        stdin: StdinOption::Null,
+        mirror: false,
+        env_remove: vec![
+            "COMMAND_STREAM_JOB_FILE".into(),
+            "COMMAND_STREAM_JOB_ARGS".into(),
         ],
-    )
-    .cleanup_workers();
-    let result = stream.collect().await.unwrap();
-    assert_eq!(result.code, 17, "{}", result.stderr);
-    assert_eq!(result.stdout.trim(), "worker job");
+        ..Default::default()
+    };
+    let mut runner = ProcessRunner::from_argv("powershell.exe", args, options).cleanup_workers();
+    for result in [stream.collect().await.unwrap(), runner.run().await.unwrap()] {
+        assert_eq!(result.code, 17, "{}", result.stderr);
+        assert_eq!(result.stdout.trim(), "worker job");
+    }
 }
