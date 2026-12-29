@@ -73,10 +73,13 @@ async fn cancelled_runner_drains_large_output_during_graceful_shutdown() {
     const REPEATS: usize = 4096;
     let directory = tempfile::tempdir().unwrap();
     let ready = directory.path().join("ready");
+    // Publish readiness after spawning sleep. A foreground sleep started
+    // after the group signal can defer the TERM trap past the grace period.
+    // The shell's wait builtin is interruptible even during child startup.
     let command = format!(
         "on_term() {{ i=0; while [ \"$i\" -lt {REPEATS} ]; do printf '{CHUNK}'; \
          i=$((i + 1)); done; exit 0; }}; trap on_term TERM; \
-         printf ready > {}; sleep 2",
+         sleep 2 & sleeper=$!; printf ready > {}; wait \"$sleeper\"",
         command_stream::quote(&ready.to_string_lossy())
     );
     let mut runner = ProcessRunner::new(
