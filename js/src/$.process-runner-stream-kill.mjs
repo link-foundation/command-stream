@@ -189,6 +189,12 @@ function signalChildProcess(
   // between it and SIGKILL is a window the child can be scheduled in, which
   // would make "no grace" a race the child can win rather than a guarantee.
   // The reported exit code still comes from the signal that was requested.
+  if (child[ownedLeader] && process.platform === 'win32') {
+    // Closing the supervisor closes its private job. A tree walk could
+    // additionally target work that left that job.
+    child.kill('SIGKILL');
+    return true;
+  }
   const forceful = signal === 'SIGKILL' || !(graceMilliseconds > 0);
   const killOperations = sendSignalToProcess(
     pid,

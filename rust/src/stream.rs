@@ -104,6 +104,7 @@ pub struct StreamingRunner {
     stdin_content: Option<Vec<u8>>,
     stdin_pipe: bool,
     inherit_process_group: bool,
+    cleanup_workers: bool,
     timeout: Option<Duration>,
     kill_signal: String,
     kill_grace_ms: u64,
@@ -145,11 +146,19 @@ impl StreamingRunner {
             stdin_content: None,
             stdin_pipe: false,
             inherit_process_group: false,
+            cleanup_workers: false,
             timeout: None,
             kill_signal: DEFAULT_KILL_SIGNAL.to_string(),
             kill_grace_ms: DEFAULT_KILL_GRACE_MS,
             exit_pump_grace_ms: DEFAULT_EXIT_PUMP_GRACE_MS,
         }
+    }
+
+    /// Stop workers in the private Unix group or Windows job on every exit.
+    /// Incompatible with an inherited group and detached execution.
+    pub fn cleanup_workers(mut self) -> Self {
+        self.cleanup_workers = true;
+        self
     }
 
     /// On Unix, keep the child in the caller's process group. Cancellation
@@ -347,6 +356,9 @@ impl StreamingRunner {
     /// # Ok::<(), command_stream::Error>(())
     /// ```
     pub fn detach(mut self) -> Result<Option<u32>> {
+        if self.cleanup_workers {
+            return Err(std::io::Error::other("Cannot detach an owned worker group").into());
+        }
         let (cwd, env) = self.take_child_env();
         crate::detach::spawn_detached(&self.command, cwd.as_deref(), &env)
     }
@@ -381,6 +393,7 @@ impl StreamingRunner {
             stdin_content: self.stdin_content.take(),
             stdin_requests,
             inherit_process_group: self.inherit_process_group,
+            cleanup_workers: self.cleanup_workers,
             timeout: self.timeout,
             kill_signal: self.kill_signal.clone(),
         };

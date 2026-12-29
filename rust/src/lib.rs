@@ -95,6 +95,7 @@ pub mod stream_processing;
 mod stream_stdin;
 pub mod terminal;
 pub mod trace;
+mod worker_lifetime;
 
 // Core modules
 pub mod commands;
@@ -241,6 +242,7 @@ pub struct ProcessRunner {
     argv: Option<stream_process::StreamingCommand>,
     options: RunOptions,
     child: Option<Child>,
+    cleanup_workers: bool,
     stdin_bytes: Vec<u8>,
     /// Process id of the spawned child, recorded at spawn time. `run()` takes
     /// the child in order to await it, so reading the id from it only works
@@ -322,6 +324,7 @@ impl ProcessRunner {
             argv: None,
             options,
             child: None,
+            cleanup_workers: false,
             stdin_bytes: Vec::new(),
             pid: None,
             result: None,
@@ -335,6 +338,17 @@ impl ProcessRunner {
             output_tx: Some(tx),
             output_rx: Some(rx),
         }
+    }
+
+    /// Stop ordinary workers on every exit, including success. Call before
+    /// starting the command. A shared terminal or inherited group is rejected.
+    ///
+    /// # Panics
+    /// Panics if called after the command has started.
+    pub fn cleanup_workers(mut self) -> Self {
+        assert!(!self.started, "worker ownership must be set before launch");
+        self.cleanup_workers = true;
+        self
     }
 
     /// Whether the child will read from the caller's terminal.
@@ -420,6 +434,13 @@ impl ProcessRunner {
             Some(argv) => argv.command(None),
             None => utils::shell_command(&self.command, self.options.env.as_ref()),
         };
+
+        if self.cleanup_workers {
+            let shared = self.options.inherit_process_group;
+            #[cfg(unix)]
+            let shared = shared || self.shares_the_terminal();
+            worker_lifetime::configure(&mut cmd, shared)?;
+        }
 
         // Configure stdin
         match &self.options.stdin {
@@ -602,7 +623,36 @@ impl ProcessRunner {
             )
             .map(|_| ())
         };
-        let (collected, status) = if self.cancelled {
+        let (collected, status) = if self.cleanup_workers {
+            // A descendant may retain a pipe. Reap and close the private
+            // group before waiting for EOF, draining concurrently throughout.
+            let plan = self.stop_plan();
+            let deadline = if self.cancelled { None } else { self.deadline };
+            let pid = self.pid;
+            let reap = async {
+                let (status, timed_out) = process_stop::bounded(child.wait(), deadline, plan).await;
+                let status = status.transpose()?;
+                worker_lifetime::finish(pid)?;
+                Ok::<_, Error>((status, timed_out))
+            };
+            tokio::pin!(drain, reap);
+            let (collected, (status, timed_out)) = tokio::select! {
+                output = &mut drain => {
+                    let outcome = if output.is_ok() { reap.await? } else { (None, false) };
+                    (output, outcome)
+                }
+                exit = &mut reap => {
+                    let outcome = exit?;
+                    let output = tokio::time::timeout(
+                        std::time::Duration::from_millis(stream::DEFAULT_EXIT_PUMP_GRACE_MS),
+                        &mut drain,
+                    ).await.unwrap_or(Ok(()));
+                    (output, outcome)
+                }
+            };
+            self.timed_out = timed_out;
+            (collected, status)
+        } else if self.cancelled {
             // Keep draining while a graceful signal handler runs. After the
             // child exits, a descendant can still retain either pipe. Like
             // the streaming runner, bound that remaining drain; the outside
@@ -652,6 +702,9 @@ impl ProcessRunner {
             // and reap the child so it cannot remain blocked on that pipe.
             let _ = child.start_kill();
             let _ = child.wait().await;
+            if self.cleanup_workers {
+                worker_lifetime::finish(self.pid)?;
+            }
             return Err(error.into());
         }
 

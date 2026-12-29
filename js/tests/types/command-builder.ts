@@ -5,7 +5,6 @@ import type { StreamResult } from '../../types/index.js';
 const literal = command('echo', ['a b', 42, true, 4n] as const, {
   capture: true,
   captureLimit: 128,
-  cleanupWorkers: true,
 });
 const fluent: CommandBuilder<number> = literal
   .arg('more')
@@ -17,7 +16,7 @@ const fluent: CommandBuilder<number> = literal
   .mirror()
   .exitCode();
 const sync: number = fluent.sync({ stdin: 'ignore' });
-const run: Promise<number> = fluent.run({ timeout: 100 });
+const run: Promise<number> = fluent.run({ timeout: 100, cleanupWorkers: true });
 const configured: CommandBuilder = $({ mirror: false }).command(
   'echo',
   'preset'
