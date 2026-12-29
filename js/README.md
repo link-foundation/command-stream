@@ -1039,16 +1039,12 @@ for await (const chunk of build.stream()) {
 }
 ```
 
-Breaking the loop or calling `build.kill()` also stops the active nested
-command. For guidance on system-shell fallback, programmatic pipelines,
-producer-side buffering, and patterns to avoid, see
-[Real-time Streaming in Best Practices](BEST-PRACTICES.md#real-time-streaming).
+Breaking the loop or calling `build.kill()` also stops the active nested command.
+See [Real-time Streaming](BEST-PRACTICES.md#real-time-streaming) for system-shell fallback, programmatic pipelines and producer buffering.
+For large outputs, [disable or limit capture](BEST-PRACTICES.md#stream-only-and-bounded-capture).
 
-The iterator terminates as soon as the process exits, even if a grandchild keeps
-the stdout/stderr pipe open (e.g. `sh -c 'background-task & echo done'`). Any
-output still buffered is drained within a short grace period (the `exitPumpGrace`
-option, default `100`ms) before the lingering reads are aborted, so the loop
-never hangs waiting on a pipe the command itself is no longer using.
+If a grandchild holds a pipe open after exit, the iterator drains buffered
+output for up to `exitPumpGrace` (default 100 ms) and aborts lingering reads.
 
 #### Stopping the process from inside the loop
 
@@ -1773,7 +1769,9 @@ As with any shell-enabled process, pass only trusted `file` and `args` values; s
 **Option Details:**
 
 - `mirror: boolean` - Whether to pipe output to terminal in real-time
-- `capture: boolean` - Whether to capture output in result object
+- `capture: boolean` - Whether to capture output in the result object
+- `captureLimit: number` - Maximum bytes retained per stream, unlimited by default. See [Stream-only and bounded capture](BEST-PRACTICES.md#stream-only-and-bounded-capture)
+- `cleanupWorkers: boolean` - Stop owned workers when an async command exits. Defaults to false. See [Worker lifetime](BEST-PRACTICES.md#worker-lifetime)
 - `stdin: 'inherit' | 'ignore' | string | Buffer` - How to handle stdin
 - `interactive: boolean` - Enable TTY forwarding for interactive commands (requires `stdin: 'inherit'` and TTY environment)
 - `interruption: 'managed' | 'caller'` - Choose who handles interruption. See [Caller-owned interruption](#caller-owned-interruption)
@@ -2156,10 +2154,8 @@ await runner; // { code: 143, ... } - the cancellation result
 const exit = await runner.waitForExit(); // { code: 0, signal: null }
 ```
 
-Call `runner.detach()` after the child has spawned to unref the process and its
-pipes and stop automatic interruption. It returns `true` for a live child,
-including on repeated calls. It returns `false` before a native child exists,
-for in-process commands, and after the child exits. Output and exit
+Call `runner.detach()` to unref the process and pipes and stop automatic interruption.
+It returns `true` on every call with a live native child and `false` otherwise. Output and exit
 observation continue while the parent is running. An unreferenced child and a
 pending promise alone do not keep the parent alive. The pipes close if the
 parent exits, so a child intended to survive should tolerate closed stdio.
@@ -2312,7 +2308,8 @@ const asyncCmd = $`long-running-server`
   .start(); // Events fire in real-time
 
 // ✅ Use .stream() for processing large outputs efficiently
-for await (const chunk of $`generate-big-file`.stream()) {
+const live = $({ capture: false, mirror: false });
+for await (const chunk of live`generate-big-file`.stream()) {
   processChunkInRealTime(chunk);
 } // Memory efficient - processes chunks as they arrive
 
@@ -2336,7 +2333,8 @@ $`deployment-script`
 
 ```javascript
 // 🚀 Memory Efficient: For large outputs, use streaming
-for await (const chunk of $`cat huge-file.log`.stream()) {
+const live = $({ capture: false, mirror: false });
+for await (const chunk of live`cat huge-file.log`.stream()) {
   processChunk(chunk); // Processes incrementally
 }
 

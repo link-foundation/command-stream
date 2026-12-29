@@ -185,9 +185,43 @@ async function waitForProcessGroup(promise, pid) {
   return status;
 }
 
-function processExitSource(promise, pid, running) {
-  // Only an interrupted command waits for its whole process group: after a
-  // normal exit, background daemons it left behind are not part of the exit.
+function processExitSource(runner, promise, pid, running) {
+  // Act on native exit, before waiting for EOF or a call to waitForExit().
+  // Never target the parent group, a detached handoff or an individual PID.
+  if (
+    runner.options.cleanupWorkers &&
+    pid > 0 &&
+    process.platform !== 'win32'
+  ) {
+    const cleanup = promise.then(async (status) => {
+      try {
+        process.kill(-pid, 'SIGKILL');
+        trace('ProcessRunner', () => `Stopped owned worker group ${pid}`);
+      } catch (error) {
+        // XNU's killpg1 returns EPERM when it finds a group containing
+        // only zombies. After cancellation the first signal may already
+        // have stopped every worker. Probe for disappearance without ever
+        // sending another signal to a possibly reused group id.
+        if (error.code === 'EPERM' && process.platform === 'darwin') {
+          for (let attempt = 0; attempt < 10; attempt++) {
+            await new Promise((resolve) =>
+              setTimeout(resolve, GROUP_POLL_MILLISECONDS)
+            );
+            if (!processGroupIsAlive(pid)) {
+              return status;
+            }
+          }
+        }
+        if (error.code !== 'ESRCH') {
+          throw error;
+        }
+      }
+      return waitForProcessGroup(Promise.resolve(status), pid);
+    });
+    // waitForExit() reports any OS error, even when called after cleanup.
+    cleanup.catch((error) => trace('ProcessRunner', () => error.message));
+    return { wait: () => cleanup, running };
+  }
   let groupExit;
   return {
     wait: (interrupted) =>
@@ -210,6 +244,7 @@ export function trackChildExit(runner, child, signalGroup = true) {
   addExitSource(
     runner,
     processExitSource(
+      runner,
       observeChildExit(child),
       signalGroup ? child?.pid : undefined,
       () => !child?.[OBSERVATION]?.settled
@@ -237,7 +272,7 @@ export function trackStatusExit(runner, status, pid) {
   );
   addExitSource(
     runner,
-    processExitSource(promise, pid, () => !settled)
+    processExitSource(runner, promise, pid, () => !settled)
   );
 }
 

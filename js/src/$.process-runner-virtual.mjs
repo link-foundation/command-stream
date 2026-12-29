@@ -1,3 +1,4 @@
+import { Capture, CaptureError } from './$.process-runner-capture.mjs';
 import { commandIterator, isCommandIterable } from './$.command-output.mjs';
 // ProcessRunner virtual command methods - virtual command execution
 // Part of the modular ProcessRunner architecture
@@ -125,7 +126,7 @@ function handleVirtualError(runner, error, shellSettings, shouldFinish) {
  * @returns {Promise<object>} Result object
  */
 async function runGeneratorHandler(runner, stdinData, output) {
-  const chunks = [];
+  const collector = new Capture(runner.options);
   const generator = output;
   runner._virtualGenerator = generator;
 
@@ -155,7 +156,7 @@ async function runGeneratorHandler(runner, stdinData, output) {
       if (!done && !runner._cancelled && !runner._streamBreaking) {
         const buf = Buffer.from(result.value);
         if (runner.options.capture) {
-          chunks.push(buf);
+          collector.append('stdout', buf);
         }
 
         emitOutput(runner, 'stdout', buf);
@@ -167,14 +168,8 @@ async function runGeneratorHandler(runner, stdinData, output) {
     runner._cancelResolve = null;
   }
 
-  return {
-    code: 0,
-    stdout: runner.options.capture
-      ? Buffer.concat(chunks).toString('utf8')
-      : undefined,
-    stderr: runner.options.capture ? '' : undefined,
-    stdin: runner.options.capture ? stdinData : undefined,
-  };
+  collector.append('stdin', stdinData);
+  return collector.result(runner, { code: 0 });
 }
 
 /**
@@ -230,6 +225,13 @@ async function runRegularHandler(runner, handler, argValues, stdinData) {
     stdin: runner.options.capture ? stdinData : undefined,
   };
 
+  if (runner.options.captureLimit !== undefined) {
+    const collector = new Capture(runner.options);
+    for (const stream of ['stdout', 'stderr', 'stdin']) {
+      collector.append(stream, result[stream]);
+    }
+    return collector.result(runner, result);
+  }
   return result;
 }
 
@@ -312,6 +314,9 @@ export function attachVirtualCommandMethods(ProcessRunner, deps) {
 
       return result;
     } catch (error) {
+      if (error instanceof CaptureError) {
+        throw error;
+      }
       return handleVirtualError(this, error, globalShellSettings, shouldFinish);
     }
   };

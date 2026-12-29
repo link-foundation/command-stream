@@ -440,14 +440,82 @@ for a runnable compound-stream example.
 
 ## Performance Tips
 
+### Stream-only and bounded capture
+
+Iteration still captures output by default. For a continuous or high-volume
+producer, use `capture: false` to skip the result buffers. Set `mirror: false`
+to keep the library from also printing each chunk.
+
+```javascript
+import { command } from 'command-stream';
+
+const runner = command(process.execPath, ['-e', 'console.log("ready")'], {
+  capture: false,
+  mirror: false,
+  stdin: 'ignore',
+}).runner();
+
+for await (const chunk of runner.stream()) {
+  if (chunk.type === 'stdout') process.stdout.write(chunk.data);
+}
+```
+
+To retain a prefix, use for example `{ capture: true, captureLimit: 65536 }`.
+The limit is a nonnegative integer in bytes per stream (stdout, stderr and
+recorded stdin). Zero retains no bytes. An unfinished UTF-8 character at the
+cutoff is omitted. The child keeps running and live chunks still carry the
+full output. The iterator's `highWaterMark` and `highWaterBytes` control its
+queue separately. The cap applies to result snapshots. Synchronous spawn,
+virtual handlers and programmatic `.pipe()` can still buffer intermediate data.
+
+With a limit, check `result.captureStatus.stdout`, `.stderr` and `.stdin`
+before using captured text. Each recorded stream is `complete`, `truncated`
+at the limit, `incomplete` after interrupted collection, or `failed` on a
+capture error. The exit chunk includes the same status when available.
+Without a limit, capture remains unbounded and successful results omit this field.
+
+If concatenation or decoding fails, the iterator drains queued data and throws
+one `CaptureError` in place of its exit chunk. Awaiting the runner rejects with
+the same error. Inspect `error.stream`, `error.cause` and `error.result`.
+The result and the runner's single exit event preserve the process code and
+signal. The failed field is undefined. Other streams remain available.
+Ordinary nonzero exits still resolve unless `errexit` is enabled.
+
+### Worker lifetime
+
+By default a launcher can exit and leave a daemon running. When the launcher
+and its workers belong to one task, pass `cleanupWorkers: true` before
+starting it. The runner stops remaining workers on success, nonzero exit,
+timeout and cancellation, including workers holding output pipes open.
+Use `await runner.waitForExit()` before releasing shared resources.
+A shared `AbortSignal` can be reused across runs. Each runner removes its
+listener on completion, startup failure or cancellation.
+
+On POSIX each native stage leads a private group. When its leader exits the
+runner sends SIGKILL to the remaining group and waits for it to empty in
+`waitForExit()`. A worker that creates an independent session or process
+group needs separate coordination. On Windows an attached Windows PowerShell
+supervisor joins a private kill-on-close job before launching the command.
+The observed PID belongs to the supervisor, which forwards the command's
+exit code. This mode requires PowerShell with Add-Type support and permission
+to create a job. It takes precedence over `windowsDetached`.
+
+Worker ownership requires async execution and is incompatible with
+`processGroup: 'inherit'` and fire-and-forget `detached: true`. Calling
+`detach()` on a running child only unreferences handles and does not release
+its workers from the group or job.
+
 ### Use Streaming for Large Outputs
 
-For commands that produce large outputs, use streaming to avoid memory issues:
+Streaming retains result snapshots by default. Disable capture to process
+large output incrementally, or [bound each snapshot](#stream-only-and-bounded-capture)
+with `captureLimit` and check `result.captureStatus` before using the text.
 
 ```javascript
 // Memory efficient: Process chunks as they arrive
-for await (const chunk of $`cat huge-file.log`.stream()) {
-  processChunk(chunk.data);
+const producer = $({ capture: false, mirror: false })`cat huge-file.log`;
+for await (const chunk of producer.stream()) {
+  if (chunk.type === 'stdout') processChunk(chunk.data);
 }
 
 // Memory intensive: Buffers entire output
@@ -632,7 +700,7 @@ See [Case Study: Issue #156](./docs/case-studies/issue-156/README.md) for detail
 - Pass arrays directly: `${args}`
 - Use separate interpolations: `${file} ${flag}`
 - Check exit codes after execution
-- Use streaming for large outputs
+- Use streaming with capture disabled or bounded for large outputs
 - Validate user input before execution
 - Use built-in commands when available
 

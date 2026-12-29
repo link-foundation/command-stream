@@ -35,7 +35,7 @@
 //! ```cargo
 //! [dependencies]
 //! regex = "1.13.2"
-//! ureq = "3.6.0"
+//! ureq = "3.6.1"
 //! serde = { version = "1.0.230", features = ["derive"] }
 //! serde_json = "1.0.157"
 //! ```

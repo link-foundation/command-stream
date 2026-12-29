@@ -60,6 +60,8 @@ export interface ProcessOptions {
   mirror?: boolean;
   /** Collect output into the result. Default: `true`. */
   capture?: boolean;
+  /** Maximum bytes retained per stream. Unlimited by default. */
+  captureLimit?: number;
   /** Stdin mode or input data. Default: `'inherit'`. */
   stdin?: StdinOption;
   /** Working directory of the command. */
@@ -80,6 +82,8 @@ export interface ProcessOptions {
    * Default: 'auto'. Ignored for fire-and-forget commands.
    */
   processGroup?: 'auto' | 'inherit';
+  /** Stop workers in the async command's private POSIX group or Windows job when its leader exits. Default: false. */
+  cleanupWorkers?: boolean;
   /**
    * Windows only: the native `detached` spawn flag for piped commands. By
    * default an executable started directly is detached (so `detach()` can
@@ -181,6 +185,11 @@ export interface CapturedWritable extends Writable {
 
 /** Fields shared by every command result. */
 export interface ResultBase {
+  /** Present for bounded capture or incomplete output. */
+  captureStatus?: Record<
+    'stdout' | 'stderr' | 'stdin',
+    'complete' | 'truncated' | 'failed' | 'incomplete'
+  >;
   /** Exit code of the command. */
   code: number;
   /** Alias of `code`. */
@@ -250,6 +259,7 @@ export interface OutputChunk<T extends OutputStreamName = OutputStreamName> {
 
 /** Final item yielded by `stream()` once the command exits. */
 export interface ExitChunk {
+  captureStatus?: ResultBase['captureStatus'];
   type: 'exit';
   code: number;
   signal: NodeJS.Signals | null;

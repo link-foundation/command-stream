@@ -18,7 +18,7 @@
 //! [dependencies]
 //! regex = "1.13.2"
 //! jiff = { version = "1.1.1", default-features = false, features = ["std"] }
-//! ureq = "3.6.0"
+//! ureq = "3.6.1"
 //! serde = { version = "1.0.230", features = ["derive"] }
 //! serde_json = "1.0.157"
 //! ```

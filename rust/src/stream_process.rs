@@ -88,6 +88,7 @@ pub(crate) struct ProcessSetup {
     /// [`crate::StreamingRunner::stdin_pipe`] (issue #230).
     pub(crate) stdin_requests: Option<StdinReceiver>,
     pub(crate) inherit_process_group: bool,
+    pub(crate) cleanup_workers: bool,
     /// Stop the child with `kill_signal` once this much time has passed.
     pub(crate) timeout: Option<Duration>,
     /// Signal used when the timeout elapses.
@@ -133,6 +134,7 @@ pub(crate) async fn run_streaming_process(
         stdin_content,
         stdin_requests,
         inherit_process_group,
+        cleanup_workers,
         timeout,
         kill_signal,
     } = setup;
@@ -151,6 +153,9 @@ pub(crate) async fn run_streaming_process(
     });
 
     let mut cmd = command.command(env.vars.as_ref());
+    if cleanup_workers {
+        crate::worker_lifetime::configure(&mut cmd, inherit_process_group)?;
+    }
     cmd.kill_on_drop(true);
 
     // Configure stdio
@@ -175,7 +180,11 @@ pub(crate) async fn run_streaming_process(
     if let Some(ref cwd) = cwd {
         cmd.current_dir(cwd);
     }
+    #[cfg(windows)]
+    let job_env = crate::worker_lifetime::job_env(&cmd);
     env.apply(cmd.as_std_mut());
+    #[cfg(windows)]
+    cmd.envs(job_env);
 
     let mut child = cmd.spawn()?;
     // Armed until the child is confirmed to have exited; dropping the task
@@ -221,9 +230,11 @@ pub(crate) async fn run_streaming_process(
     tokio::select! {
         status = child.wait() => {
             let status = status?;
-            // The leader exited on its own. Descendants it left in the
-            // background are not stopped, as before.
+            let group = owned_group.pid;
             owned_group.disarm();
+            if cleanup_workers {
+                crate::worker_lifetime::finish(group).await?;
+            }
             #[cfg(unix)]
             {
                 use std::os::unix::process::ExitStatusExt;

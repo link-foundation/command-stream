@@ -95,6 +95,7 @@ pub mod stream_processing;
 mod stream_stdin;
 pub mod terminal;
 pub mod trace;
+mod worker_lifetime;
 
 // Core modules
 pub mod commands;
@@ -160,7 +161,9 @@ where
     let Some(mut reader) = reader else {
         return Ok(());
     };
-    let mut buffer = [0_u8; 8192];
+    // Keep the read buffer out of the future. Joining several commands
+    // otherwise puts two large buffers per command on the executor stack.
+    let mut buffer = vec![0_u8; 8192];
 
     loop {
         let count = reader.read(&mut buffer).await?;
@@ -241,6 +244,9 @@ pub struct ProcessRunner {
     argv: Option<stream_process::StreamingCommand>,
     options: RunOptions,
     child: Option<Child>,
+    cleanup_workers: bool,
+    #[cfg(unix)]
+    owned_escalations: tokio::task::JoinSet<()>,
     stdin_bytes: Vec<u8>,
     /// Process id of the spawned child, recorded at spawn time. `run()` takes
     /// the child in order to await it, so reading the id from it only works
@@ -322,6 +328,9 @@ impl ProcessRunner {
             argv: None,
             options,
             child: None,
+            cleanup_workers: false,
+            #[cfg(unix)]
+            owned_escalations: tokio::task::JoinSet::new(),
             stdin_bytes: Vec::new(),
             pid: None,
             result: None,
@@ -335,6 +344,17 @@ impl ProcessRunner {
             output_tx: Some(tx),
             output_rx: Some(rx),
         }
+    }
+
+    /// Stop ordinary workers on every exit, including success. Call before
+    /// starting the command. A shared terminal or inherited group is rejected.
+    ///
+    /// # Panics
+    /// Panics if called after the command has started.
+    pub fn cleanup_workers(mut self) -> Self {
+        assert!(!self.started, "worker ownership must be set before launch");
+        self.cleanup_workers = true;
+        self
     }
 
     /// Whether the child will read from the caller's terminal.
@@ -421,6 +441,13 @@ impl ProcessRunner {
             None => utils::shell_command(&self.command, self.options.env.as_ref()),
         };
 
+        if self.cleanup_workers {
+            let shared = self.options.inherit_process_group;
+            #[cfg(unix)]
+            let shared = shared || self.shares_the_terminal();
+            worker_lifetime::configure(&mut cmd, shared)?;
+        }
+
         // Configure stdin
         match &self.options.stdin {
             StdinOption::Inherit => {
@@ -453,6 +480,8 @@ impl ProcessRunner {
         }
 
         // Set environment
+        #[cfg(windows)]
+        let job_env = worker_lifetime::job_env(&cmd);
         if let Some(ref env_vars) = self.options.env {
             for (key, value) in env_vars {
                 cmd.env(key, value);
@@ -473,6 +502,8 @@ impl ProcessRunner {
         for name in &self.options.env_remove {
             cmd.env_remove(name);
         }
+        #[cfg(windows)]
+        cmd.envs(job_env);
 
         // Run the child in its own process group so that killing it can signal
         // the whole group (parent + grandchildren), matching `StreamingRunner`
@@ -602,32 +633,43 @@ impl ProcessRunner {
             )
             .map(|_| ())
         };
-        let (collected, status) = if self.cancelled {
-            // Keep draining while a graceful signal handler runs. After the
-            // child exits, a descendant can still retain either pipe. Like
-            // the streaming runner, bound that remaining drain; the outside
-            // buffers survive cancellation of the reader.
-            tokio::pin!(drain);
-            let mut status = None;
-            let collected = tokio::select! {
-                output = &mut drain => output,
-                child_status = child.wait() => {
-                    status = Some(child_status?);
-                    match tokio::time::timeout(
+        let (collected, status) = if self.cleanup_workers || self.cancelled {
+            // Drain concurrently during graceful shutdown. A descendant can
+            // hold either pipe open after the child exits, so reap first,
+            // close owned workers and bound the remaining drain.
+            let plan = self.stop_plan();
+            let deadline = if self.cancelled { None } else { self.deadline };
+            let reap = async {
+                let (status, timed_out) = process_stop::bounded(child.wait(), deadline, plan).await;
+                self.timed_out = timed_out;
+                let status = status.transpose()?;
+                if self.cleanup_workers {
+                    #[cfg(unix)]
+                    self.owned_escalations.abort_all();
+                    worker_lifetime::finish(self.pid).await?;
+                }
+                Ok::<_, Error>(status)
+            };
+            tokio::pin!(drain, reap);
+            tokio::select! {
+                output = &mut drain => {
+                    let status = if output.is_ok() { reap.await? } else { None };
+                    (output, status)
+                }
+                exit = &mut reap => {
+                    let status = exit?;
+                    let output = tokio::time::timeout(
                         std::time::Duration::from_millis(stream::DEFAULT_EXIT_PUMP_GRACE_MS),
                         &mut drain,
-                    ).await {
-                        Ok(output) => output,
-                        Err(_) => {
-                            utils::trace_lazy("ProcessRunner", || {
-                                "Cancelled output drain timed out; retaining buffered bytes".to_string()
-                            });
-                            Ok(())
-                        }
-                    }
+                    ).await.unwrap_or_else(|_| {
+                        utils::trace_lazy("ProcessRunner", || {
+                            "Output drain timed out; retaining buffered bytes".to_string()
+                        });
+                        Ok(())
+                    });
+                    (output, status)
                 }
-            };
-            (collected, status)
+            }
         } else {
             // Drain, then reap, unless the timeout elapses first (issue #227).
             let plan = self.stop_plan();
@@ -652,6 +694,11 @@ impl ProcessRunner {
             // and reap the child so it cannot remain blocked on that pipe.
             let _ = child.start_kill();
             let _ = child.wait().await;
+            if self.cleanup_workers {
+                #[cfg(unix)]
+                self.owned_escalations.abort_all();
+                worker_lifetime::finish(self.pid).await?;
+            }
             return Err(error.into());
         }
 

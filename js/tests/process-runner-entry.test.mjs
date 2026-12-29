@@ -93,3 +93,9 @@ test('keeps terminal features out of the ProcessRunner module graph', () => {
   expect(terminalModules).toEqual([]);
   expect(importedTerminalDependencies).toEqual([]);
 });
+
+test('both published packages include the same Windows job supervisor', () => {
+  const readJob = (root) =>
+    readFileSync(resolve(packageDirectory, root, 'src/worker-job.ps1'), 'utf8');
+  expect(readJob('.')).toBe(readJob('../rust'));
+});

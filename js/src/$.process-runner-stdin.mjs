@@ -19,7 +19,6 @@ async function writeChunk(sink, bytes) {
 export async function pumpInheritedStdin() {
   trace('ProcessRunner', () => '_pumpStdinTo ENTER');
   const child = this._child;
-  const captureChunks = this.options.capture ? this.inChunks : null;
   if (!child.stdin) {
     return;
   }
@@ -57,7 +56,7 @@ export async function pumpInheritedStdin() {
   const data = (chunk) => {
     source.pause();
     const bytes = Buffer.from(chunk);
-    captureChunks?.push(bytes);
+    this._capture.append('stdin', bytes);
     pending = pending
       .then(async () => {
         if (writer) {

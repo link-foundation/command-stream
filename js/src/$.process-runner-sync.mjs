@@ -147,17 +147,6 @@ export function processSyncResult(runner, result, globalShellSettings) {
     }
   }
 
-  runner.outChunks = runner.options.capture
-    ? result.stdout
-      ? [Buffer.from(result.stdout)]
-      : []
-    : null;
-  runner.errChunks = runner.options.capture
-    ? result.stderr
-      ? [Buffer.from(result.stderr)]
-      : []
-    : null;
-
   if (result.stdout) {
     runner._emitProcessedData('stdout', Buffer.from(result.stdout));
   }
@@ -165,7 +154,21 @@ export function processSyncResult(runner, result, globalShellSettings) {
     runner._emitProcessedData('stderr', Buffer.from(result.stderr));
   }
 
-  if (!runner.options.capture) {
+  if (runner.options.capture) {
+    for (const stream of ['stdout', 'stderr']) {
+      const piped = (runner.options[stream] ?? 'pipe') === 'pipe';
+      runner._capture.append(
+        stream,
+        result[stream],
+        piped ? 'complete' : 'incomplete'
+      );
+    }
+    if (runner.options.captureLimit !== undefined) {
+      runner._capture.append('stdin', result.stdin);
+      result = runner._capture.result(runner, result);
+      result.text = () => Promise.resolve(result.stdout ?? '');
+    }
+  } else {
     result.stdout = undefined;
     result.stderr = undefined;
     result.stdin = undefined;

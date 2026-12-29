@@ -11,9 +11,8 @@ export function commandIterator(value) {
 }
 
 /** Pull-driven virtual pipeline stage, bounded by the Web Stream queue. */
-export function createGeneratorStage(output, runner, last) {
+export function createGeneratorStage(output, runner, last, collector) {
   const iterator = commandIterator(output);
-  const chunks = [];
   let resolveDone;
   let rejectDone;
   const done = new Promise((resolve, reject) => {
@@ -34,7 +33,7 @@ export function createGeneratorStage(output, runner, last) {
         controller.enqueue(data);
         if (last) {
           if (runner.options.capture) {
-            chunks.push(data);
+            collector.append('stdout', data);
           }
           if (runner.options.mirror) {
             safeWrite(process.stdout, data);
@@ -52,7 +51,7 @@ export function createGeneratorStage(output, runner, last) {
       await iterator.return?.();
     },
   });
-  return { stream, done, output: () => Buffer.concat(chunks).toString('utf8') };
+  return { stream, done };
 }
 
 export function virtualContext(runner, args, stdin) {

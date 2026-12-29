@@ -1,3 +1,8 @@
+import {
+  CaptureError,
+  resetCapture,
+  validateCaptureLimit,
+} from './$.process-runner-capture.mjs';
 import { pumpInheritedStdin } from './$.process-runner-stdin.mjs';
 // ProcessRunner execution methods - start, sync, async, and related methods
 import cp from 'child_process';
@@ -46,6 +51,11 @@ import {
   validateProcessGroup,
   validateWindowsDetached,
 } from './$.process-runner-base.mjs';
+import {
+  validateWorkerOwnership,
+  ownedLeader,
+  spawnWindowsJob,
+} from './$.process-runner-workers.mjs';
 import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 import {
   executeSyncProcess,
@@ -117,11 +127,21 @@ function spawnWithNode(argv, config) {
       })}`
   );
 
+  if (config.cleanupWorkers && process.platform === 'win32') {
+    return spawnWindowsJob(
+      argv,
+      config,
+      isInteractive
+        ? 'inherit'
+        : ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe']
+    );
+  }
   if (isInteractive) {
     return cp.spawn(argv[0], argv.slice(1), {
       cwd,
       env,
       shell,
+      detached: config.cleanupWorkers,
       stdio: 'inherit',
     });
   }
@@ -168,7 +188,12 @@ function spawnChild(argv, config) {
   // Make sure we never try to spawn from a deleted/inaccessible working
   // directory, which would make the OS-level spawn fail (issue #44).
   config = { ...config, cwd: resolveSpawnCwd(config.cwd) };
-  if (isBun && config.isInteractive && !config.shell) {
+  if (
+    isBun &&
+    config.isInteractive &&
+    !config.shell &&
+    !config.cleanupWorkers
+  ) {
     trace('ProcessRunner', () => 'spawnBun: Using inherited terminal stdio');
     return Bun.spawn(argv, {
       cwd: config.cwd,
@@ -248,7 +273,7 @@ function createStdoutPump(runner, childPid, signal) {
       );
 
       if (runner.options.capture) {
-        runner.outChunks.push(buf);
+        runner._capture.append('stdout', buf);
       }
       if (runner.options.mirror) {
         safeWrite(process.stdout, buf);
@@ -288,7 +313,7 @@ function createStderrPump(runner, childPid, signal) {
       );
 
       if (runner.options.capture) {
-        runner.errChunks.push(buf);
+        runner._capture.append('stderr', buf);
       }
       if (runner.options.mirror) {
         safeWrite(process.stderr, buf);
@@ -396,7 +421,7 @@ function handleStdin(runner, stdin, isInteractive) {
         })}`
     );
     if (runner.options.capture && runner.inChunks) {
-      runner.inChunks.push(Buffer.from(buf));
+      runner._capture.append('stdin', Buffer.from(buf));
     }
     return runner._writeToStdin(buf);
   }
@@ -411,25 +436,11 @@ function handleStdin(runner, stdin, isInteractive) {
  * @returns {object}
  */
 function buildResultData(runner, exitCode, signal) {
-  return {
+  return runner._capture.result(runner, {
     code: exitCode,
     signal,
-    stdout: runner.options.capture
-      ? runner.outChunks && runner.outChunks.length > 0
-        ? Buffer.concat(runner.outChunks).toString('utf8')
-        : ''
-      : undefined,
-    stderr: runner.options.capture
-      ? runner.errChunks && runner.errChunks.length > 0
-        ? Buffer.concat(runner.errChunks).toString('utf8')
-        : ''
-      : undefined,
-    stdin:
-      runner.options.capture && runner.inChunks
-        ? Buffer.concat(runner.inChunks).toString('utf8')
-        : undefined,
     child: runner._child,
-  };
+  });
 }
 
 /**
@@ -477,13 +488,12 @@ function setupExternalAbortSignal(runner) {
     return;
   }
 
-  // Guard against double registration: this is invoked both from start() (when
-  // options are merged) and from _doStartAsync() (so the await/then path also
-  // honors an AbortSignal). Without this guard the listener would fire twice.
-  if (runner._externalAbortSetup) {
+  if (runner.finished || signal.aborted) {
+    if (!runner.finished) {
+      stopForAbort(runner);
+    }
     return;
   }
-  runner._externalAbortSetup = true;
 
   trace(
     'ProcessRunner',
@@ -496,7 +506,8 @@ function setupExternalAbortSignal(runner) {
       })}`
   );
 
-  signal.addEventListener('abort', () => {
+  const onAbort = () => {
+    runner._removeExternalAbort();
     trace(
       'ProcessRunner',
       () =>
@@ -509,34 +520,13 @@ function setupExternalAbortSignal(runner) {
     );
 
     stopForAbort(runner);
-  });
-
-  if (signal.aborted) {
-    trace(
-      'ProcessRunner',
-      () =>
-        `External signal already aborted, killing process and aborting internal controller`
-    );
-    stopForAbort(runner);
-  }
-}
-
-/**
- * Reinitialize capture chunks when capture option changes
- * @param {object} runner - ProcessRunner instance
- */
-function reinitCaptureChunks(runner) {
-  trace(
-    'ProcessRunner',
-    () =>
-      `BRANCH: capture => REINIT_CHUNKS | ${JSON.stringify({
-        capture: runner.options.capture,
-      })}`
-  );
-
-  runner.outChunks = runner.options.capture ? [] : null;
-  runner.errChunks = runner.options.capture ? [] : null;
-  runner.inChunks = [];
+  };
+  runner._removeExternalAbort = () => {
+    signal.removeEventListener('abort', onAbort);
+    runner._removeExternalAbort = null;
+    trace('ProcessRunner', () => 'Removed external abort listener');
+  };
+  signal.addEventListener('abort', onAbort);
 }
 
 /**
@@ -735,6 +725,23 @@ async function handleShellMode(runner, deps) {
   return null;
 }
 
+// Observe pump errors immediately, even if the child is still running.
+// Aborting a pipe after the drain grace period can also discard output.
+async function observeOutput(runner, stream, pump, signal) {
+  try {
+    await pump;
+  } catch (error) {
+    trace('ProcessRunner', () => `${stream} pump stopped: ${error.message}`);
+    runner._capture.status[stream] = 'incomplete';
+  }
+  if (
+    signal.aborted ||
+    (runner.options.captureLimit !== undefined && !runner._child?.[stream])
+  ) {
+    runner._capture.status[stream] = 'incomplete';
+  }
+}
+
 /**
  * Execute child process and collect results
  * @param {object} runner - ProcessRunner instance
@@ -752,6 +759,7 @@ async function executeChildProcess(runner, argv, config) {
   });
   runner._pid = runner._child?.pid; // recorded before _cleanup() drops `child`
   if (runner._child) {
+    runner._child[ownedLeader] = runner.options.cleanupWorkers;
     trackChildExit(runner, runner._child, !inheritsProcessGroup(config));
   }
 
@@ -775,8 +783,18 @@ async function executeChildProcess(runner, argv, config) {
 
   const childPid = runner._child?.pid;
   const pumpAbort = new AbortController();
-  const outPump = createStdoutPump(runner, childPid, pumpAbort.signal);
-  const errPump = createStderrPump(runner, childPid, pumpAbort.signal);
+  const outPump = observeOutput(
+    runner,
+    'stdout',
+    createStdoutPump(runner, childPid, pumpAbort.signal),
+    pumpAbort.signal
+  );
+  const errPump = observeOutput(
+    runner,
+    'stderr',
+    createStderrPump(runner, childPid, pumpAbort.signal),
+    pumpAbort.signal
+  );
   const stdinPumpPromise = handleStdin(runner, stdin, isInteractive);
   const exited = createExitPromise(runner._child, runner);
 
@@ -790,6 +808,9 @@ async function executeChildProcess(runner, argv, config) {
     pumpAbort
   );
 
+  if (runner.finished) {
+    return runner.result;
+  }
   const spawnErrorCode = prepareSpawnErrorResult(runner);
   const finalExitCode = spawnErrorCode ?? determineFinalExitCode(code, signal);
   const resultData = buildResultData(runner, finalExitCode, signal);
@@ -822,6 +843,54 @@ async function executeChildProcess(runner, argv, config) {
       return Promise.resolve(resultData.stdout || '');
     },
   };
+}
+
+function handleExecutionError(runner, error, shellSettings) {
+  if (error instanceof CaptureError) {
+    if (!runner.finished) {
+      runner._captureError = error;
+      runner.finish(error.result);
+    }
+    throw error;
+  }
+  const errorResult = finishExecutionError(runner, error);
+
+  // Rejections escaping here include failures to launch a process, whose
+  // `code` stays the POSIX errno string. `exitCode` always reports the
+  // shell-compatible status the result carries (issue #38).
+  attachExitCodeAlias(error, errorResult?.code);
+
+  // Match the library's default shell-like error contract for failures to
+  // launch a direct executable. `errexit` continues to opt into rejection,
+  // and programming/internal errors are never swallowed.
+  if (isProcessLaunchError(error) && !shellSettings.errexit) {
+    return runner.result;
+  }
+
+  throw error;
+}
+
+function mergeStartOptions(runner, options) {
+  if ('windowsDetached' in options) {
+    validateWindowsDetached(options.windowsDetached);
+  }
+  if ('interruption' in options) {
+    validateInterruption(options.interruption);
+  }
+  if ('processGroup' in options) {
+    validateProcessGroup(options.processGroup);
+  }
+  const merged = { ...runner.options, ...options };
+  validateWorkerOwnership(merged);
+  validateCaptureLimit(merged.captureLimit);
+  runner.options = merged;
+  if ('processGroup' in options || 'interruption' in options) {
+    runner._updateSigintForwarding();
+  }
+
+  if ('capture' in options || 'captureLimit' in options) {
+    resetCapture(runner);
+  }
 }
 
 /**
@@ -859,25 +928,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
           })}`
       );
 
-      if ('windowsDetached' in options) {
-        validateWindowsDetached(options.windowsDetached);
-      }
-      if ('interruption' in options) {
-        validateInterruption(options.interruption);
-      }
-      if ('processGroup' in options) {
-        validateProcessGroup(options.processGroup);
-      }
-      this.options = { ...this.options, ...options };
-      if ('processGroup' in options || 'interruption' in options) {
-        this._updateSigintForwarding();
-      }
-      setupExternalAbortSignal(this);
-
-      if ('capture' in options) {
-        reinitCaptureChunks(this);
-      }
-
+      mergeStartOptions(this, options);
       trace(
         'ProcessRunner',
         () =>
@@ -887,6 +938,10 @@ export function attachExecutionMethods(ProcessRunner, deps) {
 
     if (mode === 'sync') {
       trace('ProcessRunner', () => `BRANCH: mode => sync`);
+      if (this.options.signal?.aborted && !this.started) {
+        stopForAbort(this);
+        return toStreamResult(this.result);
+      }
       return toStreamResult(this._startSync());
     }
 
@@ -919,6 +974,10 @@ export function attachExecutionMethods(ProcessRunner, deps) {
     }
 
     this.promise = this._doStartAsync();
+    // Child/stdio getters and async iterators can start the runner without
+    // awaiting it. Observe this internal promise, preserving its rejection
+    // for callers of then(), start() and await.
+    this.promise.catch(() => {});
     return this.promise;
   };
 
@@ -927,23 +986,29 @@ export function attachExecutionMethods(ProcessRunner, deps) {
     // the process-wide defaults while this command is running (issue #170).
     const shellSettings = { ...globalShellSettings };
 
-    // The await/then path can reach here without start()'s option merge.
-    setupExternalAbortSignal(this);
     // Preserve the public lifecycle contract: accessing a stream starts the
     // runner synchronously even though command execution is asynchronous.
     this.started = true;
     this._mode = 'async';
-    this._effectiveCwd = this.options.cwd;
-    this._effectiveEnv = effectiveEnv(this);
+    try {
+      validateWorkerOwnership(this.options);
+      setupExternalAbortSignal(this);
+      this._effectiveCwd = this.options.cwd;
+      this._effectiveEnv = effectiveEnv(this);
 
-    if (this._cancelled) {
-      return (
-        this.result ??
-        this.finish(createCancelledResult(this._cancellationSignal))
-      );
-    }
-    if (this.options.detached) {
-      return startDetached(this);
+      if (this._cancelled) {
+        return (
+          this.result ??
+          this.finish(createCancelledResult(this._cancellationSignal))
+        );
+      }
+      if (this.options.detached) {
+        return await startDetached(this);
+      }
+    } catch (error) {
+      // Setup and detached launches can fail before normal finish().
+      this._cleanup();
+      throw error;
     }
 
     trace(
@@ -1027,6 +1092,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         stdin,
         isInteractive,
         shell: shellArgv,
+        cleanupWorkers: this.options.cleanupWorkers,
         windowsDetached: this.options.windowsDetached,
         processGroup: this.options.processGroup,
       });
@@ -1058,21 +1124,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
           })}`
       );
 
-      const errorResult = finishExecutionError(this, error);
-
-      // Rejections escaping here include failures to launch a process, whose
-      // `code` stays the POSIX errno string. `exitCode` always reports the
-      // shell-compatible status the result carries (issue #38).
-      attachExitCodeAlias(error, errorResult?.code);
-
-      // Match the library's default shell-like error contract for failures to
-      // launch a direct executable. `errexit` continues to opt into rejection,
-      // and programming/internal errors are never swallowed.
-      if (isProcessLaunchError(error) && !shellSettings.errexit) {
-        return this.result;
-      }
-
-      throw error;
+      return handleExecutionError(this, error, shellSettings);
     }
   };
 
@@ -1264,6 +1316,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       );
     }
 
+    if (this.options.cleanupWorkers) {
+      throw new TypeError('cleanupWorkers requires asynchronous execution');
+    }
     this.started = true;
     this._mode = 'sync';
     if (this.options.detached) {
