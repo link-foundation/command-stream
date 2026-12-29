@@ -8,6 +8,7 @@ import {
 
 import cp from 'child_process';
 import { Readable, Writable } from 'node:stream';
+import { ownedLeader, spawnWindowsJob } from './$.process-runner-workers.mjs';
 import { createExitPromise } from './$.process-runner-exit.mjs';
 import { killChildProcess } from './$.process-runner-stream-kill.mjs';
 import {
@@ -285,14 +286,20 @@ export function pipeStreamToProcess(stream, proc) {
  * @param {boolean} [loginShell] - Run the shell as a login shell
  * @returns {object} Process
  */
-function spawnShellCommand(commandStr, options, detached, loginShell = false) {
+function spawnShellCommand(
+  commandStr,
+  options,
+  detached,
+  { loginShell = false, cleanupWorkers }
+) {
   const shell = findAvailableShell();
   const argv = [
     shell.cmd,
     ...shellArgs(shell, loginShell),
     withExportedProcessContext(commandStr, options.env),
   ];
-  if (isBun) {
+  const job = cleanupWorkers && process.platform === 'win32';
+  if (isBun && !job) {
     return Bun.spawn(argv, {
       ...options,
       stdout: 'pipe',
@@ -300,12 +307,14 @@ function spawnShellCommand(commandStr, options, detached, loginShell = false) {
       detached,
     });
   }
-  const child = cp.spawn(argv[0], argv.slice(1), {
-    cwd: options.cwd,
-    env: options.env,
-    stdio: [options.stdin, 'pipe', 'pipe'],
-    detached,
-  });
+  const child = job
+    ? spawnWindowsJob(argv, options, [options.stdin, 'pipe', 'pipe'])
+    : cp.spawn(argv[0], argv.slice(1), {
+        cwd: options.cwd,
+        env: options.env,
+        stdio: [options.stdin, 'pipe', 'pipe'],
+        detached,
+      });
   const exited = new Promise((resolve, reject) => {
     child.once('error', reject);
     createExitPromise(child).then(({ code }) => resolve(code ?? 1));
@@ -416,8 +425,9 @@ function nativePipelineStage(runner, command, input, last, collector, pumps) {
       stdin: input ? 'pipe' : 'ignore',
     },
     detached,
-    runner.options.loginShell
+    runner.options
   );
+  proc[ownedLeader] = runner.options.cleanupWorkers;
   trackStatusExit(
     runner,
     proc.status ?? observeChildExit(proc),
@@ -618,9 +628,15 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     try {
       trace('ProcessRunner', () => 'Executing source command');
       trackRunnerExit(this, source);
-      const { processGroup } = this.options;
-      if (processGroup !== undefined && !source.started) {
-        source.options = { ...source.options, processGroup };
+      const { processGroup, cleanupWorkers } = this.options;
+      if (cleanupWorkers && source.started && !source.options.cleanupWorkers) {
+        throw new Error(
+          'cleanupWorkers must be configured before starting the source'
+        );
+      }
+      if (!source.started) {
+        source.options = { ...source.options, processGroup, cleanupWorkers };
+
         source._updateSigintForwarding();
       }
       const sourceResult = await source._startAsync();
@@ -645,6 +661,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       const destWithStdin = new ProcessRunnerRef(destination.spec, {
         ...destination.options,
         processGroup: destination.options.processGroup ?? processGroup,
+        cleanupWorkers: cleanupWorkers || destination.options.cleanupWorkers,
         stdin: sourceResult.stdout,
       });
       this._activeNestedRunner = destWithStdin;

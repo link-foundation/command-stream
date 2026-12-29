@@ -46,6 +46,11 @@ import {
   validateProcessGroup,
   validateWindowsDetached,
 } from './$.process-runner-base.mjs';
+import {
+  validateWorkerOwnership,
+  ownedLeader,
+  spawnWindowsJob,
+} from './$.process-runner-workers.mjs';
 import { trackChildExit } from './$.process-runner-exit-wait.mjs';
 import {
   executeSyncProcess,
@@ -117,11 +122,21 @@ function spawnWithNode(argv, config) {
       })}`
   );
 
+  if (config.cleanupWorkers && process.platform === 'win32') {
+    return spawnWindowsJob(
+      argv,
+      config,
+      isInteractive
+        ? 'inherit'
+        : ['pipe', config.stdout ?? 'pipe', config.stderr ?? 'pipe']
+    );
+  }
   if (isInteractive) {
     return cp.spawn(argv[0], argv.slice(1), {
       cwd,
       env,
       shell,
+      detached: config.cleanupWorkers,
       stdio: 'inherit',
     });
   }
@@ -168,7 +183,12 @@ function spawnChild(argv, config) {
   // Make sure we never try to spawn from a deleted/inaccessible working
   // directory, which would make the OS-level spawn fail (issue #44).
   config = { ...config, cwd: resolveSpawnCwd(config.cwd) };
-  if (isBun && config.isInteractive && !config.shell) {
+  if (
+    isBun &&
+    config.isInteractive &&
+    !config.shell &&
+    !config.cleanupWorkers
+  ) {
     trace('ProcessRunner', () => 'spawnBun: Using inherited terminal stdio');
     return Bun.spawn(argv, {
       cwd: config.cwd,
@@ -749,6 +769,7 @@ async function executeChildProcess(runner, argv, config) {
   });
   runner._pid = runner._child?.pid; // recorded before _cleanup() drops `child`
   if (runner._child) {
+    runner._child[ownedLeader] = runner.options.cleanupWorkers;
     trackChildExit(runner, runner._child, !inheritsProcessGroup(config));
   }
 
@@ -865,7 +886,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       if ('processGroup' in options) {
         validateProcessGroup(options.processGroup);
       }
-      this.options = { ...this.options, ...options };
+      const merged = { ...this.options, ...options };
+      validateWorkerOwnership(merged);
+      this.options = merged;
       if ('processGroup' in options || 'interruption' in options) {
         this._updateSigintForwarding();
       }
@@ -932,6 +955,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
     this.started = true;
     this._mode = 'async';
     try {
+      validateWorkerOwnership(this.options);
       setupExternalAbortSignal(this);
       this._effectiveCwd = this.options.cwd;
       this._effectiveEnv = effectiveEnv(this);
@@ -1032,6 +1056,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         stdin,
         isInteractive,
         shell: shellArgv,
+        cleanupWorkers: this.options.cleanupWorkers,
         windowsDetached: this.options.windowsDetached,
         processGroup: this.options.processGroup,
       });
@@ -1269,6 +1294,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       );
     }
 
+    if (this.options.cleanupWorkers) {
+      throw new TypeError('cleanupWorkers requires asynchronous execution');
+    }
     this.started = true;
     this._mode = 'sync';
     if (this.options.detached) {

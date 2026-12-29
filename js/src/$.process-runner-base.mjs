@@ -17,6 +17,7 @@ import {
 } from './$.process-runner-timeout.mjs';
 import { releaseChildListeners } from './$.process-runner-exit-wait.mjs';
 
+import { validateWorkerOwnership } from './$.process-runner-workers.mjs';
 import { inheritsProcessGroup } from './$.process-context.mjs';
 
 const isBun = typeof globalThis.Bun !== 'undefined';
@@ -357,6 +358,7 @@ class ProcessRunner extends StreamEmitter {
     validateInterruption(this.options.interruption);
     validateWindowsDetached(this.options.windowsDetached);
     validateProcessGroup(this.options.processGroup);
+    validateWorkerOwnership(this.options);
 
     this.outChunks = this.options.capture ? [] : null;
     this.errChunks = this.options.capture ? [] : null;

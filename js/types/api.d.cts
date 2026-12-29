@@ -80,6 +80,8 @@ export interface ProcessOptions {
    * Default: 'auto'. Ignored for fire-and-forget commands.
    */
   processGroup?: 'auto' | 'inherit';
+  /** Stop workers in the async command's private POSIX group or Windows job when its leader exits. Default: false. */
+  cleanupWorkers?: boolean;
   /**
    * Windows only: the native `detached` spawn flag for piped commands. By
    * default an executable started directly is detached (so `detach()` can

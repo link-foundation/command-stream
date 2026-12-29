@@ -1,6 +1,7 @@
 // ProcessRunner stream and kill methods - streaming and process termination
 // Part of the modular ProcessRunner architecture
 
+import { ownedLeader } from './$.process-runner-workers.mjs';
 import { inheritsProcessGroup } from './$.process-context.mjs';
 import { spawnSync } from 'node:child_process';
 import { trace } from './$.trace.mjs';
@@ -124,6 +125,12 @@ function scheduleForcefulEscalation(
   child
 ) {
   const timer = setTimeout(() => {
+    if (
+      child[ownedLeader] &&
+      (Number.isInteger(child.exitCode) || child.signalCode)
+    ) {
+      return;
+    }
     const alive = signalGroup
       ? processIsAlive(pid) || processIsAlive(-pid)
       : !Number.isInteger(child.exitCode) &&
@@ -164,7 +171,10 @@ function signalChildProcess(
 ) {
   const runtime = isBun ? 'Bun' : 'Node';
   const pid = child.pid;
-  if (!signalGroup && (Number.isInteger(child.exitCode) || child.signalCode)) {
+  if (
+    (!signalGroup || child[ownedLeader]) &&
+    (Number.isInteger(child.exitCode) || child.signalCode)
+  ) {
     return false;
   }
   trace(

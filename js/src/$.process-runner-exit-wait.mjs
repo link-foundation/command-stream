@@ -185,9 +185,29 @@ async function waitForProcessGroup(promise, pid) {
   return status;
 }
 
-function processExitSource(promise, pid, running) {
-  // Only an interrupted command waits for its whole process group: after a
-  // normal exit, background daemons it left behind are not part of the exit.
+function processExitSource(runner, promise, pid, running) {
+  // Act on native exit, before waiting for EOF or a call to waitForExit().
+  // Never target the parent group, a detached handoff or an individual PID.
+  if (
+    runner.options.cleanupWorkers &&
+    pid > 0 &&
+    process.platform !== 'win32'
+  ) {
+    const cleanup = promise.then((status) => {
+      try {
+        process.kill(-pid, 'SIGKILL');
+        trace('ProcessRunner', () => `Stopped owned worker group ${pid}`);
+      } catch (error) {
+        if (error.code !== 'ESRCH') {
+          throw error;
+        }
+      }
+      return waitForProcessGroup(Promise.resolve(status), pid);
+    });
+    // waitForExit() reports any OS error, even when called after cleanup.
+    cleanup.catch((error) => trace('ProcessRunner', () => error.message));
+    return { wait: () => cleanup, running };
+  }
   let groupExit;
   return {
     wait: (interrupted) =>
@@ -210,6 +230,7 @@ export function trackChildExit(runner, child, signalGroup = true) {
   addExitSource(
     runner,
     processExitSource(
+      runner,
       observeChildExit(child),
       signalGroup ? child?.pid : undefined,
       () => !child?.[OBSERVATION]?.settled
@@ -237,7 +258,7 @@ export function trackStatusExit(runner, status, pid) {
   );
   addExitSource(
     runner,
-    processExitSource(promise, pid, () => !settled)
+    processExitSource(runner, promise, pid, () => !settled)
   );
 }
 
