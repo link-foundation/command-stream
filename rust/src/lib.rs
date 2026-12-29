@@ -245,6 +245,8 @@ pub struct ProcessRunner {
     options: RunOptions,
     child: Option<Child>,
     cleanup_workers: bool,
+    #[cfg(unix)]
+    owned_escalations: tokio::task::JoinSet<()>,
     stdin_bytes: Vec<u8>,
     /// Process id of the spawned child, recorded at spawn time. `run()` takes
     /// the child in order to await it, so reading the id from it only works
@@ -327,6 +329,8 @@ impl ProcessRunner {
             options,
             child: None,
             cleanup_workers: false,
+            #[cfg(unix)]
+            owned_escalations: tokio::task::JoinSet::new(),
             stdin_bytes: Vec::new(),
             pid: None,
             result: None,
@@ -633,8 +637,10 @@ impl ProcessRunner {
             let pid = self.pid;
             let reap = async {
                 let (status, timed_out) = process_stop::bounded(child.wait(), deadline, plan).await;
+                #[cfg(unix)]
+                self.owned_escalations.abort_all();
                 let status = status.transpose()?;
-                worker_lifetime::finish(pid)?;
+                worker_lifetime::finish(pid).await?;
                 Ok::<_, Error>((status, timed_out))
             };
             tokio::pin!(drain, reap);
@@ -705,7 +711,9 @@ impl ProcessRunner {
             let _ = child.start_kill();
             let _ = child.wait().await;
             if self.cleanup_workers {
-                worker_lifetime::finish(self.pid)?;
+                #[cfg(unix)]
+                self.owned_escalations.abort_all();
+                worker_lifetime::finish(self.pid).await?;
             }
             return Err(error.into());
         }

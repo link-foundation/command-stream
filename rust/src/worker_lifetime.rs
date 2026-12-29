@@ -19,14 +19,27 @@ pub(crate) fn configure(cmd: &mut Command, shared: bool) -> Result<()> {
 
 /// Only the private group can still belong to us after reaping the leader.
 /// Never signal a positive, potentially reused pid here.
-pub(crate) fn finish(pid: Option<u32>) -> Result<()> {
+pub(crate) async fn finish(pid: Option<u32>) -> Result<()> {
     crate::trace::trace_lazy("ProcessRunner", || format!("Closing worker group {pid:?}"));
     #[cfg(unix)]
     if let Some(id) = pid {
         use nix::sys::signal::{killpg, Signal};
         use nix::unistd::Pid;
-        match killpg(Pid::from_raw(id as i32), Signal::SIGKILL) {
+        let group = Pid::from_raw(id as i32);
+        match killpg(group, Signal::SIGKILL) {
             Ok(()) | Err(nix::errno::Errno::ESRCH) => {}
+            #[cfg(target_os = "macos")]
+            Err(nix::errno::Errno::EPERM) => {
+                // XNU also reports EPERM for a group of zombies after
+                // cancellation. Probe for disappearance without signalling again.
+                for _ in 0..10 {
+                    tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+                    if killpg(group, None) == Err(nix::errno::Errno::ESRCH) {
+                        return Ok(());
+                    }
+                }
+                return Err(std::io::Error::from(nix::errno::Errno::EPERM).into());
+            }
             Err(error) => return Err(std::io::Error::from(error).into()),
         }
     }

@@ -98,15 +98,17 @@ impl ProcessRunner {
             // Otherwise escalate in the background so the child keeps its grace
             // period without blocking the caller, which may not be inside an
             // await point.
-            tokio::spawn(async move {
+            let escalate = async move {
                 tokio::time::sleep(std::time::Duration::from_millis(grace)).await;
-                // Best effort: if the child already exited on the first signal
-                // this delivery simply fails, and the pid has not been reused
-                // because the `Child` handle above has not reaped it yet. That
-                // unreaped leader is also what keeps the group id alive, so the
-                // group delivery still reaches a grandchild that outlived it.
                 signal::send_signal_to_process(pid, "SIGKILL", delivery);
-            });
+            };
+            if self.cleanup_workers {
+                // Reaping the leader closes the group immediately. Cancel
+                // pending timers there so they cannot target a reused pid.
+                self.owned_escalations.spawn(escalate);
+            } else {
+                tokio::spawn(escalate);
+            }
 
             Ok(())
         }

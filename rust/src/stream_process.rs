@@ -237,7 +237,7 @@ pub(crate) async fn run_streaming_process(
             let group = owned_group.pid;
             owned_group.disarm();
             if cleanup_workers {
-                crate::worker_lifetime::finish(group)?;
+                crate::worker_lifetime::finish(group).await?;
             }
             #[cfg(unix)]
             {
