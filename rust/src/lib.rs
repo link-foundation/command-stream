@@ -161,7 +161,9 @@ where
     let Some(mut reader) = reader else {
         return Ok(());
     };
-    let mut buffer = [0_u8; 8192];
+    // Keep the read buffer out of the future. Joining several commands
+    // otherwise puts two large buffers per command on the executor stack.
+    let mut buffer = vec![0_u8; 8192];
 
     loop {
         let count = reader.read(&mut buffer).await?;
