@@ -633,8 +633,12 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       ...(signal && { signal }),
     });
 
-    this.finish(result);
-    throwErrexitError(result, globalShellSettings);
+    // The enclosing sequence may still have commands to run. Only finalize
+    // here if an error will prevent the caller from returning the result.
+    if (this._captureError || (globalShellSettings.errexit && code !== 0)) {
+      this.finish(result);
+      throwErrexitError(result, globalShellSettings);
+    }
     return result;
   };
 

@@ -211,3 +211,34 @@ test('ignored output cannot be reported as complete', async () => {
   assert.equal(result.captureStatus.stdout, 'incomplete');
   assert.equal(result.captureStatus.stderr, 'complete');
 });
+
+test(
+  'a pipeline inside a sequence does not finalize capture or exit early',
+  { skip: process.platform === 'win32' },
+  async () => {
+    const runner = new ProcessRunner(
+      {
+        mode: 'shell',
+        command: 'printf ab; printf cd | cat; printf ef; exit 7',
+      },
+      { mirror: false, captureLimit: 5, stdin: 'ignore' }
+    );
+    const chunks = [];
+    await collect(runner, chunks);
+    const result = await runner;
+    assert.equal(result.code, 7);
+    assert.equal(await result.text(), 'abcde');
+    assert.equal(result.captureStatus.stdout, 'truncated');
+    assert.deepEqual(
+      chunks.filter((c) => c.type === 'exit').map((c) => c.code),
+      [7]
+    );
+    assert.equal(
+      chunks
+        .filter((c) => c.type === 'stdout')
+        .map((c) => c.data)
+        .join(''),
+      'abcdef'
+    );
+  }
+);
