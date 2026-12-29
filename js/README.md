@@ -1039,57 +1039,12 @@ for await (const chunk of build.stream()) {
 }
 ```
 
-Breaking the loop or calling `build.kill()` also stops the active nested
-command. For guidance on system-shell fallback, programmatic pipelines,
-producer-side buffering, and patterns to avoid, see
-[Real-time Streaming in Best Practices](BEST-PRACTICES.md#real-time-streaming).
+Breaking the loop or calling `build.kill()` also stops the active nested command.
+See [Real-time Streaming](BEST-PRACTICES.md#real-time-streaming) for system-shell fallback, programmatic pipelines and producer buffering.
+For large outputs, [disable or limit capture](BEST-PRACTICES.md#stream-only-and-bounded-capture).
 
-The iterator terminates as soon as the process exits, even if a grandchild keeps
-the stdout/stderr pipe open (e.g. `sh -c 'background-task & echo done'`). Any
-output still buffered is drained within a short grace period (the `exitPumpGrace`
-option, default `100`ms) before the lingering reads are aborted, so the loop
-never hangs waiting on a pipe the command itself is no longer using.
-
-#### Stream-only and bounded capture
-
-Iteration still captures output by default. For a continuous or high-volume
-producer, use `capture: false` to skip the result buffers. Set `mirror: false`
-to keep the library from also printing each chunk.
-
-```javascript
-import { command } from 'command-stream';
-
-const runner = command(process.execPath, ['-e', 'console.log("ready")'], {
-  capture: false,
-  mirror: false,
-  stdin: 'ignore',
-}).runner();
-
-for await (const chunk of runner.stream()) {
-  if (chunk.type === 'stdout') process.stdout.write(chunk.data);
-}
-```
-
-To retain a prefix, use for example `{ capture: true, captureLimit: 65536 }`.
-The limit is a nonnegative integer in bytes per stream (stdout, stderr and
-recorded stdin). Zero retains no bytes. An unfinished UTF-8 character at the
-cutoff is omitted. The child keeps running and live chunks still carry the
-full output. The iterator's `highWaterMark` and `highWaterBytes` control its
-queue separately. The cap applies to result snapshots. Synchronous spawn,
-virtual handlers and programmatic `.pipe()` can still buffer intermediate data.
-
-With a limit, check `result.captureStatus.stdout`, `.stderr` and `.stdin`
-before using captured text. Each recorded stream is `complete`, `truncated`
-at the limit, `incomplete` after interrupted collection, or `failed` on a
-capture error. The exit chunk includes the same status when available.
-Without a limit, capture remains unbounded and successful results omit this field.
-
-If concatenation or decoding fails, the iterator drains queued data and throws
-one `CaptureError` in place of its exit chunk. Awaiting the runner rejects with
-the same error. Inspect `error.stream`, `error.cause` and `error.result`.
-The result and the runner's single exit event preserve the process code and
-signal. The failed field is undefined. Other streams remain available.
-Ordinary nonzero exits still resolve unless `errexit` is enabled.
+If a grandchild holds a pipe open after exit, the iterator drains buffered
+output for up to `exitPumpGrace` (default 100 ms) and aborts lingering reads.
 
 #### Stopping the process from inside the loop
 
@@ -1815,8 +1770,8 @@ As with any shell-enabled process, pass only trusted `file` and `args` values; s
 
 - `mirror: boolean` - Whether to pipe output to terminal in real-time
 - `capture: boolean` - Whether to capture output in the result object
-- `captureLimit: number` - Maximum bytes retained per stream, unlimited by default. See [Stream-only and bounded capture](#stream-only-and-bounded-capture)
-- `cleanupWorkers: boolean` - Stop owned workers when an async command exits. Defaults to false. See [Worker lifetime](#worker-lifetime)
+- `captureLimit: number` - Maximum bytes retained per stream, unlimited by default. See [Stream-only and bounded capture](BEST-PRACTICES.md#stream-only-and-bounded-capture)
+- `cleanupWorkers: boolean` - Stop owned workers when an async command exits. Defaults to false. See [Worker lifetime](BEST-PRACTICES.md#worker-lifetime)
 - `stdin: 'inherit' | 'ignore' | string | Buffer` - How to handle stdin
 - `interactive: boolean` - Enable TTY forwarding for interactive commands (requires `stdin: 'inherit'` and TTY environment)
 - `interruption: 'managed' | 'caller'` - Choose who handles interruption. See [Caller-owned interruption](#caller-owned-interruption)
@@ -2199,10 +2154,8 @@ await runner; // { code: 143, ... } - the cancellation result
 const exit = await runner.waitForExit(); // { code: 0, signal: null }
 ```
 
-Call `runner.detach()` after the child has spawned to unref the process and its
-pipes and stop automatic interruption. It returns `true` for a live child,
-including on repeated calls. It returns `false` before a native child exists,
-for in-process commands, and after the child exits. Output and exit
+Call `runner.detach()` to unref the process and pipes and stop automatic interruption.
+It returns `true` on every call with a live native child and `false` otherwise. Output and exit
 observation continue while the parent is running. An unreferenced child and a
 pending promise alone do not keep the parent alive. The pipes close if the
 parent exits, so a child intended to survive should tolerate closed stdio.
@@ -2210,30 +2163,6 @@ For a Windows handoff that must outlive the supervisor, launch the executable
 directly with the default `windowsDetached`. `cmd.exe` starts in its regular
 console mode so it can pass the pipes to commands it launches. `detach()` still unreferences the runner's handles
 while that shell remains tied to the supervisor by Windows.
-
-#### Worker lifetime
-
-By default a launcher can exit and leave a daemon running. When the launcher
-and its workers belong to one task, pass `cleanupWorkers: true` before
-starting it. The runner stops remaining workers on success, nonzero exit,
-timeout and cancellation, including workers holding output pipes open.
-Use `await runner.waitForExit()` before releasing shared resources.
-A shared `AbortSignal` can be reused across runs. Each runner removes its
-listener on completion, startup failure or cancellation.
-
-On POSIX each native stage leads a private group. When its leader exits the
-runner sends SIGKILL to the remaining group and waits for it to empty in
-`waitForExit()`. A worker that creates an independent session or process
-group needs separate coordination. On Windows an attached Windows PowerShell
-supervisor joins a private kill-on-close job before launching the command.
-The observed PID belongs to the supervisor, which forwards the command's
-exit code. This mode requires PowerShell with Add-Type support and permission
-to create a job. It takes precedence over `windowsDetached`.
-
-Worker ownership requires async execution and is incompatible with
-`processGroup: 'inherit'` and fire-and-forget `detached: true`. Calling
-`detach()` on a running child only unreferences handles and does not release
-its workers from the group or job.
 
 #### Detached commands
 
@@ -2379,10 +2308,8 @@ const asyncCmd = $`long-running-server`
   .start(); // Events fire in real-time
 
 // ✅ Use .stream() for processing large outputs efficiently
-for await (const chunk of $({
-  capture: false,
-  mirror: false,
-})`generate-big-file`.stream()) {
+const live = $({ capture: false, mirror: false });
+for await (const chunk of live`generate-big-file`.stream()) {
   processChunkInRealTime(chunk);
 } // Memory efficient - processes chunks as they arrive
 
@@ -2406,10 +2333,8 @@ $`deployment-script`
 
 ```javascript
 // 🚀 Memory Efficient: For large outputs, use streaming
-for await (const chunk of $({
-  capture: false,
-  mirror: false,
-})`cat huge-file.log`.stream()) {
+const live = $({ capture: false, mirror: false });
+for await (const chunk of live`cat huge-file.log`.stream()) {
   processChunk(chunk); // Processes incrementally
 }
 
