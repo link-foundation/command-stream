@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.0
+
+### Minor Changes
+
+- 4b80f49: Add opt-in worker cleanup and per-stream capture limits to ProcessRunner. Release shared abort listeners on settlement and preserve child exit status when capture fails during streaming.
+
 ## 4.0.3
 
 ### Patch Changes
