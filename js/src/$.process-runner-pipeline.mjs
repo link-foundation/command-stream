@@ -1,3 +1,4 @@
+import { Capture, CaptureError } from './$.process-runner-capture.mjs';
 import {
   isCommandIterable,
   createGeneratorStage,
@@ -155,7 +156,7 @@ function collectStderrAsync(runner, proc, isLast, collector) {
     for await (const chunk of proc.stderr) {
       const buf = Buffer.from(chunk);
       if (runner.options.capture) {
-        collector.stderr += buf.toString();
+        collector.append('stderr', buf);
       }
       if (isLast) {
         if (runner.options.mirror) {
@@ -344,14 +345,13 @@ function spawnShellCommand(
  * Collect last command stdout
  * @param {object} runner - ProcessRunner
  * @param {object} proc - Process
- * @returns {Promise<string>} Output string
+ * @param {Capture} collector - Pipeline result buffers
  */
-async function collectFinalStdout(runner, proc) {
-  const chunks = [];
+async function collectFinalStdout(runner, proc, collector) {
   for await (const chunk of proc.stdout) {
     const buf = Buffer.from(chunk);
     if (runner.options.capture) {
-      chunks.push(buf);
+      collector.append('stdout', buf);
     }
     if (runner.options.mirror) {
       safeWrite(process.stdout, buf);
@@ -359,7 +359,6 @@ async function collectFinalStdout(runner, proc) {
     runner._emitProcessedData('stdout', buf);
     await runner._waitForStreamCapacity();
   }
-  return Buffer.concat(chunks).toString('utf8');
 }
 
 async function emitVirtualStage(runner, result) {
@@ -388,7 +387,7 @@ async function virtualPipelineStage(
   const args = getArgValues(command.args);
   const result = await handler(virtualContext(runner, args, data));
   if (isCommandIterable(result)) {
-    const stage = createGeneratorStage(result, runner, last);
+    const stage = createGeneratorStage(result, runner, last, collector);
     if (last) {
       for await (const _chunk of stage.stream) {
         /* stage emits while pulled */
@@ -397,20 +396,19 @@ async function virtualPipelineStage(
     return {
       stream: stage.stream,
       code: stage.done,
-      output: last ? stage.output() : '',
     };
   }
   applyVirtualProcessContext(runner, result);
   if (result.stderr && runner.options.capture) {
-    collector.stderr += result.stderr;
+    collector.append('stderr', result.stderr);
   }
   if (last) {
+    collector.append('stdout', result.stdout);
     await emitVirtualStage(runner, result);
   }
   return {
     stream: createStringStream(result.stdout || ''),
     code: result.code ?? 0,
-    output: result.stdout || '',
   };
 }
 
@@ -458,6 +456,47 @@ function nativePipelineStage(runner, command, input, last, collector, pumps) {
     }
   }
   return proc;
+}
+
+function configureSource(source, { processGroup, cleanupWorkers }) {
+  if (cleanupWorkers && source.started && !source.options.cleanupWorkers) {
+    throw new Error(
+      'cleanupWorkers must be configured before starting the source'
+    );
+  }
+  if (!source.started) {
+    source.options = { ...source.options, processGroup, cleanupWorkers };
+
+    source._updateSigintForwarding();
+  }
+}
+
+function combinePipelineResults(runner, sourceResult, destResult) {
+  const collector = new Capture(runner.options);
+  collector.append(
+    'stdout',
+    destResult.stdout,
+    destResult.captureStatus?.stdout
+  );
+  collector.append(
+    'stderr',
+    sourceResult.stderr,
+    sourceResult.captureStatus?.stderr
+  );
+  collector.append(
+    'stderr',
+    destResult.stderr,
+    destResult.captureStatus?.stderr
+  );
+  collector.append(
+    'stdin',
+    sourceResult.stdin,
+    sourceResult.captureStatus?.stdin
+  );
+  return collector.result(runner, {
+    code: destResult.code,
+    signal: destResult.signal,
+  });
 }
 
 /**
@@ -512,8 +551,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     );
 
     let currentInputStream = createInitialInputStream(this.options);
-    let finalOutput = '';
-    const collector = { stderr: '' };
+    const collector = new Capture(this.options);
     const pumps = [];
     const stageCodes = [];
 
@@ -537,9 +575,6 @@ export function attachPipelineMethods(ProcessRunner, deps) {
         );
         currentInputStream = stage.stream;
         stageCodes.push(stage.code);
-        if (isLastCommand) {
-          finalOutput = stage.output;
-        }
       } else {
         const proc = nativePipelineStage(
           this,
@@ -552,7 +587,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
         currentInputStream = proc.stdout;
         stageCodes.push(proc.exited);
         if (isLastCommand) {
-          finalOutput = await collectFinalStdout(this, proc);
+          await collectFinalStdout(this, proc, collector);
         }
       }
     }
@@ -560,11 +595,9 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     const exitCodes = await Promise.all(stageCodes);
     await Promise.all(pumps);
 
-    const result = createResult({
+    collector.append('stdin', getStdinString(this.options));
+    const result = collector.result(this, {
       code: pipelineExitCode(exitCodes, globalShellSettings),
-      stdout: this.options.capture ? finalOutput : undefined,
-      stderr: this.options.capture ? collector.stderr : undefined,
-      stdin: this.options.capture ? getStdinString(this.options) : undefined,
     });
 
     this.finish(result);
@@ -629,16 +662,7 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       trace('ProcessRunner', () => 'Executing source command');
       trackRunnerExit(this, source);
       const { processGroup, cleanupWorkers } = this.options;
-      if (cleanupWorkers && source.started && !source.options.cleanupWorkers) {
-        throw new Error(
-          'cleanupWorkers must be configured before starting the source'
-        );
-      }
-      if (!source.started) {
-        source.options = { ...source.options, processGroup, cleanupWorkers };
-
-        source._updateSigintForwarding();
-      }
+      configureSource(source, this.options);
       const sourceResult = await source._startAsync();
 
       if (this._cancelled || sourceResult.code !== 0) {
@@ -662,6 +686,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
         ...destination.options,
         processGroup: destination.options.processGroup ?? processGroup,
         cleanupWorkers: cleanupWorkers || destination.options.cleanupWorkers,
+        captureLimit:
+          destination.options.captureLimit ?? this.options.captureLimit,
         stdin: sourceResult.stdout,
       });
       this._activeNestedRunner = destWithStdin;
@@ -686,13 +712,11 @@ export function attachPipelineMethods(ProcessRunner, deps) {
           )}`
       );
 
-      return createResult({
-        code: destResult.code,
-        stdout: destResult.stdout,
-        stderr: sourceResult.stderr + destResult.stderr,
-        stdin: sourceResult.stdin,
-      });
+      return combinePipelineResults(this, sourceResult, destResult);
     } catch (error) {
+      if (error instanceof CaptureError) {
+        throw error;
+      }
       const result = createResult({
         code: error.code ?? 1,
         stdout: '',

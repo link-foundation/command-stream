@@ -1,3 +1,4 @@
+import { resetCapture } from './$.process-runner-capture.mjs';
 // ProcessRunner base class - core constructor, properties, and lifecycle methods
 // Part of the modular ProcessRunner architecture
 
@@ -79,7 +80,7 @@ function trackStdinWrites(runner, stream) {
       runner.inChunks
     ) {
       const encoding = typeof args[0] === 'string' ? args[0] : 'utf8';
-      runner.inChunks.push(Buffer.from(chunk, encoding));
+      runner._capture.append('stdin', Buffer.from(chunk, encoding));
     }
   };
   const write = stream.write;
@@ -360,12 +361,7 @@ class ProcessRunner extends StreamEmitter {
     validateProcessGroup(this.options.processGroup);
     validateWorkerOwnership(this.options);
 
-    this.outChunks = this.options.capture ? [] : null;
-    this.errChunks = this.options.capture ? [] : null;
-    // Capture stdin when it is actually written. Pre-populating this array
-    // duplicates explicit string/Buffer input when handleStdin() records the
-    // same bytes during execution.
-    this.inChunks = [];
+    resetCapture(this);
 
     this.result = null;
     this._child = null;
@@ -511,7 +507,7 @@ class ProcessRunner extends StreamEmitter {
         stdin: 'pipe',
         stdout: 'pipe',
         stderr: 'pipe',
-      });
+      }).catch(() => {});
     }
   }
 
@@ -599,6 +595,24 @@ class ProcessRunner extends StreamEmitter {
     };
   }
 
+  _finishCapture(result) {
+    if (
+      this._cancelled &&
+      this.options.capture &&
+      this.options.captureLimit !== undefined
+    ) {
+      result.captureStatus = {
+        stdout: 'incomplete',
+        stderr: 'incomplete',
+        stdin: 'incomplete',
+      };
+    }
+    if (this._captureError) {
+      this._captureError.result = result;
+      this._captureError.exitCode = result.code;
+    }
+  }
+
   // Centralized method to properly finish a process with correct event emission order
   finish(result) {
     // Ensure `exitCode` is always available as an alias for `code` (issue #36).
@@ -642,6 +656,7 @@ class ProcessRunner extends StreamEmitter {
       return this.result || result;
     }
 
+    this._finishCapture(result);
     this.result = result;
     trace('ProcessRunner', () => `Result stored, about to emit events`);
 
@@ -659,6 +674,9 @@ class ProcessRunner extends StreamEmitter {
 
     this._cleanup();
     trace('ProcessRunner', () => `Cleanup completed`);
+    if (this._captureError) {
+      throw this._captureError;
+    }
 
     return result;
   }

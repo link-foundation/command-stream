@@ -1,3 +1,4 @@
+import { Capture } from './$.process-runner-capture.mjs';
 // ProcessRunner orchestration methods - sequence, subshell, simple command, and pipe
 // Part of the modular ProcessRunner architecture
 
@@ -143,8 +144,7 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
     );
 
     let lastResult = { code: 0, stdout: '', stderr: '' };
-    let combinedStdout = '';
-    let combinedStderr = '';
+    const collector = new Capture(this.options);
 
     for (let i = 0; i < sequence.commands.length; i++) {
       if (this._cancelled) {
@@ -176,18 +176,19 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       }
 
       lastResult = await executeCommand(this, command);
-      combinedStdout += lastResult.stdout;
-      combinedStderr += lastResult.stderr;
+      for (const stream of ['stdout', 'stderr']) {
+        collector.append(
+          stream,
+          lastResult[stream],
+          lastResult.captureStatus?.[stream]
+        );
+      }
     }
 
-    return {
+    return collector.result(this, {
       code: lastResult.code,
-      stdout: combinedStdout,
-      stderr: combinedStderr,
-      text() {
-        return Promise.resolve(combinedStdout);
-      },
-    };
+      signal: lastResult.signal,
+    });
   };
 
   ProcessRunner.prototype._runSimpleCommand = async function (command) {

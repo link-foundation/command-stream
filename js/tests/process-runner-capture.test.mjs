@@ -1,0 +1,194 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { command, ProcessRunner } from '../src/process-runner.mjs';
+
+function run(source, options) {
+  return command(process.execPath, ['-e', source], {
+    stdin: 'ignore',
+    ...options,
+  }).runner();
+}
+
+// Reproduce #276 with a few bytes, without allocating a huge string. Only
+// intercept this fixture's capture buffer and always restore the method.
+async function failCapture(callback) {
+  const concat = Buffer.concat;
+  Buffer.concat = function (chunks, ...args) {
+    if (chunks[0]?.toString() === 'stream-test') {
+      throw Object.assign(new Error('simulated oversized capture'), {
+        code: 'ERR_STRING_TOO_LONG',
+      });
+    }
+    return concat.call(this, chunks, ...args);
+  };
+  try {
+    await callback();
+  } finally {
+    Buffer.concat = concat;
+  }
+}
+
+async function collect(runner, chunks) {
+  for await (const chunk of runner.stream()) {
+    chunks.push(chunk);
+  }
+}
+
+for (const [stream, code, options] of [
+  ['stdout', 0, {}],
+  ['stderr', 7, { capture: true }],
+]) {
+  test(`failed ${stream} capture preserves child exit ${code}`, async () => {
+    await failCapture(async () => {
+      const other = stream === 'stdout' ? 'stderr' : 'stdout';
+      const runner = run(
+        `process.${stream}.write('stream-test'); process.${other}.write('ok'); process.exitCode = ${code}`,
+        options
+      );
+      const exits = [];
+      runner.on('exit', (status, signal) =>
+        exits.push({ code: status, signal })
+      );
+      const chunks = [];
+      const iteration = collect(runner, chunks);
+      const awaited = code ? runner.catch((error) => error) : null;
+      let failure;
+      await assert.rejects(iteration, (error) => {
+        failure = error;
+        return error.code === 'ERR_STRING_TOO_LONG';
+      });
+      assert.equal(failure.stream, stream);
+      assert.equal(failure.result, runner.result);
+      assert.equal(failure.exitCode, code);
+      assert.equal(runner.result.code, code);
+      assert.equal(runner.result.signal, null);
+      assert.equal(runner.result[stream], undefined);
+      assert.equal(runner.result[other], 'ok');
+      assert.equal(runner.result.captureStatus[stream], 'failed');
+      assert.deepEqual(exits, [{ code, signal: null }]);
+      assert.equal(
+        chunks.some((chunk) => chunk.type === 'exit'),
+        false
+      );
+      assert.equal(
+        chunks.find((chunk) => chunk.type === stream).data.toString(),
+        'stream-test'
+      );
+      if (awaited) {
+        assert.equal(await awaited, failure);
+      }
+      // Let an unhandled internal rejection reach the test harness first.
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.deepEqual(await runner.waitForExit(), { code, signal: null });
+    });
+  });
+}
+
+test('stream-only operation does not concatenate captured output', async () => {
+  await failCapture(async () => {
+    const runner = run("process.stdout.write('stream-test')", {
+      capture: false,
+    });
+    const chunks = [];
+    await collect(runner, chunks);
+    assert.deepEqual(
+      chunks.map((c) => c.type),
+      ['stdout', 'exit']
+    );
+    assert.equal(chunks[1].code, 0);
+    assert.equal((await runner).stdout, undefined);
+  });
+});
+
+test('limits are independent byte ceilings and preserve the full live stream', async () => {
+  const runner = run(
+    "process.stdout.write('éabc'); process.stderr.write('xyz'); process.exitCode = 9",
+    { captureLimit: 3, stdin: 'input' }
+  );
+  const chunks = [];
+  await collect(runner, chunks);
+  const result = await runner;
+  assert.equal(result.code, 9);
+  assert.equal(await result.text(), 'éa');
+  assert.equal(String(result.stderr), 'xyz');
+  assert.equal(String(result.stdin), 'inp');
+  assert.deepEqual(result.captureStatus, {
+    stdout: 'truncated',
+    stderr: 'complete',
+    stdin: 'truncated',
+  });
+  assert.equal(chunks.find((c) => c.type === 'stdout').data.toString(), 'éabc');
+  assert.deepEqual(chunks.at(-1).captureStatus, result.captureStatus);
+  assert.equal(Buffer.concat(runner.outChunks).length, 3);
+});
+
+test('zero ceiling, split UTF-8 and invalid limits', async () => {
+  for (const captureLimit of [0, 1]) {
+    const result = await run("process.stderr.write('é')").start({
+      captureLimit,
+    });
+    assert.equal(String(result.stderr), '');
+    assert.equal(result.captureStatus.stderr, 'truncated');
+    assert.equal(result.captureStatus.stdout, 'complete');
+  }
+  for (const captureLimit of [-1, NaN, Infinity, 0.5, '1']) {
+    assert.throws(() => run('', { captureLimit }), /captureLimit/);
+  }
+});
+
+for (const mode of ['abort', 'return']) {
+  test(`${mode} releases the iterator during capture`, async () => {
+    const controller = new AbortController();
+    const runner = run(
+      "process.stdout.write('stream-test'); setTimeout(() => {}, 3000)",
+      { signal: controller.signal, captureLimit: 2 }
+    );
+    const stream = runner.stream();
+    assert.equal((await stream.next()).value.type, 'stdout');
+    if (mode === 'abort') {
+      controller.abort();
+      assert.equal((await stream.next()).value.type, 'exit');
+    } else {
+      await stream.return();
+    }
+    assert.equal((await stream.next()).done, true);
+    assert.equal((await runner).signal, 'SIGTERM');
+    assert.equal(runner.result.captureStatus.stdout, 'incomplete');
+    await runner.waitForExit();
+  });
+}
+
+test(
+  'bounded capture also applies to shell pipelines and sequences',
+  { skip: process.platform === 'win32' },
+  async () => {
+    for (const text of ['printf abc | cat', 'printf ab; printf cd']) {
+      const runner = new ProcessRunner(
+        { mode: 'shell', command: text },
+        { mirror: false, captureLimit: 2, stdin: 'ignore' }
+      );
+      const result = await runner;
+      assert.equal(await result.text(), 'ab');
+      assert.equal(result.captureStatus.stdout, 'truncated');
+    }
+  }
+);
+
+test(
+  'capture failure preserves a terminating signal',
+  { skip: process.platform === 'win32' },
+  async () => {
+    await failCapture(async () => {
+      const runner = run(
+        "process.stdout.write('stream-test', () => process.kill(process.pid, 'SIGTERM'))"
+      );
+      await assert.rejects(collect(runner, []), {
+        name: 'CaptureError',
+        code: 'ERR_STRING_TOO_LONG',
+      });
+      assert.equal(runner.result.signal, 'SIGTERM');
+      assert.equal(runner.result.code, 143);
+      assert.equal((await runner.waitForExit()).signal, 'SIGTERM');
+    });
+  }
+);

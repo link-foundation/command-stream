@@ -393,6 +393,27 @@ function killRunner(runner, signal) {
   runner.finish(result);
 }
 
+// Replay completed runners. Detached startup can settle without end/exit
+// events, so also observe the promise when the iterator starts first.
+function observeStreamCompletion(runner, onExit, onEnd, ended, onError) {
+  const complete = (result) => {
+    if (!ended()) {
+      onExit(result.code, result.signal);
+      onEnd();
+    }
+  };
+  if (runner.finished && runner.result) {
+    complete(runner.result);
+  } else {
+    runner.promise?.then(complete, (error) => {
+      if (!ended()) {
+        onError(error);
+        onEnd();
+      }
+    });
+  }
+}
+
 /**
  * Attach stream and kill methods to ProcessRunner prototype
  * @param {Function} ProcessRunner - The ProcessRunner class
@@ -423,7 +444,8 @@ export function attachStreamKillMethods(ProcessRunner) {
     this._awaited = true;
 
     let buffer = [];
-    let resolve, _reject;
+    let resolve;
+    let startupError;
     let ended = false;
     let killed = false;
     const capacityWaiters = new Set();
@@ -445,7 +467,7 @@ export function attachStreamKillMethods(ProcessRunner) {
         bufferedBytes += chunkBytes(chunk);
         if (resolve) {
           resolve();
-          resolve = _reject = null;
+          resolve = null;
         }
       }
     };
@@ -456,10 +478,14 @@ export function attachStreamKillMethods(ProcessRunner) {
     // chunk is queued before the iterator drains and terminates.
     const onExit = (code, signal) => {
       if (!killed) {
-        buffer.push({ type: 'exit', code, signal });
+        const exit = { type: 'exit', code, signal };
+        if (this.result?.captureStatus) {
+          exit.captureStatus = this.result.captureStatus;
+        }
+        buffer.push(exit);
         if (resolve) {
           resolve();
-          resolve = _reject = null;
+          resolve = null;
         }
       }
     };
@@ -470,7 +496,7 @@ export function attachStreamKillMethods(ProcessRunner) {
       capacityWaiters.clear();
       if (resolve) {
         resolve();
-        resolve = _reject = null;
+        resolve = null;
       }
     };
 
@@ -485,20 +511,21 @@ export function attachStreamKillMethods(ProcessRunner) {
         this._startAsync();
       }
 
-      // A previous start(), await, or kill() may have finished before the
-      // iterator subscribed. Replay its exit status, without duplicating
-      // the exit chunk when the listeners observed completion during startup.
-      if (this.finished && !ended) {
-        onExit(this.result.code, this.result.signal);
-        onEnd();
-      }
-
-      while (!ended || buffer.length > 0) {
-        if (killed) {
-          break;
+      observeStreamCompletion(
+        this,
+        onExit,
+        onEnd,
+        () => ended,
+        (error) => {
+          startupError = error;
         }
+      );
+      while (!ended || buffer.length > 0) {
         if (buffer.length > 0) {
           const chunk = buffer.shift();
+          if (chunk.type === 'exit' && this._captureError) {
+            throw this._captureError;
+          }
           bufferedBytes -= chunkBytes(chunk);
           capacityWaiters.forEach((resolve) => resolve());
           capacityWaiters.clear();
@@ -506,11 +533,13 @@ export function attachStreamKillMethods(ProcessRunner) {
           yield chunk;
           this._streamYielding = false;
         } else if (!ended) {
-          await new Promise((res, rej) => {
+          await new Promise((res) => {
             resolve = res;
-            _reject = rej;
           });
         }
+      }
+      if (startupError) {
+        throw startupError;
       }
     } finally {
       this._streamConsumers.delete(pressure);

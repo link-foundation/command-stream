@@ -224,7 +224,7 @@ export function prepareSpawnErrorResult(runner) {
     return undefined;
   }
   if (runner.options.capture && runner.errChunks.length === 0) {
-    runner.errChunks.push(Buffer.from(runner._spawnError.message));
+    runner._capture.append('stderr', runner._spawnError.message);
   }
   return executionErrorExitCode(runner._spawnError);
 }

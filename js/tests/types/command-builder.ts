@@ -4,6 +4,8 @@ import type { StreamResult } from '../../types/index.js';
 
 const literal = command('echo', ['a b', 42, true, 4n] as const, {
   capture: true,
+  captureLimit: 128,
+  cleanupWorkers: true,
 });
 const fluent: CommandBuilder<number> = literal
   .arg('more')
