@@ -633,63 +633,43 @@ impl ProcessRunner {
             )
             .map(|_| ())
         };
-        let (collected, status) = if self.cleanup_workers {
-            // A descendant may retain a pipe. Reap and close the private
-            // group before waiting for EOF, draining concurrently throughout.
+        let (collected, status) = if self.cleanup_workers || self.cancelled {
+            // Drain concurrently during graceful shutdown. A descendant can
+            // hold either pipe open after the child exits, so reap first,
+            // close owned workers and bound the remaining drain.
             let plan = self.stop_plan();
             let deadline = if self.cancelled { None } else { self.deadline };
-            let pid = self.pid;
             let reap = async {
                 let (status, timed_out) = process_stop::bounded(child.wait(), deadline, plan).await;
-                #[cfg(unix)]
-                self.owned_escalations.abort_all();
+                self.timed_out = timed_out;
                 let status = status.transpose()?;
-                worker_lifetime::finish(pid).await?;
-                Ok::<_, Error>((status, timed_out))
+                if self.cleanup_workers {
+                    #[cfg(unix)]
+                    self.owned_escalations.abort_all();
+                    worker_lifetime::finish(self.pid).await?;
+                }
+                Ok::<_, Error>(status)
             };
             tokio::pin!(drain, reap);
-            let (collected, (status, timed_out)) = tokio::select! {
+            tokio::select! {
                 output = &mut drain => {
-                    let outcome = if output.is_ok() { reap.await? } else { (None, false) };
-                    (output, outcome)
+                    let status = if output.is_ok() { reap.await? } else { None };
+                    (output, status)
                 }
                 exit = &mut reap => {
-                    let outcome = exit?;
+                    let status = exit?;
                     let output = tokio::time::timeout(
                         std::time::Duration::from_millis(stream::DEFAULT_EXIT_PUMP_GRACE_MS),
                         &mut drain,
-                    ).await.unwrap_or(Ok(()));
-                    (output, outcome)
+                    ).await.unwrap_or_else(|_| {
+                        utils::trace_lazy("ProcessRunner", || {
+                            "Output drain timed out; retaining buffered bytes".to_string()
+                        });
+                        Ok(())
+                    });
+                    (output, status)
                 }
-            };
-            self.timed_out = timed_out;
-            (collected, status)
-        } else if self.cancelled {
-            // Keep draining while a graceful signal handler runs. After the
-            // child exits, a descendant can still retain either pipe. Like
-            // the streaming runner, bound that remaining drain; the outside
-            // buffers survive cancellation of the reader.
-            tokio::pin!(drain);
-            let mut status = None;
-            let collected = tokio::select! {
-                output = &mut drain => output,
-                child_status = child.wait() => {
-                    status = Some(child_status?);
-                    match tokio::time::timeout(
-                        std::time::Duration::from_millis(stream::DEFAULT_EXIT_PUMP_GRACE_MS),
-                        &mut drain,
-                    ).await {
-                        Ok(output) => output,
-                        Err(_) => {
-                            utils::trace_lazy("ProcessRunner", || {
-                                "Cancelled output drain timed out; retaining buffered bytes".to_string()
-                            });
-                            Ok(())
-                        }
-                    }
-                }
-            };
-            (collected, status)
+            }
         } else {
             // Drain, then reap, unless the timeout elapses first (issue #227).
             let plan = self.stop_plan();
