@@ -17,10 +17,10 @@
 //! ```cargo
 //! [dependencies]
 //! regex = "1.13.2"
-//! jiff = { version = "1.1.1", default-features = false, features = ["std"] }
+//! jiff = { version = "1.2.0", default-features = false, features = ["std"] }
 //! ureq = "3.6.1"
 //! serde = { version = "1.0.230", features = ["derive"] }
-//! serde_json = "1.0.157"
+//! serde_json = "1.0.158"
 //! ```
 
 // `rust-script --test` builds this file as a test harness, where `main` is not

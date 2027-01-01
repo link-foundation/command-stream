@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { sh } from '../src/core.mjs';
 import { command, ProcessRunner } from '../src/process-runner.mjs';
 
 function run(source, options) {
@@ -153,6 +154,7 @@ for (const mode of ['abort', 'return']) {
     }
     assert.equal((await stream.next()).done, true);
     assert.equal((await runner).signal, 'SIGTERM');
+    assert.equal(runner.result.stdout, 'st');
     assert.equal(runner.result.captureStatus.stdout, 'incomplete');
     await runner.waitForExit();
   });
@@ -240,5 +242,132 @@ test(
         .join(''),
       'abcdef'
     );
+  }
+);
+
+// #279: the parser runs printf and sleep separately. A redirect instead
+// sends the entire command to the system shell and its two output pumps.
+for (const [commandLine, stdout, stderr, captureLimit] of [
+  ['printf logged-response; sleep 3; printf late', 'logged-response', ''],
+  [
+    'printf early; printf diagnostic >&2; sleep 3; printf late',
+    'early',
+    'diagnostic',
+  ],
+  ['printf éabc; printf warning >&2; sleep 3; printf late', 'éa', 'war', 3],
+  ['printf abc; printf def | cat; sleep 3; printf late', 'abcd', '', 4],
+]) {
+  test(
+    `sh retains output before timeout: ${commandLine}`,
+    { skip: process.platform === 'win32', timeout: 5000 },
+    async () => {
+      const result = await sh(commandLine, {
+        mirror: false,
+        stdin: 'ignore',
+        timeout: 500,
+        captureLimit,
+      });
+      assert.equal(result.timedOut, true);
+      assert.equal(result.signal, 'SIGTERM');
+      assert.equal(result.code, 143);
+      assert.equal(result.exitCode, 143);
+      assert.equal(String(result.stdout), stdout);
+      assert.equal(await result.text(), stdout);
+      assert.equal(String(result.stderr), stderr);
+      if (captureLimit !== undefined) {
+        assert.equal(result.captureStatus.stdout, 'incomplete');
+      }
+    }
+  );
+}
+
+test('cancellation respects disabled and zero-byte capture', async () => {
+  for (const capture of [false, true]) {
+    const runner = run(
+      "process.stderr.write('warning'); setTimeout(() => {}, 3000)",
+      {
+        capture,
+        captureLimit: 0,
+      }
+    );
+    const stream = runner.stream();
+    assert.equal((await stream.next()).value.type, 'stderr');
+    runner.kill('SIGINT');
+    const result = await runner;
+    assert.equal(result.signal, 'SIGINT');
+    assert.equal(result.timedOut, false);
+    assert.equal(result.stdout?.toString(), capture ? '' : undefined);
+    assert.equal(result.stderr?.toString(), capture ? '' : undefined);
+    await stream.return();
+    await runner.waitForExit();
+  }
+});
+
+test('a failed capture rejects the await without throwing from kill', async () => {
+  await failCapture(async () => {
+    const runner = run(
+      "process.stdout.write('stream-test'); setTimeout(() => {}, 3000)",
+      { captureLimit: 20 }
+    );
+    const stream = runner.stream();
+    assert.equal((await stream.next()).value.type, 'stdout');
+    runner.kill();
+    await assert.rejects(stream.next(), { name: 'CaptureError' });
+    await assert.rejects(runner.start(), {
+      name: 'CaptureError',
+      exitCode: 143,
+    });
+    assert.equal(runner.result.captureStatus.stdout, 'failed');
+    assert.equal(runner.result.signal, 'SIGTERM');
+    await runner.waitForExit();
+  });
+});
+
+for (const [commandLine, expected, stdin = 'ignore'] of [
+  ['echo ready', 'ready\n'],
+  ['head -n 2', '1\n', '1\n2\n'],
+  ['echo first; printf second', 'first\nsecond'],
+  ['echo first; printf second | /bin/cat', 'first\nsecond'],
+]) {
+  test(
+    `kill during live output retains the active step: ${commandLine}`,
+    { skip: process.platform === 'win32' && commandLine.includes('printf') },
+    async () => {
+      const runner = new ProcessRunner(
+        { mode: 'shell', command: commandLine },
+        {
+          mirror: false,
+          stdin,
+        }
+      );
+      runner.on('stdout', (chunk) => {
+        if (chunk.toString() !== 'first\n') {
+          runner.kill();
+        }
+      });
+      const result = await runner;
+      assert.equal(result.signal, 'SIGTERM');
+      assert.equal(await result.text(), expected);
+      await runner.waitForExit();
+    }
+  );
+}
+
+test(
+  'a timed-out pipe keeps destination output and diagnostics from both sides',
+  { timeout: 5000 },
+  async () => {
+    const source = run(
+      "process.stdout.write('input'); process.stderr.write('one')"
+    );
+    const destination = run(
+      "process.stdout.write('output'); process.stderr.write('two'); setTimeout(() => {}, 3000)"
+    );
+    const pipe = source.pipe(destination);
+    const result = await pipe.start({ timeout: 1000 });
+    assert.equal(result.timedOut, true);
+    assert.equal(await result.text(), 'output');
+    assert.equal(String(result.stderr), 'onetwo');
+    await pipe.waitForExit();
   }
 );

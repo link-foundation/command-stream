@@ -601,11 +601,13 @@ class ProcessRunner extends StreamEmitter {
       this.options.capture &&
       this.options.captureLimit !== undefined
     ) {
-      result.captureStatus = {
-        stdout: 'incomplete',
-        stderr: 'incomplete',
-        stdin: 'incomplete',
-      };
+      const status = { ...result.captureStatus };
+      for (const stream of ['stdout', 'stderr', 'stdin']) {
+        if (status[stream] !== 'failed') {
+          status[stream] = 'incomplete';
+        }
+      }
+      result.captureStatus = status;
     }
     if (this._captureError) {
       this._captureError.result = result;
@@ -674,7 +676,7 @@ class ProcessRunner extends StreamEmitter {
 
     this._cleanup();
     trace('ProcessRunner', () => `Cleanup completed`);
-    if (this._captureError) {
+    if (this._captureError && !this._cancelled) {
       throw this._captureError;
     }
 

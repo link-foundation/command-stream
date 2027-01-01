@@ -490,6 +490,7 @@ function setupExternalAbortSignal(runner) {
 
   if (runner.finished || signal.aborted) {
     if (!runner.finished) {
+      runner._preAborted = true;
       stopForAbort(runner);
     }
     return;
@@ -939,6 +940,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
     if (mode === 'sync') {
       trace('ProcessRunner', () => `BRANCH: mode => sync`);
       if (this.options.signal?.aborted && !this.started) {
+        this._preAborted = true;
         stopForAbort(this);
         return toStreamResult(this.result);
       }
@@ -973,7 +975,13 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       return this.promise;
     }
 
-    this.promise = this._doStartAsync();
+    this.promise = this._doStartAsync().then((result) => {
+      // A timeout or abort callback cannot throw to the awaiting caller.
+      if (this._captureError) {
+        throw this._captureError;
+      }
+      return result;
+    });
     // Child/stdio getters and async iterators can start the runner without
     // awaiting it. Observe this internal promise, preserving its rejection
     // for callers of then(), start() and await.
