@@ -202,6 +202,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [3.1.1] - 2027-01-01
+
+### Changed
+
+- Update async-trait, thiserror, serde_json and jiff, and refresh the crate and benchmark lockfiles.
+
 ## [3.1.0] - 2026-12-29
 
 ### Added
