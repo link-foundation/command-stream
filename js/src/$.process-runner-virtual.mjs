@@ -1,4 +1,4 @@
-import { Capture, CaptureError } from './$.process-runner-capture.mjs';
+import { CaptureError, withCapture } from './$.process-runner-capture.mjs';
 import { commandIterator, isCommandIterable } from './$.command-output.mjs';
 // ProcessRunner virtual command methods - virtual command execution
 // Part of the modular ProcessRunner architecture
@@ -64,13 +64,15 @@ function createAbortPromise(abortController) {
  * Emit output and mirror if needed
  * @param {object} runner - ProcessRunner instance
  * @param {string} type - Output type (stdout/stderr)
- * @param {string} data - Output data
+ * @param {string|Buffer} data - Output data
+ * @param {Capture} [collector] - Current command capture
  */
-function emitOutput(runner, type, data) {
+function emitOutput(runner, type, data, collector) {
   if (!data) {
     return;
   }
   const buf = Buffer.from(data);
+  collector?.append(type, buf);
   const stream = type === 'stdout' ? process.stdout : process.stderr;
   if (runner.options.mirror) {
     safeWrite(stream, buf);
@@ -120,13 +122,12 @@ function handleVirtualError(runner, error, shellSettings, shouldFinish) {
 /**
  * Run async generator handler
  * @param {object} runner - ProcessRunner instance
- * @param {Function} handler - Generator handler
- * @param {Array} argValues - Argument values
  * @param {string} stdinData - Stdin data
+ * @param {AsyncIterable|Iterable} output - Virtual command output
+ * @param {Capture} collector - Current command capture
  * @returns {Promise<object>} Result object
  */
-async function runGeneratorHandler(runner, stdinData, output) {
-  const collector = new Capture(runner.options);
+async function runGeneratorHandler(runner, stdinData, output, collector) {
   const generator = output;
   runner._virtualGenerator = generator;
 
@@ -154,12 +155,7 @@ async function runGeneratorHandler(runner, stdinData, output) {
       done = result.done;
 
       if (!done && !runner._cancelled && !runner._streamBreaking) {
-        const buf = Buffer.from(result.value);
-        if (runner.options.capture) {
-          collector.append('stdout', buf);
-        }
-
-        emitOutput(runner, 'stdout', buf);
+        emitOutput(runner, 'stdout', result.value, collector);
         await runner._waitForStreamCapacity();
       }
     }
@@ -178,9 +174,16 @@ async function runGeneratorHandler(runner, stdinData, output) {
  * @param {Function} handler - Handler function
  * @param {Array} argValues - Argument values
  * @param {string} stdinData - Stdin data
+ * @param {Capture} collector - Current command capture
  * @returns {Promise<object>} Result object
  */
-async function runRegularHandler(runner, handler, argValues, stdinData) {
+async function runRegularHandler(
+  runner,
+  handler,
+  argValues,
+  stdinData,
+  collector
+) {
   const commandOptions = {
     cwd: effectiveCwd(runner),
     env: effectiveEnv(runner) ?? process.env,
@@ -210,11 +213,11 @@ async function runRegularHandler(runner, handler, argValues, stdinData) {
   }
 
   if (isCommandIterable(result)) {
-    return runGeneratorHandler(runner, stdinData, result);
+    return runGeneratorHandler(runner, stdinData, result, collector);
   }
 
-  emitOutput(runner, 'stdout', result.stdout);
-  emitOutput(runner, 'stderr', result.stderr);
+  emitOutput(runner, 'stdout', result.stdout, collector);
+  emitOutput(runner, 'stderr', result.stderr, collector);
   await runner._waitForStreamCapacity();
 
   result = {
@@ -226,10 +229,7 @@ async function runRegularHandler(runner, handler, argValues, stdinData) {
   };
 
   if (runner.options.captureLimit !== undefined) {
-    const collector = new Capture(runner.options);
-    for (const stream of ['stdout', 'stderr', 'stdin']) {
-      collector.append(stream, result[stream]);
-    }
+    collector.append('stdin', stdinData);
     return collector.result(runner, result);
   }
   return result;
@@ -287,11 +287,8 @@ export function attachVirtualCommandMethods(ProcessRunner, deps) {
         console.log(`${originalCommand || `${cmd} ${argValues.join(' ')}`}`);
       }
 
-      const result = await runRegularHandler(
-        this,
-        handler,
-        argValues,
-        stdinData
+      const result = await withCapture(this, (collector) =>
+        runRegularHandler(this, handler, argValues, stdinData, collector)
       );
 
       applyVirtualProcessContext(this, result);

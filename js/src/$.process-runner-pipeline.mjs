@@ -1,4 +1,8 @@
-import { Capture, CaptureError } from './$.process-runner-capture.mjs';
+import {
+  Capture,
+  CaptureError,
+  withCapture,
+} from './$.process-runner-capture.mjs';
 import {
   isCommandIterable,
   createGeneratorStage,
@@ -549,7 +553,9 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     commands
   ) {
     try {
-      return await this._runMixedStreamingPipelineStages(commands);
+      return await withCapture(this, (collector) =>
+        this._runMixedStreamingPipelineStages(commands, collector)
+      );
     } catch (error) {
       // Virtual stages (e.g. `sleep`) reject when kill() aborts them. A killed
       // pipeline reports the kill signal like a killed single command does,
@@ -568,7 +574,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
   };
 
   ProcessRunner.prototype._runMixedStreamingPipelineStages = async function (
-    commands
+    commands,
+    collector
   ) {
     trace(
       'ProcessRunner',
@@ -576,7 +583,6 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     );
 
     let currentInputStream = createInitialInputStream(this.options);
-    const collector = new Capture(this.options);
     const pumps = [];
     const stageCodes = [];
     const stages = [];

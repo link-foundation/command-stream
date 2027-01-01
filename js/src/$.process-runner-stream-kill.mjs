@@ -5,7 +5,8 @@ import { ownedLeader } from './$.process-runner-workers.mjs';
 import { inheritsProcessGroup } from './$.process-context.mjs';
 import { spawnSync } from 'node:child_process';
 import { trace } from './$.trace.mjs';
-import { createResult, getSignalExitCode } from './$.result.mjs';
+import { interruptedCapture } from './$.process-runner-capture.mjs';
+import { getSignalExitCode } from './$.result.mjs';
 import { StreamPipeline } from './stream-processing.mjs';
 import {
   recordInterruptedExit,
@@ -389,13 +390,18 @@ function killRunner(runner, signal) {
     }
   }
 
-  const result = createResult({
+  const result = interruptedCapture(runner, {
     code: getSignalExitCode(signal),
     signal,
-    stdout: '',
-    stderr: `Process killed with ${signal}`,
-    stdin: '',
   });
+  // Preserve the startup diagnostic when no command could run.
+  if (
+    runner._preAborted &&
+    result.stderr === '' &&
+    runner.options.captureLimit === undefined
+  ) {
+    result.stderr = `Process killed with ${signal}`;
+  }
   runner.finish(result);
 }
 

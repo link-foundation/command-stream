@@ -53,9 +53,25 @@ export class Capture {
     this.bytes[stream] += chunk.length;
   }
 
+  // Combine partial commands before decoding so the outer byte limit also
+  // applies across command boundaries, including a split UTF-8 character.
+  appendOutput(other) {
+    for (const stream of ['stdout', 'stderr']) {
+      for (const chunk of other[stream] ?? []) {
+        this.append(stream, chunk);
+      }
+      if (other.status[stream] === 'truncated') {
+        this.status[stream] = 'truncated';
+      }
+    }
+  }
+
   // Finalize each stream separately, after exit. One failed decode must not
   // erase another stream or be mistaken for a failed process launch.
   result(runner, fields) {
+    if (runner._cancelled && runner.finished) {
+      return runner.result;
+    }
     const result = { ...fields };
     for (const stream of Object.keys(this.status)) {
       result[stream] = undefined;
@@ -99,4 +115,40 @@ export function resetCapture(runner) {
   runner.outChunks = capture.stdout;
   runner.errChunks = capture.stderr;
   runner.inChunks = capture.stdin;
+}
+
+// A sequence retains completed steps while a nested sequence, pipeline or
+// generator collects its own output. Keep these buffers reachable until the
+// step returns, without a second copy of the live stream.
+export async function withCapture(runner, run) {
+  const collector = new Capture(runner.options);
+  const active = (runner._activeCaptures ??= []);
+  active.push(collector);
+  try {
+    return await run(collector);
+  } finally {
+    active.pop();
+  }
+}
+
+export function interruptedCapture(runner, fields) {
+  const capture = runner._capture;
+  if (capture.enabled) {
+    for (const collector of runner._activeCaptures ?? []) {
+      capture.appendOutput(collector);
+    }
+    if (runner.spec?.mode === 'pipeline') {
+      // A programmatic pipe sends the source's stdout to the destination.
+      capture.append('stderr', runner.spec.source.result?.stderr);
+    }
+    if (runner._activeNestedRunner) {
+      capture.appendOutput(runner._activeNestedRunner._capture);
+    }
+  }
+  trace(
+    'ProcessRunner',
+    () => `Interrupted capture | ${JSON.stringify(capture.bytes)}`,
+    runner
+  );
+  return capture.result(runner, fields);
 }
