@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { syncBuiltinESMExports } from 'node:module';
 import { test } from 'node:test';
+import { Capture } from '../src/$.process-runner-capture.mjs';
 import { attachStreamKillMethods } from '../src/$.process-runner-stream-kill.mjs';
 
 class Runner {
-  options = { killGrace: 100 };
+  options = { killGrace: 100, capture: true };
+  _capture = new Capture(this.options);
   _child = { pid: 12345 };
   finish(result) {
     this.result = result;
@@ -42,6 +44,8 @@ for (const [name, result] of [
         return { unref() {} };
       };
       const runner = new Runner();
+      runner._capture.append('stdout', 'early');
+      runner._capture.append('stderr', 'warning');
       runner._child.removeAllListeners = () => cleanupCalls++;
       runner.kill('SIGINT');
 
@@ -65,6 +69,8 @@ for (const [name, result] of [
       assert.equal(cleanupCalls, 1);
       assert.equal(runner.result.code, 130);
       assert.equal(runner.result.signal, 'SIGINT');
+      assert.equal(runner.result.stdout, 'early');
+      assert.equal(runner.result.stderr, 'warning');
       assert.equal(runner.finished, true);
     } finally {
       Object.defineProperty(process, 'platform', platform);
