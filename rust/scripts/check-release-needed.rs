@@ -37,7 +37,7 @@
 //! regex = "1.13.2"
 //! ureq = "3.6.1"
 //! serde = { version = "1.0.230", features = ["derive"] }
-//! serde_json = "1.0.157"
+//! serde_json = "1.0.158"
 //! ```
 
 use serde::Deserialize;
