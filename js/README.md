@@ -2099,9 +2099,10 @@ grandchildren and process groups are reached.
 #### Timeouts
 
 `timeout` stops a command that runs too long. It uses the same stop path as an
-aborted `signal`, so `killSignal` and `killGrace` apply, and awaiting resolves
-with the signal exit code instead of rejecting. `timedOut` tells a timeout apart
-from any other kill:
+aborted `signal`, so `killSignal` and `killGrace` apply. The result includes the
+signal exit code and `timedOut: true`. Async commands keep stdout and stderr
+captured before the stop, subject to `capture` and `captureLimit`. Check
+`result.signal` for the termination reason.
 
 ```javascript
 const result = await $({ timeout: 5000 })`npm install`;
