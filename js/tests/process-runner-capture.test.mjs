@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { sh } from '../src/core.mjs';
 import { command, ProcessRunner } from '../src/process-runner.mjs';
 
 function run(source, options) {
@@ -153,6 +154,7 @@ for (const mode of ['abort', 'return']) {
     }
     assert.equal((await stream.next()).done, true);
     assert.equal((await runner).signal, 'SIGTERM');
+    assert.equal(runner.result.stdout, 'st');
     assert.equal(runner.result.captureStatus.stdout, 'incomplete');
     await runner.waitForExit();
   });
@@ -242,3 +244,56 @@ test(
     );
   }
 );
+
+// #279: the parser runs printf and sleep separately. A redirect instead
+// sends the entire command to the system shell and its two output pumps.
+for (const [commandLine, stdout, stderr, captureLimit] of [
+  ['printf logged-response; sleep 3; printf late', 'logged-response', ''],
+  ['printf éabc; printf warning >&2; sleep 3; printf late', 'éa', 'war', 3],
+  ['printf abc; printf def | cat; sleep 3; printf late', 'abcd', '', 4],
+]) {
+  test(
+    `sh retains output before timeout: ${commandLine}`,
+    { skip: process.platform === 'win32', timeout: 5000 },
+    async () => {
+      const result = await sh(commandLine, {
+        mirror: false,
+        stdin: 'ignore',
+        timeout: 500,
+        captureLimit,
+      });
+      assert.equal(result.timedOut, true);
+      assert.equal(result.signal, 'SIGTERM');
+      assert.equal(result.code, 143);
+      assert.equal(result.exitCode, 143);
+      assert.equal(String(result.stdout), stdout);
+      assert.equal(await result.text(), stdout);
+      assert.equal(String(result.stderr), stderr);
+      if (captureLimit !== undefined) {
+        assert.equal(result.captureStatus.stdout, 'incomplete');
+      }
+    }
+  );
+}
+
+test('cancellation respects disabled and zero-byte capture', async () => {
+  for (const capture of [false, true]) {
+    const runner = run(
+      "process.stderr.write('warning'); setTimeout(() => {}, 3000)",
+      {
+        capture,
+        captureLimit: 0,
+      }
+    );
+    const stream = runner.stream();
+    assert.equal((await stream.next()).value.type, 'stderr');
+    runner.kill('SIGINT');
+    const result = await runner;
+    assert.equal(result.signal, 'SIGINT');
+    assert.equal(result.timedOut, false);
+    assert.equal(result.stdout?.toString(), capture ? '' : undefined);
+    assert.equal(result.stderr?.toString(), capture ? '' : undefined);
+    await stream.return();
+    await runner.waitForExit();
+  }
+});
