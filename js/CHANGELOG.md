@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.1
+
+### Patch Changes
+
+- f81887f: Keep stdout and stderr captured before a timeout, abort or explicit kill. Interrupted commands report the signal separately and respect per-stream capture limits.
+
 ## 4.1.0
 
 ### Minor Changes
