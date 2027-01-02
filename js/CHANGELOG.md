@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.2
+
+### Patch Changes
+
+- de3f7cf: Remove the vulnerable transitive semver dependency from fresh npm installs. Honor per-command `trace: false` throughout ProcessRunner execution and omit child environment values from trace option summaries.
+
 ## 4.1.1
 
 ### Patch Changes
