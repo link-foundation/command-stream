@@ -26,7 +26,8 @@ export class StreamEmitter {
           event,
           hasExistingListeners: this.listeners.has(event),
           listenerCount: this.listeners.get(event)?.length || 0,
-        })}`
+        })}`,
+      this
     );
 
     if (!this.listeners.has(event)) {
@@ -46,7 +47,7 @@ export class StreamEmitter {
    * @returns {this} For chaining
    */
   once(event, listener) {
-    trace('StreamEmitter', () => `once() called for event: ${event}`);
+    trace('StreamEmitter', () => `once() called for event: ${event}`, this);
     const onceWrapper = (...args) => {
       this.off(event, onceWrapper);
       listener(...args);
@@ -69,7 +70,8 @@ export class StreamEmitter {
           event,
           hasListeners: !!eventListeners,
           listenerCount: eventListeners?.length || 0,
-        })}`
+        })}`,
+      this
     );
     if (eventListeners) {
       // Create a copy to avoid issues if listeners modify the array
@@ -95,7 +97,8 @@ export class StreamEmitter {
           event,
           hasListeners: !!this.listeners.get(event),
           listenerCount: this.listeners.get(event)?.length || 0,
-        })}`
+        })}`,
+      this
     );
 
     const eventListeners = this.listeners.get(event);
@@ -103,7 +106,11 @@ export class StreamEmitter {
       const index = eventListeners.indexOf(listener);
       if (index !== -1) {
         eventListeners.splice(index, 1);
-        trace('StreamEmitter', () => `Removed listener at index ${index}`);
+        trace(
+          'StreamEmitter',
+          () => `Removed listener at index ${index}`,
+          this
+        );
       }
     }
     return this;

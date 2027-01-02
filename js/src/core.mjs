@@ -1,7 +1,7 @@
 // command-stream - A unified shell command execution library
 // Lightweight shell entry: shared by the full API and command-stream/core
 
-import { trace } from './$.trace.mjs';
+import { trace, withCommandTrace } from './$.trace.mjs';
 import {
   globalShellSettings,
   virtualCommands,
@@ -49,11 +49,12 @@ async function sh(commandString, options = {}) {
       `sh ENTER | ${JSON.stringify(
         {
           command: commandString,
-          options,
+          options: Object.keys(options),
         },
         null,
         2
-      )}`
+      )}`,
+    { options }
   );
 
   const runner = new ProcessRunner(
@@ -64,7 +65,8 @@ async function sh(commandString, options = {}) {
 
   trace(
     'API',
-    () => `sh EXIT | ${JSON.stringify({ code: result.code }, null, 2)}`
+    () => `sh EXIT | ${JSON.stringify({ code: result.code }, null, 2)}`,
+    { options }
   );
   return toStreamResult(result);
 }
@@ -77,11 +79,12 @@ async function exec(file, args = [], options = {}) {
         {
           file,
           argsCount: args.length,
-          options,
+          options: Object.keys(options),
         },
         null,
         2
-      )}`
+      )}`,
+    { options }
   );
 
   const runner = new ProcessRunner({ mode: 'exec', file, args }, options);
@@ -89,7 +92,8 @@ async function exec(file, args = [], options = {}) {
 
   trace(
     'API',
-    () => `exec EXIT | ${JSON.stringify({ code: result.code }, null, 2)}`
+    () => `exec EXIT | ${JSON.stringify({ code: result.code }, null, 2)}`,
+    { options }
   );
   return toStreamResult(result);
 }
@@ -102,18 +106,20 @@ async function run(commandOrTokens, options = {}) {
       `run ENTER | ${JSON.stringify(
         {
           type: typeof commandOrTokens,
-          options,
+          options: Object.keys(options),
         },
         null,
         2
-      )}`
+      )}`,
+    { options }
   );
 
   if (typeof commandOrTokens === 'string') {
     trace(
       'API',
       () =>
-        `BRANCH: run => STRING_COMMAND | ${JSON.stringify({ command: commandOrTokens }, null, 2)}`
+        `BRANCH: run => STRING_COMMAND | ${JSON.stringify({ command: commandOrTokens }, null, 2)}`,
+      { options }
     );
     return sh(commandOrTokens, { ...options, mirror: false, capture: true });
   }
@@ -122,7 +128,8 @@ async function run(commandOrTokens, options = {}) {
   trace(
     'API',
     () =>
-      `BRANCH: run => TOKEN_ARRAY | ${JSON.stringify({ file, argsCount: args.length }, null, 2)}`
+      `BRANCH: run => TOKEN_ARRAY | ${JSON.stringify({ file, argsCount: args.length }, null, 2)}`,
+    { options }
   );
   return exec(file, args, { ...options, mirror: false, capture: true });
 }
@@ -146,7 +153,9 @@ function detachedSpec(command) {
 // spawned, without waiting for it to exit.
 // eslint-disable-next-line require-await -- async so a bad command rejects
 async function spawnDetached(command, options = {}) {
-  trace('API', () => `spawnDetached ENTER | ${JSON.stringify({ command })}`);
+  trace('API', () => `spawnDetached ENTER | ${JSON.stringify({ command })}`, {
+    options,
+  });
   return new ProcessRunner(detachedSpec(command), options).spawnDetached();
 }
 
@@ -161,7 +170,8 @@ function $tagged(strings, ...values) {
     trace(
       'API',
       () =>
-        `$tagged called with options | ${JSON.stringify({ options }, null, 2)}`
+        `$tagged called with options | ${JSON.stringify({ options: Object.keys(options) }, null, 2)}`,
+      { options }
     );
 
     // Return a new tagged template function with those options
@@ -173,14 +183,17 @@ function $tagged(strings, ...values) {
             {
               stringsLength: innerStrings.length,
               valuesLength: innerValues.length,
-              options,
+              options: Object.keys(options),
             },
             null,
             2
-          )}`
+          )}`,
+        { options }
       );
 
-      const cmd = buildShellCommand(innerStrings, innerValues);
+      const cmd = withCommandTrace(options, () =>
+        buildShellCommand(innerStrings, innerValues)
+      );
       const runner = new ProcessRunner(
         { mode: 'shell', command: cmd },
         { mirror: true, capture: true, ...options }
@@ -189,7 +202,8 @@ function $tagged(strings, ...values) {
       trace(
         'API',
         () =>
-          `$tagged.withOptions EXIT | ${JSON.stringify({ command: cmd }, null, 2)}`
+          `$tagged.withOptions EXIT | ${JSON.stringify({ command: cmd }, null, 2)}`,
+        { options }
       );
       return runner;
     };
@@ -230,7 +244,9 @@ function create(defaultOptions = {}, handler, metadata) {
   }
   trace(
     'API',
-    () => `create ENTER | ${JSON.stringify({ defaultOptions }, null, 2)}`
+    () =>
+      `create ENTER | ${JSON.stringify({ defaultOptions: Object.keys(defaultOptions) }, null, 2)}`,
+    { options: defaultOptions }
   );
 
   const tagged = (strings, ...values) => {
@@ -244,10 +260,13 @@ function create(defaultOptions = {}, handler, metadata) {
           },
           null,
           2
-        )}`
+        )}`,
+      { options: defaultOptions }
     );
 
-    const cmd = buildShellCommand(strings, values);
+    const cmd = withCommandTrace(defaultOptions, () =>
+      buildShellCommand(strings, values)
+    );
     const runner = new ProcessRunner(
       { mode: 'shell', command: cmd },
       { mirror: true, capture: true, ...defaultOptions }
@@ -255,13 +274,16 @@ function create(defaultOptions = {}, handler, metadata) {
 
     trace(
       'API',
-      () => `create.tagged EXIT | ${JSON.stringify({ command: cmd }, null, 2)}`
+      () => `create.tagged EXIT | ${JSON.stringify({ command: cmd }, null, 2)}`,
+      { options: defaultOptions }
     );
     return runner;
   };
 
   tagged.command = command.with(defaultOptions);
-  trace('API', () => `create EXIT | ${JSON.stringify({}, null, 2)}`);
+  trace('API', () => `create EXIT | ${JSON.stringify({}, null, 2)}`, {
+    options: defaultOptions,
+  });
   return tagged;
 }
 

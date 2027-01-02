@@ -94,7 +94,8 @@ export class Capture {
         runner._captureError ??= new CaptureError(stream, cause);
         trace(
           'ProcessRunner',
-          () => `Capture failed for ${stream}: ${cause.message}`
+          () => `Capture failed for ${stream}: ${cause.message}`,
+          runner
         );
       }
     }

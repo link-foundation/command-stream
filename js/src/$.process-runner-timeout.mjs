@@ -35,7 +35,11 @@ export function setupCommandTimeout(runner, stop) {
     if (runner.finished) {
       return;
     }
-    trace('ProcessRunner', () => `Timeout of ${ms} ms reached, stopping`);
+    trace(
+      'ProcessRunner',
+      () => `Timeout of ${ms} ms reached, stopping`,
+      runner
+    );
     runner._timedOut = true;
     stop();
   }, ms);

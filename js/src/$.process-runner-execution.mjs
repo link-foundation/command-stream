@@ -7,7 +7,7 @@ import { pumpInheritedStdin } from './$.process-runner-stdin.mjs';
 // ProcessRunner execution methods - start, sync, async, and related methods
 import cp from 'child_process';
 import { toStreamResult } from './$.result-streams.mjs';
-import { trace } from './$.trace.mjs';
+import { trace, withCommandTrace } from './$.trace.mjs';
 import {
   normalizeTimeout,
   setupCommandTimeout,
@@ -119,7 +119,7 @@ function spawnWithNode(argv, config) {
     () =>
       `spawnNode: Creating process | ${JSON.stringify({
         command: argv[0],
-        args: argv.slice(1),
+        argsCount: argv.length - 1,
         isInteractive,
         shell,
         cwd,
@@ -225,7 +225,8 @@ function setupChildEventListeners(runner) {
         `Child process spawned successfully | ${JSON.stringify({
           pid: runner._child.pid,
           command: runner.spec?.command?.slice(0, 50),
-        })}`
+        })}`,
+      runner
     );
   });
 
@@ -241,7 +242,8 @@ function setupChildEventListeners(runner) {
           errno: error.errno,
           syscall: error.syscall,
           command: runner.spec?.command?.slice(0, 50),
-        })}`
+        })}`,
+      runner
     );
   });
 }
@@ -269,7 +271,8 @@ function createStdoutPump(runner, childPid, signal) {
             capture: runner.options.capture,
             mirror: runner.options.mirror,
             preview: buf.toString().slice(0, 100),
-          })}`
+          })}`,
+        runner
       );
 
       if (runner.options.capture) {
@@ -309,7 +312,8 @@ function createStderrPump(runner, childPid, signal) {
             capture: runner.options.capture,
             mirror: runner.options.mirror,
             preview: buf.toString().slice(0, 100),
-          })}`
+          })}`,
+        runner
       );
 
       if (runner.options.capture) {
@@ -336,7 +340,8 @@ function handleInheritStdin(runner, isInteractive) {
   if (isInteractive) {
     trace(
       'ProcessRunner',
-      () => `stdin: Using inherit mode for interactive command`
+      () => `stdin: Using inherit mode for interactive command`,
+      runner
     );
     return Promise.resolve();
   }
@@ -348,17 +353,23 @@ function handleInheritStdin(runner, isInteractive) {
       `stdin: Non-interactive inherit mode | ${JSON.stringify({
         isPipedIn,
         stdinTTY: process.stdin.isTTY,
-      })}`
+      })}`,
+    runner
   );
 
   if (isPipedIn) {
-    trace('ProcessRunner', () => `stdin: Pumping piped input to child process`);
+    trace(
+      'ProcessRunner',
+      () => `stdin: Pumping piped input to child process`,
+      runner
+    );
     return runner._pumpStdinTo();
   }
 
   trace(
     'ProcessRunner',
-    () => `stdin: Forwarding TTY stdin for non-interactive command`
+    () => `stdin: Forwarding TTY stdin for non-interactive command`,
+    runner
   );
   return runner._forwardTTYStdin();
 }
@@ -387,7 +398,8 @@ function handleStdin(runner, stdin, isInteractive) {
         isInteractive,
         hasChildStdin: !!runner._child?.stdin,
         processTTY: process.stdin.isTTY,
-      })}`
+      })}`,
+    runner
   );
 
   if (stdin === 'inherit') {
@@ -395,7 +407,7 @@ function handleStdin(runner, stdin, isInteractive) {
   }
 
   if (stdin === 'ignore') {
-    trace('ProcessRunner', () => `stdin: Ignoring and closing stdin`);
+    trace('ProcessRunner', () => `stdin: Ignoring and closing stdin`, runner);
     if (runner._child.stdin && typeof runner._child.stdin.end === 'function') {
       runner._child.stdin.end();
     }
@@ -405,7 +417,8 @@ function handleStdin(runner, stdin, isInteractive) {
   if (stdin === 'pipe') {
     trace(
       'ProcessRunner',
-      () => `stdin: Using pipe mode - leaving stdin open for manual control`
+      () => `stdin: Using pipe mode - leaving stdin open for manual control`,
+      runner
     );
     return Promise.resolve();
   }
@@ -418,7 +431,8 @@ function handleStdin(runner, stdin, isInteractive) {
         `stdin: Writing buffer to child | ${JSON.stringify({
           bufferLength: buf.length,
           willCapture: runner.options.capture && !!runner.inChunks,
-        })}`
+        })}`,
+      runner
     );
     if (runner.options.capture && runner.inChunks) {
       runner._capture.append('stdin', Buffer.from(buf));
@@ -453,7 +467,7 @@ function throwErrexitIfNeeded(runner, globalShellSettings) {
     return;
   }
 
-  trace('ProcessRunner', () => `Errexit mode: throwing error`);
+  trace('ProcessRunner', () => `Errexit mode: throwing error`, runner);
 
   throw createCommandError(
     `Command failed with exit code ${runner.result.code}`,
@@ -474,7 +488,7 @@ function throwErrexitIfNeeded(runner, globalShellSettings) {
  */
 function stopForAbort(runner) {
   runner.kill();
-  trace('ProcessRunner', () => 'Process kill initiated due to abort');
+  trace('ProcessRunner', () => 'Process kill initiated due to abort', runner);
 }
 
 /**
@@ -504,7 +518,8 @@ function setupExternalAbortSignal(runner) {
         signalAborted: signal.aborted,
         hasInternalController: !!runner._abortController,
         internalAborted: runner._abortController?.signal.aborted,
-      })}`
+      })}`,
+    runner
   );
 
   const onAbort = () => {
@@ -517,7 +532,8 @@ function setupExternalAbortSignal(runner) {
           hasInternalController: !!runner._abortController,
           internalAborted: runner._abortController?.signal.aborted,
           command: runner.spec?.command?.slice(0, 50),
-        })}`
+        })}`,
+      runner
     );
 
     stopForAbort(runner);
@@ -525,7 +541,7 @@ function setupExternalAbortSignal(runner) {
   runner._removeExternalAbort = () => {
     signal.removeEventListener('abort', onAbort);
     runner._removeExternalAbort = null;
-    trace('ProcessRunner', () => 'Removed external abort listener');
+    trace('ProcessRunner', () => 'Removed external abort listener', runner);
   };
   signal.addEventListener('abort', onAbort);
 }
@@ -548,7 +564,8 @@ async function tryEnhancedShellParser(runner, command) {
       `Using enhanced parser for shell operators | ${JSON.stringify({
         type: enhancedParsed.type,
         command: command.slice(0, 50),
-      })}`
+      })}`,
+    runner
   );
 
   if (enhancedParsed.type === 'sequence') {
@@ -601,7 +618,8 @@ async function tryVirtualCommand(runner, parsed, deps) {
             cmd: parsed.cmd,
             stdin: typeof runner.options.stdin,
           }
-        )}`
+        )}`,
+      runner
     );
     return null;
   }
@@ -612,7 +630,8 @@ async function tryVirtualCommand(runner, parsed, deps) {
       `BRANCH: virtualCommand => ${parsed.cmd} | ${JSON.stringify({
         isVirtual: true,
         args: parsed.args,
-      })}`
+      })}`,
+    runner
   );
 
   return await runner._runVirtual(parsed.cmd, parsed.args, runner.spec.command);
@@ -644,13 +663,18 @@ async function handleShellMode(runner, deps) {
 
   trace(
     'ProcessRunner',
-    () => `BRANCH: spec.mode => shell | ${JSON.stringify({})}`
+    () => `BRANCH: spec.mode => shell | ${JSON.stringify({})}`,
+    runner
   );
 
   // Virtual handlers consume completed input. Keep manual streams, pid and
   // cancellation on this runner by spawning its real process directly.
   if (runner.options.stdin === 'pipe') {
-    trace('ProcessRunner', () => 'Manual stdin pipe: using the real shell');
+    trace(
+      'ProcessRunner',
+      () => 'Manual stdin pipe: using the real shell',
+      runner
+    );
     return null;
   }
   const useShellOps = shouldUseShellOperators(runner, command);
@@ -677,7 +701,8 @@ async function handleShellMode(runner, deps) {
         shouldUseShellOperators: useShellOps,
         requiresRealShell,
         command: command.slice(0, 100),
-      })}`
+      })}`,
+    runner
   );
 
   if (requiresRealShell) {
@@ -699,7 +724,8 @@ async function handleShellMode(runner, deps) {
         type: parsed?.type,
         cmd: parsed?.cmd,
         argsCount: parsed?.args?.length,
-      })}`
+      })}`,
+    runner
   );
 
   if (parsed) {
@@ -709,7 +735,8 @@ async function handleShellMode(runner, deps) {
         () =>
           `BRANCH: parsed.type => pipeline | ${JSON.stringify({
             commandCount: parsed.commands?.length,
-          })}`
+          })}`,
+        runner
       );
       return await runner._runPipeline(parsed.commands);
     }
@@ -732,7 +759,11 @@ async function observeOutput(runner, stream, pump, signal) {
   try {
     await pump;
   } catch (error) {
-    trace('ProcessRunner', () => `${stream} pump stopped: ${error.message}`);
+    trace(
+      'ProcessRunner',
+      () => `${stream} pump stopped: ${error.message}`,
+      runner
+    );
     runner._capture.status[stream] = 'incomplete';
   }
   if (
@@ -777,7 +808,8 @@ async function executeChildProcess(runner, argv, config) {
           hasStdin: !!runner._child.stdin,
           platform: process.platform,
           command: runner.spec?.command?.slice(0, 100),
-        })}`
+        })}`,
+      runner
     );
     setupChildEventListeners(runner);
   }
@@ -835,7 +867,8 @@ async function executeChildProcess(runner, argv, config) {
         cancellationSignal: runner._cancellationSignal,
         platform: process.platform,
         runtime: isBun ? 'Bun' : 'Node.js',
-      })}`
+      })}`,
+    runner
   );
 
   return {
@@ -906,48 +939,36 @@ export function attachExecutionMethods(ProcessRunner, deps) {
   ProcessRunner.prototype.start = function (options = {}) {
     const mode = options.mode || 'async';
 
+    if (!this.started && Object.keys(options).length > 0) {
+      mergeStartOptions(this, options);
+    }
     trace(
       'ProcessRunner',
       () =>
         `start ENTER | ${JSON.stringify({
           mode,
-          options,
+          options: Object.keys(options),
           started: this.started,
           hasPromise: !!this.promise,
           hasChild: !!this._child,
           command: this.spec?.command?.slice(0, 50),
-        })}`
+        })}`,
+      this
     );
 
-    if (Object.keys(options).length > 0 && !this.started) {
-      trace(
-        'ProcessRunner',
-        () =>
-          `BRANCH: options => MERGE | ${JSON.stringify({
-            oldOptions: this.options,
-            newOptions: options,
-          })}`
-      );
-
-      mergeStartOptions(this, options);
-      trace(
-        'ProcessRunner',
-        () =>
-          `OPTIONS_MERGED | ${JSON.stringify({ finalOptions: this.options })}`
-      );
-    }
-
     if (mode === 'sync') {
-      trace('ProcessRunner', () => `BRANCH: mode => sync`);
+      trace('ProcessRunner', () => `BRANCH: mode => sync`, this);
       if (this.options.signal?.aborted && !this.started) {
         this._preAborted = true;
         stopForAbort(this);
         return toStreamResult(this.result);
       }
-      return toStreamResult(this._startSync());
+      return withCommandTrace(this.options, () =>
+        toStreamResult(this._startSync())
+      );
     }
 
-    trace('ProcessRunner', () => `BRANCH: mode => async`);
+    trace('ProcessRunner', () => `BRANCH: mode => async`, this);
     return this._startAsync().then(toStreamResult);
   };
 
@@ -960,10 +981,6 @@ export function attachExecutionMethods(ProcessRunner, deps) {
   };
 
   ProcessRunner.prototype.run = function (options = {}) {
-    trace(
-      'ProcessRunner',
-      () => `run ENTER | ${JSON.stringify({ options }, null, 2)}`
-    );
     return this.start(options);
   };
 
@@ -975,7 +992,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       return this.promise;
     }
 
-    this.promise = this._doStartAsync().then((result) => {
+    this.promise = withCommandTrace(this.options, () =>
+      this._doStartAsync()
+    ).then((result) => {
       // A timeout or abort callback cannot throw to the awaiting caller.
       if (this._captureError) {
         throw this._captureError;
@@ -1025,7 +1044,8 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         `_doStartAsync ENTER | ${JSON.stringify({
           mode: this.spec.mode,
           command: this.spec.command?.slice(0, 100),
-        })}`
+        })}`,
+      this
     );
 
     try {
@@ -1039,7 +1059,8 @@ export function attachExecutionMethods(ProcessRunner, deps) {
             `BRANCH: spec.mode => pipeline | ${JSON.stringify({
               hasSource: !!this.spec.source,
               hasDestination: !!this.spec.destination,
-            })}`
+            })}`,
+          this
         );
         return this.finish(
           await this._runProgrammaticPipeline(
@@ -1068,10 +1089,11 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         () =>
           `Constructed argv | ${JSON.stringify({
             mode: this.spec.mode,
-            argv,
+            argsCount: argv.length - 1,
             shellArgv,
             originalCommand: this.spec.command,
-          })}`
+          })}`,
+        this
       );
 
       // Log command if tracing enabled
@@ -1090,7 +1112,8 @@ export function attachExecutionMethods(ProcessRunner, deps) {
             stdoutTTY: process.stdout.isTTY,
             stderrTTY: process.stderr.isTTY,
             interactiveOption: this.options.interactive,
-          })}`
+          })}`,
+        this
       );
 
       // Execute child process
@@ -1113,7 +1136,8 @@ export function attachExecutionMethods(ProcessRunner, deps) {
           `Process finished, result set | ${JSON.stringify({
             finished: this.finished,
             resultCode: this.result?.code,
-          })}`
+          })}`,
+        this
       );
 
       throwErrexitIfNeeded(this, shellSettings);
@@ -1129,7 +1153,8 @@ export function attachExecutionMethods(ProcessRunner, deps) {
             isCommandError: error.isCommandError,
             hasResult: !!error.result,
             command: this.spec?.command?.slice(0, 100),
-          })}`
+          })}`,
+        this
       );
 
       return handleExecutionError(this, error, shellSettings);
@@ -1139,7 +1164,11 @@ export function attachExecutionMethods(ProcessRunner, deps) {
   ProcessRunner.prototype._pumpStdinTo = pumpInheritedStdin;
 
   ProcessRunner.prototype._writeToStdin = async function (buf) {
-    trace('ProcessRunner', () => `_writeToStdin | len=${buf?.length || 0}`);
+    trace(
+      'ProcessRunner',
+      () => `_writeToStdin | len=${buf?.length || 0}`,
+      this
+    );
     // A child may die before the asynchronous Node write completes.
     StreamUtils.addStdinErrorHandler(this._child.stdin, 'child stdin buffer');
     const bytes =
@@ -1163,7 +1192,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
   };
 
   ProcessRunner.prototype._forwardTTYStdin = function () {
-    trace('ProcessRunner', () => `_forwardTTYStdin ENTER`);
+    trace('ProcessRunner', () => `_forwardTTYStdin ENTER`, this);
     if (
       this.options.interruption === 'caller' ||
       !process.stdin.isTTY ||
@@ -1184,7 +1213,9 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         this._sendSigintToChild();
         return;
       }
-      void StreamUtils.writeToStream(sink, chunk, 'TTY stdin');
+      void withCommandTrace(this.options, () =>
+        StreamUtils.writeToStream(sink, chunk, 'TTY stdin')
+      );
     };
 
     const cleanup = () => {
@@ -1200,10 +1231,14 @@ export function attachExecutionMethods(ProcessRunner, deps) {
         try {
           source.setRawMode?.(false);
         } catch (error) {
-          trace('ProcessRunner', () => `TTY restore failed: ${error.message}`);
+          trace(
+            'ProcessRunner',
+            () => `TTY restore failed: ${error.message}`,
+            this
+          );
         }
       }
-      trace('ProcessRunner', () => 'Stopped forwarding TTY stdin');
+      trace('ProcessRunner', () => 'Stopped forwarding TTY stdin', this);
     };
 
     this._stopInheritedStdin = cleanup;
@@ -1214,7 +1249,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
       source.on('data', onData);
       source.resume();
     } catch (error) {
-      trace('ProcessRunner', () => `TTY setup failed: ${error.message}`);
+      trace('ProcessRunner', () => `TTY setup failed: ${error.message}`, this);
       cleanup();
     }
   };
@@ -1316,7 +1351,7 @@ export function attachExecutionMethods(ProcessRunner, deps) {
 
   // Sync execution
   ProcessRunner.prototype._startSync = function () {
-    trace('ProcessRunner', () => `_startSync ENTER`);
+    trace('ProcessRunner', () => `_startSync ENTER`, this);
 
     if (this.started) {
       throw new Error(

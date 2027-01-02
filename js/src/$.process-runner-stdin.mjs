@@ -1,4 +1,4 @@
-import { trace } from './$.trace.mjs';
+import { trace, withCommandTrace } from './$.trace.mjs';
 import { StreamUtils } from './$.stream-utils.mjs';
 
 async function writeChunk(sink, bytes) {
@@ -17,7 +17,7 @@ async function writeChunk(sink, bytes) {
 
 /** Forward stdin until EOF or child exit, without destroying the shared source. */
 export async function pumpInheritedStdin() {
-  trace('ProcessRunner', () => '_pumpStdinTo ENTER');
+  trace('ProcessRunner', () => '_pumpStdinTo ENTER', this);
   const child = this._child;
   if (!child.stdin) {
     return;
@@ -66,7 +66,9 @@ export async function pumpInheritedStdin() {
         }
       })
       .catch((error) => {
-        StreamUtils.handleStreamError(error, 'inherited stdin', false);
+        withCommandTrace(this.options, () =>
+          StreamUtils.handleStreamError(error, 'inherited stdin', false)
+        );
         stop();
       })
       .finally(() => {

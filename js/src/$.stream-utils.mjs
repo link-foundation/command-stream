@@ -336,7 +336,7 @@ export function safeWrite(
   monitorParentStreams = null
 ) {
   if (monitorParentStreams) {
-    monitorParentStreams();
+    monitorParentStreams(processRunner);
   }
 
   if (!StreamUtils.isStreamWritable(stream)) {
@@ -352,7 +352,8 @@ export function safeWrite(
           },
           null,
           2
-        )}`
+        )}`,
+      processRunner
     );
 
     if (
@@ -381,7 +382,8 @@ export function safeWrite(
           },
           null,
           2
-        )}`
+        )}`,
+      processRunner
     );
 
     if (

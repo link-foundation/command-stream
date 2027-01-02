@@ -142,7 +142,7 @@ export class CommandBuilder {
 
   runner(options = {}) {
     const configured = this.with(options);
-    trace('CommandBuilder', () => `runner() | file: ${this.file}`);
+    trace('CommandBuilder', () => `runner() | file: ${this.file}`, configured);
     return new ProcessRunner(
       { mode: 'exec', file: this.file, args: [...this.args] },
       configured.options

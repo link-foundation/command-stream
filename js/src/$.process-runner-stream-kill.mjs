@@ -4,7 +4,7 @@
 import { ownedLeader } from './$.process-runner-workers.mjs';
 import { inheritsProcessGroup } from './$.process-context.mjs';
 import { spawnSync } from 'node:child_process';
-import { trace } from './$.trace.mjs';
+import { trace, withCommandTrace } from './$.trace.mjs';
 import { interruptedCapture } from './$.process-runner-capture.mjs';
 import { getSignalExitCode } from './$.result.mjs';
 import { StreamPipeline } from './stream-processing.mjs';
@@ -361,12 +361,12 @@ function killRunner(runner, signal) {
     !runner._activeNestedRunner.finished &&
     typeof runner._activeNestedRunner.kill === 'function'
   ) {
-    trace('ProcessRunner', () => 'Killing active nested command');
+    trace('ProcessRunner', () => 'Killing active nested command', runner);
     runner._activeNestedRunner.kill(signal);
   }
 
   if (runner._cancelResolve) {
-    trace('ProcessRunner', () => 'Resolving cancel promise');
+    trace('ProcessRunner', () => 'Resolving cancel promise', runner);
     runner._cancelResolve();
   }
 
@@ -375,7 +375,11 @@ function killRunner(runner, signal) {
   cleanupVirtualGenerator(runner._virtualGenerator, signal);
 
   if (runner._child && !runner.finished) {
-    trace('ProcessRunner', () => `Killing child process ${runner._child.pid}`);
+    trace(
+      'ProcessRunner',
+      () => `Killing child process ${runner._child.pid}`,
+      runner
+    );
     try {
       killChildProcess(
         runner._child,
@@ -385,7 +389,11 @@ function killRunner(runner, signal) {
       );
       runner._child = null;
     } catch (err) {
-      trace('ProcessRunner', () => `Error killing process: ${err.message}`);
+      trace(
+        'ProcessRunner',
+        () => `Error killing process: ${err.message}`,
+        runner
+      );
       console.error('Error killing process:', err.message);
     }
   }
@@ -451,7 +459,11 @@ export function attachStreamKillMethods(ProcessRunner) {
 
   ProcessRunner.prototype._iterateStream = async function* (options = {}) {
     const { highWaterMark, highWaterBytes } = streamLimits(options);
-    trace('ProcessRunner', () => `stream ENTER | started=${this.started}`);
+    trace(
+      'ProcessRunner',
+      () => `stream ENTER | started=${this.started}`,
+      this
+    );
     this._isStreaming = true;
     this._awaited = true;
 
@@ -570,33 +582,38 @@ export function attachStreamKillMethods(ProcessRunner) {
   };
 
   ProcessRunner.prototype.kill = function (signal) {
-    // When no explicit signal is passed (e.g. the iterator auto-killing on
-    // break), fall back to the configured `killSignal` option, then SIGTERM.
-    const effectiveSignal = signal || this.options?.killSignal || 'SIGTERM';
-    trace(
-      'ProcessRunner',
-      () => `kill | signal=${effectiveSignal} finished=${this.finished}`
-    );
-    if (this.finished) {
-      return;
-    }
-    const child = this._child;
-    if (
-      child?.pid &&
-      (this.options.interruption === 'caller' || this._detachedChild)
-    ) {
-      if (!Number.isInteger(child.exitCode) && !child.signalCode) {
-        signalChildProcess(
-          child,
-          effectiveSignal,
-          this.options.killGrace,
-          !inheritsProcessGroup(this.options)
-        );
-      }
-      return;
-    }
-    killRunner(this, effectiveSignal);
+    withCommandTrace(this.options, () => stopRunner(this, signal));
   };
+}
+
+function stopRunner(runner, signal) {
+  // When no explicit signal is passed (e.g. the iterator auto-killing on
+  // break), fall back to the configured `killSignal` option, then SIGTERM.
+  const effectiveSignal = signal || runner.options?.killSignal || 'SIGTERM';
+  trace(
+    'ProcessRunner',
+    () => `kill | signal=${effectiveSignal} finished=${runner.finished}`,
+    runner
+  );
+  if (runner.finished) {
+    return;
+  }
+  const child = runner._child;
+  if (
+    child?.pid &&
+    (runner.options.interruption === 'caller' || runner._detachedChild)
+  ) {
+    if (!Number.isInteger(child.exitCode) && !child.signalCode) {
+      signalChildProcess(
+        child,
+        effectiveSignal,
+        runner.options.killGrace,
+        !inheritsProcessGroup(runner.options)
+      );
+    }
+    return;
+  }
+  killRunner(runner, effectiveSignal);
 }
 
 function chunkBytes(chunk) {

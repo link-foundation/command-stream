@@ -105,12 +105,12 @@ function trackStdinWrites(runner, stream) {
   // Bun on Windows exposes native stdin methods as read-only. Keep the stream
   // usable even when its methods cannot be wrapped for input snapshots.
   if (!setMethod('write', trackedWrite)) {
-    trace('ProcessRunner', () => 'Native stdin.write is read-only');
+    trace('ProcessRunner', () => 'Native stdin.write is read-only', runner);
     return stream;
   }
   if (!setMethod('end', trackedEnd)) {
     setMethod('write', write);
-    trace('ProcessRunner', () => 'Native stdin.end is read-only');
+    trace('ProcessRunner', () => 'Native stdin.end is read-only', runner);
   }
   return stream;
 }
@@ -248,11 +248,15 @@ function cleanupAbortController(runner) {
   if (!runner._abortController) {
     return;
   }
-  trace('ProcessRunner', () => 'Cleaning up abort controller');
+  trace('ProcessRunner', () => 'Cleaning up abort controller', runner);
   try {
     runner._abortController.abort();
   } catch (e) {
-    trace('ProcessRunner', () => `Error aborting controller: ${e.message}`);
+    trace(
+      'ProcessRunner',
+      () => `Error aborting controller: ${e.message}`,
+      runner
+    );
   }
   runner._abortController = null;
 }
@@ -267,12 +271,17 @@ function cleanupChildProcess(runner) {
   }
   trace(
     'ProcessRunner',
-    () => `Cleaning up child process ${runner._child.pid}`
+    () => `Cleaning up child process ${runner._child.pid}`,
+    runner
   );
   try {
     releaseChildListeners(runner._child);
   } catch (e) {
-    trace('ProcessRunner', () => `Error removing listeners: ${e.message}`);
+    trace(
+      'ProcessRunner',
+      () => `Error removing listeners: ${e.message}`,
+      runner
+    );
   }
   runner._child = null;
 }
@@ -285,13 +294,17 @@ function cleanupGenerator(runner) {
   if (!runner._virtualGenerator) {
     return;
   }
-  trace('ProcessRunner', () => 'Cleaning up virtual generator');
+  trace('ProcessRunner', () => 'Cleaning up virtual generator', runner);
   try {
     if (runner._virtualGenerator.return) {
       runner._virtualGenerator.return();
     }
   } catch (e) {
-    trace('ProcessRunner', () => `Error closing generator: ${e.message}`);
+    trace(
+      'ProcessRunner',
+      () => `Error closing generator: ${e.message}`,
+      runner
+    );
   }
   runner._virtualGenerator = null;
 }
@@ -304,7 +317,7 @@ function cleanupPipeline(runner) {
   if (runner.spec?.mode !== 'pipeline') {
     return;
   }
-  trace('ProcessRunner', () => 'Cleaning up pipeline components');
+  trace('ProcessRunner', () => 'Cleaning up pipeline components', runner);
   if (runner.spec.source && typeof runner.spec.source._cleanup === 'function') {
     runner.spec.source._cleanup();
   }
@@ -324,22 +337,6 @@ class ProcessRunner extends StreamEmitter {
   constructor(spec, options = {}) {
     super();
 
-    trace(
-      'ProcessRunner',
-      () =>
-        `constructor ENTER | ${JSON.stringify(
-          {
-            spec:
-              typeof spec === 'object'
-                ? { ...spec, command: spec.command?.slice(0, 100) }
-                : spec,
-            options,
-          },
-          null,
-          2
-        )}`
-    );
-
     this.spec = spec;
     this.options = {
       mirror: true,
@@ -354,6 +351,20 @@ class ProcessRunner extends StreamEmitter {
       killGrace: 100,
       ...options,
     };
+    // Pipeline specs contain entire runners. Only log command metadata and
+    // option names, never nested options, environment values or stdin.
+    trace(
+      'ProcessRunner',
+      () =>
+        `constructor ENTER | ${JSON.stringify({
+          mode: spec?.mode,
+          file: spec?.file,
+          command: spec?.command?.slice(0, 100),
+          options: Object.keys(options),
+        })}`,
+      this
+    );
+
     // Reject a malformed `timeout` up front instead of ignoring it (#227).
     normalizeTimeout(this.options.timeout);
     validateInterruption(this.options.interruption);
@@ -391,7 +402,7 @@ class ProcessRunner extends StreamEmitter {
     this._awaited = false;
 
     activeProcessRunners.add(this);
-    monitorParentStreams();
+    monitorParentStreams(this);
 
     trace(
       'ProcessRunner',
@@ -403,7 +414,8 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
     this._updateSigintForwarding();
 
@@ -462,7 +474,8 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
     return this._child ? this._child.stdout : null;
   }
@@ -478,7 +491,8 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
     return this._child ? this._child.stderr : null;
   }
@@ -494,14 +508,19 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
     return this._child ? trackStdinWrites(this, this._child.stdin) : null;
   }
 
   _autoStartIfNeeded(reason) {
     if (!this.started && !this.finished) {
-      trace('ProcessRunner', () => `Auto-starting process due to ${reason}`);
+      trace(
+        'ProcessRunner',
+        () => `Auto-starting process due to ${reason}`,
+        this
+      );
       this.start({
         mode: 'async',
         stdin: 'pipe',
@@ -515,15 +534,15 @@ class ProcessRunner extends StreamEmitter {
     const self = this;
     return {
       get stdin() {
-        trace('ProcessRunner.streams', () => `stdin access`);
+        trace('ProcessRunner.streams', () => `stdin access`, self);
         return getStdinStream(self);
       },
       get stdout() {
-        trace('ProcessRunner.streams', () => `stdout access`);
+        trace('ProcessRunner.streams', () => `stdout access`, self);
         return getOrWaitForStream(self, 'stdout');
       },
       get stderr() {
-        trace('ProcessRunner.streams', () => `stderr access`);
+        trace('ProcessRunner.streams', () => `stderr access`, self);
         return getOrWaitForStream(self, 'stderr');
       },
     };
@@ -647,35 +666,38 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
 
     if (this.finished) {
       trace(
         'ProcessRunner',
-        () => `Already finished, returning existing result`
+        () => `Already finished, returning existing result`,
+        this
       );
       return this.result || result;
     }
 
     this._finishCapture(result);
     this.result = result;
-    trace('ProcessRunner', () => `Result stored, about to emit events`);
+    trace('ProcessRunner', () => `Result stored, about to emit events`, this);
 
     this.emit('end', result);
-    trace('ProcessRunner', () => `'end' event emitted`);
+    trace('ProcessRunner', () => `'end' event emitted`, this);
     this.emit('exit', result.code, result.signal);
     trace(
       'ProcessRunner',
       () =>
-        `'exit' event emitted with code ${result.code}, signal ${result.signal}`
+        `'exit' event emitted with code ${result.code}, signal ${result.signal}`,
+      this
     );
 
     this.finished = true;
-    trace('ProcessRunner', () => `Marked as finished, calling cleanup`);
+    trace('ProcessRunner', () => `Marked as finished, calling cleanup`, this);
 
     this._cleanup();
-    trace('ProcessRunner', () => `Cleanup completed`);
+    trace('ProcessRunner', () => `Cleanup completed`, this);
     if (this._captureError && !this._cancelled) {
       throw this._captureError;
     }
@@ -696,7 +718,8 @@ class ProcessRunner extends StreamEmitter {
     if (this._cancelled) {
       trace(
         'ProcessRunner',
-        () => 'Skipping data emission - process cancelled'
+        () => 'Skipping data emission - process cancelled',
+        this
       );
       return;
     }
@@ -726,7 +749,8 @@ class ProcessRunner extends StreamEmitter {
           `Parent stream closure ignored | ${JSON.stringify({
             finished: this.finished,
             cancelled: this._cancelled,
-          })}`
+          })}`,
+        this
       );
       return;
     }
@@ -747,7 +771,8 @@ class ProcessRunner extends StreamEmitter {
             {
               command: this.spec?.command?.slice(0, 50) || this.spec?.file,
             }
-          )}`
+          )}`,
+        this
       );
       return;
     }
@@ -763,7 +788,8 @@ class ProcessRunner extends StreamEmitter {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
 
     this._cancelled = true;
@@ -789,7 +815,8 @@ class ProcessRunner extends StreamEmitter {
           if (this._child && !this.finished) {
             trace(
               'ProcessRunner',
-              () => 'Terminating child process after parent stream closure'
+              () => 'Terminating child process after parent stream closure',
+              this
             );
             if (typeof this._child.kill === 'function') {
               this._child.kill('SIGTERM');
@@ -800,7 +827,8 @@ class ProcessRunner extends StreamEmitter {
         trace(
           'ProcessRunner',
           () =>
-            `Error during graceful shutdown | ${JSON.stringify({ error: error.message }, null, 2)}`
+            `Error during graceful shutdown | ${JSON.stringify({ error: error.message }, null, 2)}`,
+          this
         );
       }
     }
@@ -811,7 +839,8 @@ class ProcessRunner extends StreamEmitter {
   _cleanup() {
     trace(
       'ProcessRunner',
-      () => `_cleanup() | active=${activeProcessRunners.size}`
+      () => `_cleanup() | active=${activeProcessRunners.size}`,
+      this
     );
 
     this._removeExternalAbort?.();
@@ -828,7 +857,7 @@ class ProcessRunner extends StreamEmitter {
     cleanupChildProcess(this);
     cleanupGenerator(this);
 
-    trace('ProcessRunner', () => `_cleanup() completed`);
+    trace('ProcessRunner', () => `_cleanup() completed`, this);
   }
 }
 

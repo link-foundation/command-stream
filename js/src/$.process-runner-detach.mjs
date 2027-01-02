@@ -52,7 +52,7 @@ function finishDetached(runner, pid) {
   runner.result = { ...createResult({ code: 0 }), pid, detached: true };
   runner.finished = true;
   runner._cleanup();
-  trace('ProcessRunner', () => `Spawned detached child | pid=${pid}`);
+  trace('ProcessRunner', () => `Spawned detached child | pid=${pid}`, runner);
   return runner.result;
 }
 
@@ -60,7 +60,9 @@ function spawnChild(runner) {
   const [file, args, options] = detachedSpawnArguments(runner);
   trace(
     'ProcessRunner',
-    () => `spawnDetached | ${JSON.stringify({ file, args, cwd: options.cwd })}`
+    () =>
+      `spawnDetached | ${JSON.stringify({ file, argsCount: args.length, cwd: options.cwd })}`,
+    runner
   );
   const child = cp.spawn(file, args, options);
   child.unref();
@@ -135,7 +137,8 @@ export function attachDetachMethods(ProcessRunner) {
       child.stderr?.unref?.();
       trace(
         'ProcessRunner',
-        () => `Unreferenced observable child | pid=${child.pid}`
+        () => `Unreferenced observable child | pid=${child.pid}`,
+        this
       );
     }
     return true;
