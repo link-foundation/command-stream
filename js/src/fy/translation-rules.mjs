@@ -106,10 +106,7 @@ const syntax = (term) =>
  * @param {Record<string, string>} templates Target language -> template text.
  */
 function rule(term, captures, templates) {
-  const created = new TranslationRule(term, syntax(term));
-  // meta-language 0.46.0 has no reference-capture API (see
-  // `docs/meta-language-gaps.md`); the engine reads this property directly.
-  created.referenceCaptures = captures;
+  const created = new TranslationRule(term, syntax(term), captures);
   for (const [language, text] of Object.entries(templates)) {
     created.withTemplate(language, text);
   }

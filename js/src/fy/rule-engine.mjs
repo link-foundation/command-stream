@@ -1,23 +1,13 @@
 // Recursive rule engine for translating a meta-language links network.
 //
 // meta-language models translation as a `TranslationRuleSet`: a query per
-// source construct plus a template per target language. Its own
-// `TranslationRuleSet.render` applies the *first* rule that matches and does
-// not recurse into a template's placeholders, so it cannot translate a nested
-// tree (see `experiments/meta-language-gaps.mjs` for reproductions, and
-// `docs/meta-language-gaps.md` for the report filed upstream).
-//
-// This engine keeps meta-language's rule model — the rules really are
-// `TranslationRule`s carrying `LinkQuery`s and per-language templates — and
-// supplies only the missing evaluation strategy:
+// source construct plus a template per target language. We use its native
+// reference captures and evaluate the templates with shell-specific rules:
 //
 //   * bottom-up recursion through placeholders,
 //   * variadic placeholders over a node's children,
 //   * conditional segments for optional captures,
 //   * automatic indentation of multi-line substitutions.
-//
-// Once meta-language grows these, this file collapses into a call to
-// `network.reconstructTextAsWithRules(...)`.
 
 import { LinkType } from 'meta-language';
 
