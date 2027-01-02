@@ -16,7 +16,7 @@ const terminalDependencies = new Set([
   'node-pty',
 ]);
 
-function collectModuleGraph(entrypoint, includeDynamic = true) {
+function collectModuleGraph(entrypoint) {
   const pending = [entrypoint];
   const modules = new Set();
   const packages = new Set();
@@ -32,9 +32,6 @@ function collectModuleGraph(entrypoint, includeDynamic = true) {
 
     const source = readFileSync(modulePath, 'utf8');
     for (const match of source.matchAll(importPattern)) {
-      if (!includeDynamic && match[0].includes('(')) {
-        continue;
-      }
       const specifier = match[1];
       if (specifier.startsWith('.')) {
         pending.push(resolve(dirname(modulePath), specifier));
@@ -100,8 +97,13 @@ test('keeps terminal features out of the ProcessRunner module graph', () => {
 test('ProcessRunner does not load the translator at startup', () => {
   // The virtual $fy command dynamically imports the translator on demand.
   const entrypoint = resolve(packageDirectory, processRunnerExport);
-  const { packages } = collectModuleGraph(entrypoint, false);
-  for (const name of ['meta-language', 'peggy', 'web-tree-sitter']) {
+  const { packages } = collectModuleGraph(entrypoint);
+  for (const name of [
+    'command-stream/fy',
+    'meta-language',
+    'peggy',
+    'web-tree-sitter',
+  ]) {
     expect(packages.has(name)).toBe(false);
   }
 });

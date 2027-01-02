@@ -5,32 +5,30 @@
 defines: a source text is _formalized_ into a links network, and the network is
 then _substituted_ into a target language through a `TranslationRuleSet`.
 
-These findings were reported upstream in
-[meta-language#183](https://github.com/link-foundation/meta-language/issues/183).
-That issue is now closed; [the current package recheck](https://github.com/link-foundation/meta-language/issues/183#issuecomment-6382007356) records the npm/Rust version difference. The numbered observations below describe the npm
-**0.46.0** API, which remains npm `latest` as of 2026-10-24, and historical Rust
-**0.54.0** behavior where explicitly marked.
+## Current integration
 
-This PR now uses Rust **1.0.0**. It supplies public dynamic-arity insertion,
-reference captures, and recursive template rendering (`render_link`), so the
-old Rust chunk-node workaround has been removed. The local renderer retains
-our additional modes, conditional segments, variadic separators, indentation,
-and byte-preserving source spans to keep the JavaScript and Rust outputs
-identical. The old blanket claim that Rust cannot recurse no longer applies.
+JavaScript uses `meta-language` 3.5.1 with native reference captures. Running
+`node js/experiments/meta-language-gaps.mjs` with that version confirms
+placeholder substitution, recursive rendering and composition of multiple rules.
+The local evaluator still handles shell-specific modes, variadic separators,
+conditional segments, indentation and byte-preserving source spans.
 
-Rust meta-language 1.0.0 also pins tree-sitter to exactly 0.27.0. A consumer
-cannot resolve the latest 0.27.1 alongside it; this was reproduced and reported
-on [the open dependency update issue](https://github.com/link-foundation/meta-language/issues/197).
-The direct parser dependency remains at 0.27.0 with that blocker recorded for
-the repository's dependency freshness check. Translation works with this version.
+This release uses Web Tree-sitter in place of Peggy 5.1.0, removing the
+vulnerable transitive semver pin from npm installs. Its runtime initializes
+WebAssembly from local files with top-level `await`. The virtual `$fy` command
+loads `command-stream/fy` on demand so ordinary ProcessRunner, CommonJS bundle
+and HTTP imports do not initialize that runtime. Applications that bundle the
+runner and invoke `$fy` need the package installed at runtime for that subpath.
 
-JavaScript still uses `LinkNetwork`, `LinkQuery`, `TranslationRule`, and
-`TranslationRuleSet` from npm 0.46.0, with a local evaluator for its templates.
-Both implementations formalize source into those typed links and apply rule
-queries and substitution; translation does not wait for another upstream release.
+## Historical findings
 
-Every gap below is reproduced by `js/experiments/meta-language-gaps.mjs`; run
-`node js/experiments/meta-language-gaps.mjs` to see the observed output.
+The observations below describe npm **0.46.0** and Rust **0.54.0**.
+They were reported in
+[meta-language#183](https://github.com/link-foundation/meta-language/issues/183)
+and [rechecked against later releases](https://github.com/link-foundation/meta-language/issues/183#issuecomment-6382007356).
+Rust 1.0.0 added public dynamic-arity insertion, reference captures and recursive
+template rendering. Its tree-sitter pin was tracked in
+[meta-language#197](https://github.com/link-foundation/meta-language/issues/197).
 
 ## 1. `TranslationRuleSet.render` does not substitute placeholders
 

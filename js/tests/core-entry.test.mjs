@@ -19,7 +19,7 @@ function enableVirtualCommandsForTest(core, context) {
 }
 
 test(
-  'core bundles and executes without compatibility or native terminal inputs',
+  'core bundles and executes without compatibility, terminal or translator inputs',
   { timeout: 10000 },
   async () => {
     const bundle = await build({
@@ -36,7 +36,7 @@ test(
     });
     assert.deepEqual(
       Object.keys(bundle.metafile.inputs).filter((path) =>
-        /\/(?:shelljs|execa|zx|bun-shell)\/|\/terminal-|@xterm|@resvg|node-pty|gifenc/.test(
+        /\/(?:shelljs|execa|zx|bun-shell|meta-language|web-tree-sitter)\/|\/fy\/index\.mjs|\/terminal-|@xterm|@resvg|node-pty|gifenc/.test(
           path
         )
       ),
