@@ -223,14 +223,15 @@ test('generated shell module actually loads command-stream through use-m', () =>
   }
 });
 
-test('both JavaScript CLI entry points migrate stdin and refuse to overwrite output', () => {
-  const dir = mkdtempSync(join(root, '.fy-test-'));
-  try {
-    const source = 'import { $ } from "zx";';
-    const input = join(dir, 'input.mjs');
-    const output = join(dir, 'output.mjs');
-    writeFileSync(input, source);
-    for (const entry of ['fy-cli.mjs', 'cli.mjs']) {
+test.each(['fy-cli.mjs', 'cli.mjs'])(
+  '%s migrates stdin and refuses to overwrite output',
+  (entry) => {
+    const dir = mkdtempSync(join(root, '.fy-test-'));
+    try {
+      const source = 'import { $ } from "zx";';
+      const input = join(dir, 'input.mjs');
+      const output = join(dir, 'output.mjs');
+      writeFileSync(input, source);
       const args = [
         fileURLToPath(new URL(`../src/${entry}`, import.meta.url)),
         ...(entry === 'cli.mjs' ? ['fy'] : []),
@@ -244,13 +245,12 @@ test('both JavaScript CLI entry points migrate stdin and refuse to overwrite out
       expect(readFileSync(output, 'utf8')).toBe(translated);
       expect(spawnSync('node', [...args, input, output]).status).toBe(1);
       expect(readFileSync(output, 'utf8')).toBe(translated);
-      rmSync(output);
       expect(spawnSync('node', [...args, '--unknown']).status).toBe(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
   }
-});
+);
 
 test('shell file translation retains the original script basename', () => {
   const dir = mkdtempSync(join(root, '.fy-test-'));

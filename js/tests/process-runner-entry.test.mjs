@@ -94,6 +94,20 @@ test('keeps terminal features out of the ProcessRunner module graph', () => {
   expect(importedTerminalDependencies).toEqual([]);
 });
 
+test('ProcessRunner does not load the translator at startup', () => {
+  // The virtual $fy command dynamically imports the translator on demand.
+  const entrypoint = resolve(packageDirectory, processRunnerExport);
+  const { packages } = collectModuleGraph(entrypoint);
+  for (const name of [
+    'command-stream/fy',
+    'meta-language',
+    'peggy',
+    'web-tree-sitter',
+  ]) {
+    expect(packages.has(name)).toBe(false);
+  }
+});
+
 test('both published packages include the same Windows job supervisor', () => {
   const readJob = (root) =>
     readFileSync(resolve(packageDirectory, root, 'src/worker-job.ps1'), 'utf8');

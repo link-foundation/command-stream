@@ -196,7 +196,11 @@ function processExitSource(runner, promise, pid, running) {
     const cleanup = promise.then(async (status) => {
       try {
         process.kill(-pid, 'SIGKILL');
-        trace('ProcessRunner', () => `Stopped owned worker group ${pid}`);
+        trace(
+          'ProcessRunner',
+          () => `Stopped owned worker group ${pid}`,
+          runner
+        );
       } catch (error) {
         // XNU's killpg1 returns EPERM when it finds a group containing
         // only zombies. After cancellation the first signal may already
@@ -219,7 +223,9 @@ function processExitSource(runner, promise, pid, running) {
       return waitForProcessGroup(Promise.resolve(status), pid);
     });
     // waitForExit() reports any OS error, even when called after cleanup.
-    cleanup.catch((error) => trace('ProcessRunner', () => error.message));
+    cleanup.catch((error) =>
+      trace('ProcessRunner', () => error.message, runner)
+    );
     return { wait: () => cleanup, running };
   }
   let groupExit;

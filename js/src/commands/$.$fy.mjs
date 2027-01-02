@@ -3,6 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { parseFyArguments, FY_USAGE } from '../fy/cli-options.mjs';
 
+// A literal import makes bundlers pull the parser's top-level await and local
+// WASM files into CommonJS and HTTP builds, even when $fy is never invoked.
+// Resolve the public subpath at runtime, including from bundled applications.
+const translator = 'command-stream/fy';
+
 export async function $fy({ args = [], stdin, cwd } = {}) {
   try {
     const { options, positional } = parseFyArguments(args);
@@ -28,8 +33,7 @@ export async function $fy({ args = [], stdin, cwd } = {}) {
         code: 1,
       };
     }
-    const { translateSource, translateShellToMjs } =
-      await import('../fy/index.mjs');
+    const { translateSource, translateShellToMjs } = await import(translator);
     const translated = options.structural
       ? translateShellToMjs(source, options)
       : translateSource(source, options);

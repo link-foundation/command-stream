@@ -55,7 +55,7 @@ for scope in "${scopes[@]}"; do
   fi
   if [ "$scope" = local ]; then
     # Audit the actual resolved consumer graph without repository exceptions.
-    npm audit --omit=dev --audit-level=high
+    npm audit --omit=dev --audit-level=low
   fi
   node check.mjs "$scope" "$mode"
   # With the emulator explicitly installed, verify the existing native PTY

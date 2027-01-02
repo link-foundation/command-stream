@@ -123,7 +123,11 @@ function findActiveRunners() {
  * @param {object} runner - ProcessRunner instance
  */
 function sendSigintToChild(runner) {
-  trace('ProcessRunner', () => `Sending SIGINT to child ${runner._child.pid}`);
+  trace(
+    'ProcessRunner',
+    () => `Sending SIGINT to child ${runner._child.pid}`,
+    runner
+  );
   if (isBun) {
     runner._child.kill('SIGINT');
   } else {
@@ -145,11 +149,15 @@ function forwardSigintToRunners(activeChildren) {
       if (runner._child && runner._child.pid) {
         sendSigintToChild(runner);
       } else {
-        trace('ProcessRunner', () => 'Cancelling virtual command');
+        trace('ProcessRunner', () => 'Cancelling virtual command', runner);
         runner.kill('SIGINT');
       }
     } catch (err) {
-      trace('ProcessRunner', () => `Error forwarding SIGINT: ${err.message}`);
+      trace(
+        'ProcessRunner',
+        () => `Error forwarding SIGINT: ${err.message}`,
+        runner
+      );
     }
   }
 }
@@ -195,7 +203,7 @@ function isOurHandlerInstalled() {
 /**
  * Install SIGINT handler for graceful shutdown
  */
-function installSignalHandlers() {
+function installSignalHandlers(runner) {
   const hasOurHandler = isOurHandlerInstalled();
 
   if (sigintHandlerInstalled && hasOurHandler) {
@@ -207,7 +215,7 @@ function installSignalHandlers() {
     sigintHandler = null;
   }
 
-  trace('SignalHandler', () => `Installing SIGINT handler`);
+  trace('SignalHandler', () => `Installing SIGINT handler`, runner);
   sigintHandlerInstalled = true;
 
   sigintHandler = () => {
@@ -228,11 +236,12 @@ function installSignalHandlers() {
 /**
  * Uninstall SIGINT handler
  */
-function uninstallSignalHandlers() {
+function uninstallSignalHandlers(runner) {
   if (!sigintHandlerInstalled || !sigintHandler) {
     trace(
       'SignalHandler',
-      () => 'SIGINT handler not installed or missing, skipping removal'
+      () => 'SIGINT handler not installed or missing, skipping removal',
+      runner
     );
     return;
   }
@@ -240,7 +249,8 @@ function uninstallSignalHandlers() {
   trace(
     'SignalHandler',
     () =>
-      `Removing SIGINT handler | ${JSON.stringify({ activeRunners: sigintRunners.size })}`
+      `Removing SIGINT handler | ${JSON.stringify({ activeRunners: sigintRunners.size })}`,
+    runner
   );
   process.removeListener('SIGINT', sigintHandler);
   sigintHandlerInstalled = false;
@@ -250,9 +260,9 @@ function uninstallSignalHandlers() {
 export function setSigintForwarding(runner, enabled) {
   if (enabled) {
     sigintRunners.add(runner);
-    installSignalHandlers();
+    installSignalHandlers(runner);
   } else if (sigintRunners.delete(runner) && sigintRunners.size === 0) {
-    uninstallSignalHandlers();
+    uninstallSignalHandlers(runner);
   }
 }
 
@@ -297,12 +307,16 @@ export function forceCleanupAll() {
 /**
  * Monitor parent streams for graceful shutdown
  */
-export function monitorParentStreams() {
+export function monitorParentStreams(runner) {
   if (parentStreamsMonitored) {
-    trace('StreamMonitor', () => 'Parent streams already monitored, skipping');
+    trace(
+      'StreamMonitor',
+      () => 'Parent streams already monitored, skipping',
+      runner
+    );
     return;
   }
-  trace('StreamMonitor', () => 'Setting up parent stream monitoring');
+  trace('StreamMonitor', () => 'Setting up parent stream monitoring', runner);
   parentStreamsMonitored = true;
 
   const checkParentStream = (stream, name) => {

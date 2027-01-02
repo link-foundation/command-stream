@@ -46,7 +46,11 @@ function executeCommand(runner, command) {
 
 function attachQuietMethod(ProcessRunner) {
   ProcessRunner.prototype.quiet = function () {
-    trace('ProcessRunner', () => `quiet() called - disabling console output`);
+    trace(
+      'ProcessRunner',
+      () => `quiet() called - disabling console output`,
+      this
+    );
     this.options.mirror = false;
     return this;
   };
@@ -57,7 +61,8 @@ function attachSubshellMethod(ProcessRunner) {
     trace(
       'ProcessRunner',
       () =>
-        `_runSubshell ENTER | ${JSON.stringify({ commandType: subshell.command.type }, null, 2)}`
+        `_runSubshell ENTER | ${JSON.stringify({ commandType: subshell.command.type }, null, 2)}`,
+      this
     );
     const savedEffectiveCwd = this._effectiveCwd;
     const savedEffectiveEnv = this._effectiveEnv;
@@ -134,6 +139,7 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
   const { virtualCommands, isVirtualCommandsEnabled } = deps;
 
   attachQuietMethod(ProcessRunner);
+  attachPipeMethod(ProcessRunner);
   attachSubshellMethod(ProcessRunner);
 
   ProcessRunner.prototype._runSequence = function (sequence) {
@@ -149,7 +155,8 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
     trace(
       'ProcessRunner',
       () =>
-        `_runSequence ENTER | ${JSON.stringify({ commandCount: sequence.commands.length, operators: sequence.operators }, null, 2)}`
+        `_runSequence ENTER | ${JSON.stringify({ commandCount: sequence.commands.length, operators: sequence.operators }, null, 2)}`,
+      this
     );
 
     let lastResult = { code: 0, stdout: '', stderr: '' };
@@ -165,20 +172,23 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       trace(
         'ProcessRunner',
         () =>
-          `Executing command ${i} | ${JSON.stringify({ command: command.type, operator, lastCode: lastResult.code }, null, 2)}`
+          `Executing command ${i} | ${JSON.stringify({ command: command.type, operator, lastCode: lastResult.code }, null, 2)}`,
+        this
       );
 
       if (operator === '&&' && lastResult.code !== 0) {
         trace(
           'ProcessRunner',
-          () => `Skipping due to && with exit code ${lastResult.code}`
+          () => `Skipping due to && with exit code ${lastResult.code}`,
+          this
         );
         continue;
       }
       if (operator === '||' && lastResult.code === 0) {
         trace(
           'ProcessRunner',
-          () => `Skipping due to || with exit code ${lastResult.code}`
+          () => `Skipping due to || with exit code ${lastResult.code}`,
+          this
         );
         continue;
       }
@@ -206,13 +216,14 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
     trace(
       'ProcessRunner',
       () =>
-        `_runSimpleCommand ENTER | ${JSON.stringify({ cmd: command.cmd, argsCount: command.args?.length || 0, hasRedirects: !!command.redirects }, null, 2)}`
+        `_runSimpleCommand ENTER | ${JSON.stringify({ cmd: command.cmd, argsCount: command.args?.length || 0, hasRedirects: !!command.redirects }, null, 2)}`,
+      this
     );
 
     const { cmd, args, redirects } = command;
 
     if (isVirtualCommandsEnabled() && virtualCommands.has(cmd)) {
-      trace('ProcessRunner', () => `Using virtual command: ${cmd}`);
+      trace('ProcessRunner', () => `Using virtual command: ${cmd}`, this);
       const argValues = args.map((a) => a.value || a);
       const result = await this._runVirtual(cmd, argValues, null, false);
       await handleRedirects(result, redirects, effectiveCwd(this));
@@ -220,7 +231,7 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
     }
 
     const commandStr = buildCommandString(cmd, args, redirects);
-    trace('ProcessRunner', () => `Executing real command: ${commandStr}`);
+    trace('ProcessRunner', () => `Executing real command: ${commandStr}`, this);
 
     const ProcessRunnerRef = this.constructor;
     // Fall back to the inherited cwd (or undefined) when getcwd() fails so the
@@ -255,12 +266,15 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       }
     }
   };
+}
 
+function attachPipeMethod(ProcessRunner) {
   ProcessRunner.prototype.pipe = function (destination) {
     trace(
       'ProcessRunner',
       () =>
-        `pipe ENTER | ${JSON.stringify({ hasDestination: !!destination, destinationType: destination?.constructor?.name }, null, 2)}`
+        `pipe ENTER | ${JSON.stringify({ hasDestination: !!destination, destinationType: destination?.constructor?.name }, null, 2)}`,
+      this
     );
 
     const ProcessRunnerRef = this.constructor;
@@ -269,7 +283,8 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       trace(
         'ProcessRunner',
         () =>
-          `BRANCH: pipe => PROCESS_RUNNER_DEST | ${JSON.stringify({}, null, 2)}`
+          `BRANCH: pipe => PROCESS_RUNNER_DEST | ${JSON.stringify({}, null, 2)}`,
+        this
       );
       const pipeSpec = { mode: 'pipeline', source: this, destination };
       const pipeRunner = new ProcessRunnerRef(pipeSpec, {
@@ -278,7 +293,8 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       });
       trace(
         'ProcessRunner',
-        () => `pipe EXIT | ${JSON.stringify({ mode: 'pipeline' }, null, 2)}`
+        () => `pipe EXIT | ${JSON.stringify({ mode: 'pipeline' }, null, 2)}`,
+        this
       );
       return pipeRunner;
     }
@@ -287,7 +303,8 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
       trace(
         'ProcessRunner',
         () =>
-          `BRANCH: pipe => TEMPLATE_LITERAL_DEST | ${JSON.stringify({}, null, 2)}`
+          `BRANCH: pipe => TEMPLATE_LITERAL_DEST | ${JSON.stringify({}, null, 2)}`,
+        this
       );
       const destRunner = new ProcessRunnerRef(
         destination.spec,
@@ -298,7 +315,8 @@ export function attachOrchestrationMethods(ProcessRunner, deps) {
 
     trace(
       'ProcessRunner',
-      () => `BRANCH: pipe => INVALID_DEST | ${JSON.stringify({}, null, 2)}`
+      () => `BRANCH: pipe => INVALID_DEST | ${JSON.stringify({}, null, 2)}`,
+      this
     );
     throw new Error(
       'pipe() destination must be a ProcessRunner or $`command` result'

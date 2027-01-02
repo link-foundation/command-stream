@@ -249,7 +249,7 @@ export function attachVirtualCommandMethods(ProcessRunner, deps) {
     originalCommand = null,
     shouldFinish = false
   ) {
-    trace('ProcessRunner', () => `_runVirtual | cmd=${cmd}`);
+    trace('ProcessRunner', () => `_runVirtual | cmd=${cmd}`, this);
 
     const handler = virtualCommands.get(cmd);
     if (!handler) {

@@ -62,7 +62,8 @@ export async function drainPumpsAfterExit(runner, pumps, pumpAbort) {
     trace(
       'ProcessRunner',
       () =>
-        `Pumps still pending ${graceMs}ms after exit; aborting stdio reads (pipes likely held open by a grandchild)`
+        `Pumps still pending ${graceMs}ms after exit; aborting stdio reads (pipes likely held open by a grandchild)`,
+      runner
     );
     break;
   }
@@ -125,7 +126,8 @@ export function createExitPromise(child, runner) {
   return new Promise((resolve) => {
     trace(
       'ProcessRunner',
-      () => `Setting up child process event listeners for PID ${child.pid}`
+      () => `Setting up child process event listeners for PID ${child.pid}`,
+      runner
     );
 
     let resolved = false;
@@ -169,7 +171,8 @@ export function createExitPromise(child, runner) {
             killed: child.killed,
             exitCode: child.exitCode,
             signalCode: child.signalCode,
-          })}`
+          })}`,
+        runner
       );
       settle(
         code,
@@ -189,7 +192,8 @@ export function createExitPromise(child, runner) {
             killed: child.killed,
             exitCode: child.exitCode,
             signalCode: child.signalCode,
-          })}`
+          })}`,
+        runner
       );
       settle(
         code,

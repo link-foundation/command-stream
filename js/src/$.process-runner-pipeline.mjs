@@ -543,7 +543,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
   ProcessRunner.prototype._runStreamingPipelineBun = function (commands) {
     trace(
       'ProcessRunner',
-      () => `_runStreamingPipelineBun | cmds=${commands.length}`
+      () => `_runStreamingPipelineBun | cmds=${commands.length}`,
+      this
     );
 
     return this._runMixedStreamingPipeline(commands);
@@ -565,7 +566,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       }
       trace(
         'ProcessRunner',
-        () => `Pipeline stage rejected after kill: ${error.message}`
+        () => `Pipeline stage rejected after kill: ${error.message}`,
+        this
       );
       // kill() normally finishes the runner itself; finish() returns that
       // stored result and only builds one when kill() has not done so yet.
@@ -579,7 +581,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
   ) {
     trace(
       'ProcessRunner',
-      () => `_runMixedStreamingPipeline | cmds=${commands.length}`
+      () => `_runMixedStreamingPipeline | cmds=${commands.length}`,
+      this
     );
 
     let currentInputStream = createInitialInputStream(this.options);
@@ -658,14 +661,16 @@ export function attachPipelineMethods(ProcessRunner, deps) {
           },
           null,
           2
-        )}`
+        )}`,
+      this
     );
 
     if (commands.length === 0) {
       trace(
         'ProcessRunner',
         () =>
-          `BRANCH: _runPipeline => NO_COMMANDS | ${JSON.stringify({}, null, 2)}`
+          `BRANCH: _runPipeline => NO_COMMANDS | ${JSON.stringify({}, null, 2)}`,
+        this
       );
       return createResult({
         code: 1,
@@ -679,7 +684,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
       trace(
         'ProcessRunner',
         () =>
-          `BRANCH: _runPipeline => BUN_STREAMING | ${JSON.stringify({}, null, 2)}`
+          `BRANCH: _runPipeline => BUN_STREAMING | ${JSON.stringify({}, null, 2)}`,
+        this
       );
       return this._runStreamingPipelineBun(commands);
     }
@@ -687,7 +693,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
     trace(
       'ProcessRunner',
       () =>
-        `BRANCH: _runPipeline => NODE_STREAMING | ${JSON.stringify({}, null, 2)}`
+        `BRANCH: _runPipeline => NODE_STREAMING | ${JSON.stringify({}, null, 2)}`,
+      this
     );
     return this._runMixedStreamingPipeline(commands);
   };
@@ -698,11 +705,12 @@ export function attachPipelineMethods(ProcessRunner, deps) {
   ) {
     trace(
       'ProcessRunner',
-      () => `_runProgrammaticPipeline ENTER | ${JSON.stringify({}, null, 2)}`
+      () => `_runProgrammaticPipeline ENTER | ${JSON.stringify({}, null, 2)}`,
+      this
     );
 
     try {
-      trace('ProcessRunner', () => 'Executing source command');
+      trace('ProcessRunner', () => 'Executing source command', this);
       trackRunnerExit(this, source);
       const { processGroup, cleanupWorkers } = this.options;
       configureSource(source, this.options);
@@ -719,7 +727,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
               },
               null,
               2
-            )}`
+            )}`,
+          this
         );
         return sourceResult;
       }
@@ -752,7 +761,8 @@ export function attachPipelineMethods(ProcessRunner, deps) {
             },
             null,
             2
-          )}`
+          )}`,
+        this
       );
 
       return combinePipelineResults(this, sourceResult, destResult);

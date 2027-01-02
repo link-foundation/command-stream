@@ -1,3 +1,14 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+// Shared helpers (shell parsing, streams, built-ins) don't own a runner.
+// Scope suppression to this command's async work, never a process-wide flag.
+// Store only a boolean so long-lived resources cannot retain a runner or env.
+const suppressed = new AsyncLocalStorage();
+
+export function withCommandTrace(options, run) {
+  return options.trace === false ? suppressed.run(true, run) : run();
+}
+
 // Trace function for verbose logging
 // Can be controlled via COMMAND_STREAM_VERBOSE or COMMAND_STREAM_TRACE env vars
 // Can be disabled per-command via trace: false option
@@ -11,7 +22,7 @@
  */
 export function trace(category, messageOrFunc, runner = null) {
   // Check if runner explicitly disabled tracing
-  if (runner && runner.options && runner.options.trace === false) {
+  if (runner?.options?.trace === false || suppressed.getStore()) {
     return;
   }
 
